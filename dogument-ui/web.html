@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Web UI concept (27 screens)</title>
+<title>Dogument — Web UI concept (36 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -223,6 +223,50 @@ tr:last-child td{border-bottom:0}
 .sig{stroke-dasharray:260;stroke-dashoffset:0}
 .play .sig{animation:draw 1.6s ease both 1s;--len:260}
 
+.doc{background:#2b2622;border-radius:18px;padding:28px;display:grid;place-items:center}
+.docpage{background:#fbf8f1;width:100%;max-width:470px;border-radius:6px;padding:28px 30px;box-shadow:0 20px 40px rgba(0,0,0,.45);transform:rotate(-1deg);font-size:13px;color:#292524}
+.dl{display:grid;grid-template-columns:110px 1fr;padding:9px 0;border-bottom:1px solid #ece4d6}
+.dl span{color:#78716C}
+.box{font-style:normal;padding:2px 6px;border-radius:5px;outline:2px solid transparent;transition:outline-color .3s}
+.play .box{animation:boxon .6s ease both}
+.play .b1{animation-delay:.9s}.play .b2{animation-delay:1.1s}.play .b3{animation-delay:1.3s}.play .b4{animation-delay:1.5s}.play .b5{animation-delay:1.7s}
+@keyframes boxon{to{outline-color:#C9A25E;background:rgba(201,162,94,.15)}}
+.play .box.warn{animation-name:boxwarn}
+@keyframes boxwarn{to{outline-color:#f59e0b;background:rgba(245,158,11,.15)}}
+.xrow{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:8px 0}
+.xrow label{font-size:12.5px;font-weight:600;color:var(--secondary)}
+.xin{height:42px;border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;padding:0 12px;font-size:14px;position:relative;overflow:hidden;background:#fff}
+.xin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(201,162,94,.35),transparent);transform:translateX(-100%)}
+.play .xrow .xin::after{animation:sweep 1s var(--soft) both;animation-delay:calc(var(--i)*200ms + 1s)}
+@keyframes sweep{to{transform:translateX(100%)}}
+.wave-w{display:flex;gap:5px;align-items:center;height:80px;margin:16px 0}
+.wave-w i{width:6px;border-radius:4px;background:linear-gradient(var(--gold),var(--accent));height:18%}
+.play .wave-w i{animation:wv 1.1s ease-in-out infinite;animation-delay:calc(var(--k)*-.13s)}
+@keyframes wv{0%,100%{height:16%}50%{height:var(--h,90%)}}
+mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
+.mic-w{width:58px;height:58px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 10px 24px -8px rgba(220,38,38,.6)}
+.mic-w::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(220,38,38,.4)}
+.play .mic-w::before{animation:ripple 2s var(--soft) infinite}
+@keyframes ripple{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.typing-w{display:inline-flex;gap:4px}
+.typing-w i{width:7px;height:7px;border-radius:50%;background:#c4bdb5;animation:bob 1s ease-in-out infinite}
+.typing-w i:nth-child(2){animation-delay:.15s}.typing-w i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px);background:var(--accent)}}
+.mw{max-width:78%;padding:12px 15px;border-radius:18px;font-size:14.5px;line-height:1.45;margin-bottom:10px;width:fit-content}
+.mw.me{margin-left:auto;background:var(--primary);color:#fff;border-bottom-right-radius:6px}
+.mw.bot{background:#fff;border:1px solid var(--border);border-bottom-left-radius:6px}
+.src{display:block;width:fit-content;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px}
+.tl2{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--muted);font-size:13.5px}
+.tl2 b{font-size:12.5px;color:var(--muted-fg)}
+.tl2.flag{background:#FFFBEB;border-radius:8px;padding:9px 8px;border-bottom-color:transparent}
+.dstep{position:relative;padding:12px 0 12px;border-bottom:1px solid var(--muted);font-size:14.5px;line-height:1.5}
+.dstep b{display:block;font-size:11px;letter-spacing:.06em;color:var(--accent)}
+.srcs{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:var(--muted-fg);background:var(--paper);padding:2px 8px;border-radius:99px}
+.alert-w{padding:12px 14px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-weight:600;font-size:14px;margin-bottom:8px}
+.trow{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--muted);font-size:14px}
+.trow b{color:var(--muted-fg);font-size:13px}
+.lock{background:var(--accent-soft);color:#6b4307;font-weight:600;padding:0 5px;border-radius:4px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -246,6 +290,7 @@ tr:last-child td{border-bottom:0}
     <circle cx="172" cy="75" r="5.5" fill="#C9A25E" stroke="#8a6a2c" stroke-width="1"/>
   </symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
@@ -274,11 +319,11 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
 </svg>
 
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 52 screens</a><a class="on" href="web.html">Web · 27 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 52 screens</a><a class="on" href="web.html">Web · 36 screens</a></div></nav>
 <header class="page-head">
   <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
   <h1>The Life File, on a bigger screen.</h1>
-  <p>The same web app at desktop width. The phone's bottom tab bar becomes a sidebar, bottom sheets become side drawers and centred dialogs, and lists become tables. Desktop suits the heavier owner tasks (uploading documents, writing the letter, billing), the internal admin dashboard, investor views, partner portals, and the letter, temporary care and rehoming flows. Placeholder people and data.</p>
+  <p>The same web app at desktop width. The phone's bottom tab bar becomes a sidebar, bottom sheets become side drawers and centred dialogs, and lists become tables. Desktop suits the heavier owner tasks (uploading documents, writing the letter, billing), the internal admin dashboard, investor views, partner portals, AI features, and the letter, temporary care and rehoming flows. Placeholder people and data.</p>
 </header>
 
 <main class="list">
@@ -1060,6 +1105,249 @@ tr:last-child td{border-bottom:0}
     <div class="row rise" style="--i:6;gap:12px;margin-top:18px"><button class="btn light" style="flex:1;height:48px">Not right now</button><button class="btn gold" style="flex:2;height:48px">Yes, I'll be her owner</button></div>
   </div>
 </div></div></div></section>
+
+
+
+<div class="grp"><h2>AI features</h2><p>W28–W36 are desktop versions of mobile screens 31–39. AI answers only from the owner's own Life File, shows its sources, never gives medical advice, and every feature is opt-in.</p></div>
+
+<!-- W28 SMART IMPORT -->
+<section class="shot"><div class="cap"><div><div class="n">W28</div><h3>Smart document import</h3><p>The uploaded document on the left, with each detected field outlined in gold, and the extracted values on the right with confidence scores. Hovering a field highlights where it came from. Desktop version of mobile screen 31.</p></div><div class="row"><div class="tags"><b>Owner · AI</b><b>Field sweep</b></div><button class="replay" data-t="w28">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w28"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/evidence/import</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav on"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Story &amp; evidence</div><div class="lt rise" style="--i:1">Review import</div></div><div class="row rise" style="--i:1"><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Read by AI · 5 details found</span><button class="btn light">Cancel</button><button class="btn primary">Save to timeline</button></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+    <div class="doc rise" style="--i:2">
+      <div class="docpage">
+        <div style="font-weight:800;font-size:15px;letter-spacing:.04em">RIVERSIDE VETS</div><div style="font-size:11px;color:#78716C">12 River Road · London</div>
+        <div style="margin:16px 0 8px;font-weight:700;font-size:13px">VACCINATION RECORD</div>
+        <div class="dl"><span>Patient</span>Freddie · Dachshund</div>
+        <div class="dl"><span>Vaccine</span><em class="box b1">DHPPi + Lepto 4</em></div>
+        <div class="dl"><span>Date given</span><em class="box b2">01/12/2026</em></div>
+        <div class="dl"><span>Next due</span><em class="box b3">01/12/2027</em></div>
+        <div class="dl"><span>Batch</span><em class="box b4 warn" style="font-family:'Comic Sans MS',cursive">A1B2-C3?</em></div>
+        <div class="dl"><span>Vet</span><em class="box b5">Dr A. Patel MRCVS</em></div>
+        <div style="margin-top:20px;height:40px;width:150px;border-bottom:1px solid #a8a29e;font-family:cursive;font-size:20px;color:#44403C">A Patel</div>
+      </div>
+    </div>
+    <div>
+      <div class="card rise" style="--i:3;padding:18px">
+        <div class="xrow" style="--i:0"><label>Vaccine</label><div class="xin">DHPPi + Lepto 4 booster</div><span class="chip ok">98%</span></div>
+        <div class="xrow" style="--i:1"><label>Given on</label><div class="xin">1 Dec 2026</div><span class="chip ok">97%</span></div>
+        <div class="xrow" style="--i:2"><label>Next due</label><div class="xin">1 Dec 2027</div><span class="chip ok">95%</span></div>
+        <div class="xrow" style="--i:3"><label>Batch number</label><div class="xin" style="border-color:#f59e0b">A1B2-C3?</div><span class="chip gold">Check</span></div>
+        <div class="xrow" style="--i:4"><label>Vet</label><div class="xin">Riverside Vets · Dr Patel</div><span class="chip ok">99%</span></div>
+        <div class="row" style="height:52px;border-top:1px solid var(--muted);margin-top:8px"><span style="flex:1;font-size:14px">Remind me before the next due date</span><div class="sw" data-on="1"></div></div>
+      </div>
+      <div class="note-w rise" style="--i:4;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-shield"/></svg>Nothing is saved until you confirm. The original stays attached as evidence, labelled "vet-issued".</div>
+    </div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W29 VOICE INTERVIEW -->
+<section class="shot"><div class="cap"><div><div class="n">W29</div><h3>Voice interview onboarding</h3><p>The live transcript on the left, structured Life File entries appearing on the right as the owner talks. Works with a laptop microphone. Desktop version of mobile screen 32.</p></div><div class="row"><div class="tags"><b>Owner · AI</b><b>Waveform · live entries</b></div><button class="replay" data-t="w29">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w29"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/interview</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Interview mode · about 5 minutes</div><div class="lt rise" style="--i:1">Tell us about Freddie</div></div><button class="btn light rise" style="--i:1">Finish and review</button></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:22px">
+    <div class="card rise" style="--i:2;padding:22px">
+      <div style="font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15">"Walk me through a normal day for Freddie."</div>
+      <div class="wave-w"><i style="--k:0;--h:40%"></i><i style="--k:1;--h:70%"></i><i style="--k:2"></i><i style="--k:3;--h:60%"></i><i style="--k:4;--h:100%"></i><i style="--k:5;--h:55%"></i><i style="--k:6"></i><i style="--k:7;--h:75%"></i><i style="--k:8;--h:45%"></i><i style="--k:9"></i><i style="--k:10;--h:65%"></i><i style="--k:11;--h:35%"></i><i style="--k:12;--h:85%"></i><i style="--k:13;--h:50%"></i><i style="--k:14;--h:70%"></i><i style="--k:15;--h:40%"></i><i style="--k:16"></i><i style="--k:17;--h:60%"></i></div>
+      <div style="font-size:15px;line-height:1.65;color:var(--secondary)">"…she has breakfast about half seven, just a scoop of the salmon kibble with warm water. Then a walk, but <mark>never by the canal because of the bikes</mark>. She naps most of the afternoon and starts asking for dinner around four, <mark>which she isn't allowed until six</mark>…"</div>
+      <div class="row" style="margin-top:20px;gap:12px"><div class="mic-w"><svg class="i" style="width:26px;height:26px"><use href="#i-mic"/></svg></div><div><b style="font-size:14px">Listening</b><div class="sub">Pause any time. Nothing is saved until you review.</div></div></div>
+    </div>
+    <div>
+      <div class="h4 rise" style="--i:3">Added to her Life File</div>
+      <div class="card" style="padding:4px 16px">
+        <div class="row pop" style="--i:6;height:62px"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:14px">Breakfast 07:30</b><div class="sub">Salmon kibble + warm water</div></div><span class="chip">Feeding</span></div>
+        <div class="row pop" style="--i:12;height:62px;border-top:1px solid var(--muted)"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:14px">Avoid the canal path</b><div class="sub">Nervous of bikes</div></div><span class="chip">Walks</span></div>
+        <div class="row pop" style="--i:18;height:62px;border-top:1px solid var(--muted)"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:14px">Dinner 18:00</b><div class="sub">Will ask from 16:00; don't give in</div></div><span class="chip">Feeding</span></div>
+        <div class="row pop" style="--i:24;height:62px;border-top:1px solid var(--muted)"><div class="icb"><svg class="i"><use href="#i-spark"/></svg></div><div style="flex:1"><b style="font-size:14px">Listening…</b></div><div class="typing-w"><i></i><i></i><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W30 ASK ABOUT FREDDIE -->
+<section class="shot"><div class="cap"><div><div class="n">W30</div><h3>Ask about Freddie</h3><p>The carer assistant on desktop: the conversation on the left, and the exact Life File passages each answer used on the right. Medical questions are refused and routed to the vet. Desktop version of mobile screen 33.</p></div><div class="row"><div class="tags"><b>Carer · AI</b><b>Chat · sources</b></div><button class="replay" data-t="w30">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w30"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/care/freddie/ask</div></div>
+<div class="vp" style="background:#F3EFE9;padding:26px 44px">
+  <div class="row rise" style="justify-content:space-between"><div class="logo" style="padding:0"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row"><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Answers only from Sam's notes</span><div class="avatar" style="background:#A16207">JR</div></div></div>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:22px;margin-top:20px;height:680px">
+    <div class="card" style="padding:22px;position:relative;display:flex;flex-direction:column">
+      <div style="flex:1">
+        <div class="mw me rise" style="--i:3">Can she have a bit of carrot?</div>
+        <div class="mw bot rise" style="--i:9">Yes, Sam says raw carrot is her favourite treat. Keep the pieces small; she gulps.<span class="src">[1] Everyday life · Treats</span></div>
+        <div class="mw me rise" style="--i:16">Where's her lead kept?</div>
+        <div class="mw bot rise" style="--i:22">On the hook behind the front door, with poo bags in the pocket.<span class="src">[2] Everyday life · Walks</span></div>
+        <div class="mw me rise" style="--i:29">She's limping a bit, what should I give her?</div>
+        <div class="mw bot rise" style="--i:35;border-color:#FECACA;background:#FFFBFB">I can't give medical advice, and Sam's notes don't cover this. Please call the vet.<div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="height:36px;background:var(--danger);color:#fff"><svg class="i"><use href="#i-phone"/></svg>Riverside Vets</button><button class="btn light" style="height:36px">Call Sam</button></div></div>
+      </div>
+      <div class="row" style="height:52px;border-radius:26px;border:1px solid var(--border);padding:0 8px 0 18px;color:#a8a29e;font-size:14px">Ask about feeding, walks, quirks…<span style="margin-left:auto;width:38px;height:38px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-chev"/></svg></span></div>
+    </div>
+    <div>
+      <div class="h4 rise" style="--i:10">Sources used</div>
+      <div class="card rise" style="--i:10;padding:16px"><span class="chip gold">[1] Everyday life · Treats</span><div class="q" style="margin-top:10px">"Raw carrot is her favourite. Cut it small, she doesn't chew."</div></div>
+      <div class="card rise" style="--i:23;padding:16px;margin-top:12px"><span class="chip gold">[2] Everyday life · Walks</span><div class="q" style="margin-top:10px">"Lead on the hook behind the front door. Bags in the pocket."</div></div>
+      <div class="card rise" style="--i:36;padding:16px;margin-top:12px;border:1px solid #FECACA"><span class="chip red">No source</span><div class="sub" style="margin-top:8px;line-height:1.5">Not in the parts of the file you can see, and it's a medical question, so the assistant routed you to the vet.</div></div>
+      <div class="note-w rise" style="--i:37;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-lock"/></svg>You only see the sections Sam shared with you. The assistant can't read anything else.</div>
+    </div>
+  </div>
+</div></div></div></section>
+
+<!-- W31 GAP CHECK -->
+<section class="shot"><div class="cap"><div><div class="n">W31</div><h3>AI gap check</h3><p>A readiness score with suggestions ranked by risk, each with a one-click fix, plus a per-section breakdown. Desktop version of mobile screen 34.</p></div><div class="row"><div class="tags"><b>Owner · AI</b><b>Score ring · stagger</b></div><button class="replay" data-t="w31">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w31"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/gap-check</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Life File health</div><div class="lt rise" style="--i:1">Gap check</div></div><span class="ai-w rise" style="--i:1"><svg class="i"><use href="#i-spark"/></svg>Checked against your file and documents · 2 min ago</span></div>
+  <div style="display:grid;grid-template-columns:330px 1fr;gap:20px">
+    <div class="card rise" style="--i:2;padding:22px;text-align:center">
+      <div class="score2" style="width:170px;height:170px;margin:0 auto"><svg width="170" height="170" style="transform:rotate(-90deg)"><circle cx="85" cy="85" r="72" fill="none" stroke="#EEEAE4" stroke-width="14"/><circle class="ring" cx="85" cy="85" r="72" fill="none" stroke="url(#goldGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="81" style="--len:452"/></svg><b style="font-size:54px">82</b></div>
+      <b style="display:block;margin-top:12px;font-size:16px">Nearly emergency-ready</b><div class="sub" style="margin-top:4px">Fix the top two to reach 94</div>
+      <div style="text-align:left;margin-top:18px">
+        <div class="fun" style="grid-template-columns:110px 1fr 36px"><span>Who she is</span><div class="bar anim" style="--i:0"><i style="--p:1"></i></div><b>100</b></div>
+        <div class="fun" style="grid-template-columns:110px 1fr 36px"><span>Everyday</span><div class="bar anim" style="--i:1"><i style="--p:.9"></i></div><b>90</b></div>
+        <div class="fun" style="grid-template-columns:110px 1fr 36px"><span>Her people</span><div class="bar anim" style="--i:2"><i style="--p:.8"></i></div><b>80</b></div>
+        <div class="fun" style="grid-template-columns:110px 1fr 36px"><span>First 24</span><div class="bar anim" style="--i:3"><i style="--p:.45;background:var(--danger)"></i></div><b>45</b></div>
+      </div>
+    </div>
+    <div class="card rise" style="--i:3;overflow:hidden"><table><thead><tr><th>Risk</th><th>Suggestion</th><th>Why it matters</th><th></th></tr></thead><tbody>
+      <tr><td><span class="chip red">High</span></td><td><b>No backup key holder</b></td><td class="sub">First 24 relies on Morgan alone. If she's away, nobody can get in.</td><td><button class="btn primary" style="height:34px">Add</button></td></tr>
+      <tr><td><span class="chip red">High</span></td><td><b>Insurance expires in 3 weeks</b></td><td class="sub">Found in your policy document dated 3 Feb 2026.</td><td><button class="btn light" style="height:34px">Upload new</button></td></tr>
+      <tr><td><span class="chip gold">Medium</span></td><td><b>Apoquel has no dose time</b></td><td class="sub">Carers may not know when to give it.</td><td><button class="btn light" style="height:34px">Fix</button></td></tr>
+      <tr><td><span class="chip gold">Medium</span></td><td><b>Weight is 14 months old</b></td><td class="sub">Used in the vet letter and handover sheet.</td><td><button class="btn light" style="height:34px">Update</button></td></tr>
+      <tr><td><span class="chip">Low</span></td><td><b>Personal letter not started</b></td><td class="sub">Optional. AI can draft a first version from her file.</td><td><button class="btn light" style="height:34px">Draft</button></td></tr>
+    </tbody></table>
+    <div class="sub" style="padding:12px 16px;border-top:1px solid var(--muted)">Dismiss anything that doesn't apply. It won't be suggested again.</div></div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W32 CARE SUMMARY -->
+<section class="shot"><div class="cap"><div><div class="n">W32</div><h3>Care log summary</h3><p>The AI summary of a carer's weekend at the top, with every original update in a timeline below, so the owner can check anything the summary mentions. Desktop version of mobile screen 35.</p></div><div class="row"><div class="tags"><b>Owner · AI</b></div><button class="replay" data-t="w32">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w32"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/care-log</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav on"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Weekend with Jordan · 5–7 Dec</div><div class="lt rise" style="--i:1">Care log</div></div></div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px">
+    <div>
+      <div class="card rise" style="--i:2;padding:22px;background:linear-gradient(180deg,#fff,#fbf6ee);border:1px solid #efe1c6">
+        <span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Summarised from 14 updates</span>
+        <div style="font-family:var(--serif);font-size:28px;line-height:1.3;margin-top:12px">Freddie had a happy, settled weekend. She ate well, enjoyed four walks and slept through both nights.</div>
+        <div class="row" style="gap:8px;margin-top:14px"><span class="chip ok">6/6 meals</span><span class="chip ok">4 walks · 1h 50m</span><span class="chip ok">Meds on time</span></div>
+      </div>
+      <div class="card rise" style="--i:3;padding:16px;margin-top:14px;border:1px solid #fde68a;background:#FFFBEB;display:flex;gap:12px"><div class="icb" style="background:#FEF3C7;color:#92400e"><svg class="i"><use href="#i-alert"/></svg></div><div><b>One thing to know</b><div style="font-size:13.5px;color:var(--secondary);margin-top:2px">She left half her dinner on Saturday. Jordan says she seemed fine afterwards. <span style="color:var(--accent);font-weight:600">See Sat 6:12pm ↓</span></div></div></div>
+      <div class="row rise" style="--i:4;gap:12px;margin-top:14px"><div style="flex:1;height:150px;border-radius:16px;background:linear-gradient(160deg,#cfe0c3,#9fb88f);display:flex;align-items:flex-end;justify-content:center"><svg viewBox="0 0 230 130" style="width:140px"><use href="#dog"/></svg></div><div style="flex:1;height:150px;border-radius:16px;background:linear-gradient(160deg,#e9dcc6,#c9a97a);display:flex;align-items:flex-end;justify-content:center"><svg viewBox="0 0 230 130" style="width:140px;transform:scaleX(-1)"><use href="#dog"/></svg></div></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:18px"><div class="h4">All updates</div>
+      <div class="tl2"><b>Sun 8:10am</b><span>Walk done · 30 min · met a spaniel</span></div>
+      <div class="tl2"><b>Sun 7:32am</b><span>Breakfast, ate it all</span></div>
+      <div class="tl2"><b>Sat 10:05pm</b><span>Bedtime, settled quickly with the radio</span></div>
+      <div class="tl2 flag"><b>Sat 6:12pm</b><span>Dinner + Apoquel. Ate about half, seemed fine</span></div>
+      <div class="tl2"><b>Sat 2:40pm</b><span>Long walk in the park · photo</span></div>
+      <div class="tl2"><b>Sat 7:35am</b><span>Breakfast, ate it all</span></div>
+      <div class="sub" style="margin-top:8px">+ 8 more</div>
+    </div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W33 DRAFTING HELP -->
+<section class="shot"><div class="cap"><div><div class="n">W33</div><h3>Drafting help</h3><p>The current First 24 plan and the AI draft side by side, with additions in green and the Life File source for each line. The owner accepts line by line or all at once. Desktop version of mobile screen 36.</p></div><div class="row"><div class="tags"><b>Owner · AI</b><b>Tracked changes</b></div><button class="replay" data-t="w33">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w33"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/first-24/draft</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">First 24 plan</div><div class="lt rise" style="--i:1">Review AI draft</div></div><div class="row rise" style="--i:1"><button class="btn light">Discard</button><button class="btn primary"><svg class="i"><use href="#i-check"/></svg>Accept all</button></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:20px">
+    <div class="card rise" style="--i:2;padding:20px"><div class="h4">Current plan</div>
+      <div class="dstep"><b style="color:var(--danger)">HOUR 0</b><div>Call Morgan (sister) on 07700 900123.</div></div>
+      <div class="dstep"><b>HOUR 1</b><div class="sub">Empty</div></div>
+      <div class="dstep"><b>HOUR 2</b><div>Feed as per the guide.</div></div>
+      <div class="dstep"><b>BY HOUR 24</b><div class="sub">Empty</div></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:20px"><div class="row" style="justify-content:space-between"><div class="h4" style="margin:0">AI draft</div><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Only from your Life File</span></div>
+      <div class="dstep"><b style="color:var(--danger)">HOUR 0</b><div>Call Morgan (sister) on 07700 900123. <span class="newtxt">She has the main spare key.</span></div><span class="srcs">Her people</span></div>
+      <div class="dstep"><b>HOUR 1</b><div><span class="newtxt">If Morgan doesn't answer, try Ruth at No. 12. The second key is in the blue pot.</span></div><span class="srcs">Contacts</span></div>
+      <div class="dstep"><b>HOUR 2</b><div>Feed as per the guide. <span class="newtxt">Give Apoquel with dinner, hidden in cheese. No chicken.</span></div><span class="srcs">Medication · Allergies</span></div>
+      <div class="dstep"><b>BY HOUR 24</b><div><span class="newtxt">Morgan takes Freddie home. Crate, food and lead are in the hall cupboard.</span></div><span class="srcs">Everyday life</span></div>
+      <div class="note-w" style="background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-alert"/></svg>AI can make mistakes. You're responsible for the final plan.</div>
+    </div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W34 TRANSLATION -->
+<section class="shot"><div class="cap"><div><div class="n">W34</div><h3>Translated carer view</h3><p>On desktop, the owner can preview exactly what a carer sees in another language, side by side with the original. Medicine names and numbers are locked and never translated. Desktop version of mobile screen 37.</p></div><div class="row"><div class="tags"><b>Owner + carer · AI</b><b>Side by side</b></div><button class="replay" data-t="w34">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w34"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/care-circle/jordan/preview</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav on"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Preview as Jordan</div><div class="lt rise" style="--i:1">Carer language</div></div><div class="row rise" style="--i:1"><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Translated by AI</span><div class="pills"><span>Română</span><span class="on">Polski</span><span>Português</span><span>Español</span></div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card rise" style="--i:2;padding:20px"><div class="h4">Original · English</div>
+      <div class="alert-w">Allergic to chicken. No treats from strangers.</div>
+      <div class="trow"><b>07:30</b><span>Breakfast: 40g kibble + warm water</span></div>
+      <div class="trow"><b>08:00</b><span>Morning walk, 25 min. Avoid the canal path</span></div>
+      <div class="trow"><b>18:00</b><span>Dinner + <span class="lock">Apoquel 5.4mg</span>, one tablet hidden in cheese</span></div>
+      <div class="trow"><b>22:00</b><span>Last wee, then crate. Leave the radio on low</span></div>
+      <div class="trow"><b>Vet</b><span>Riverside Vets · <span class="lock">020 7946 0000</span></span></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:20px;border:1.5px solid var(--accent)"><div class="h4">Jordan sees · Polski</div>
+      <div class="alert-w">Uczulona na kurczaka. Żadnych smakołyków od obcych.</div>
+      <div class="trow pop" style="--i:6"><b>07:30</b><span>Śniadanie: 40 g karmy + ciepła woda</span></div>
+      <div class="trow pop" style="--i:8"><b>08:00</b><span>Poranny spacer, 25 min. Omijaj ścieżkę przy kanale</span></div>
+      <div class="trow pop" style="--i:10"><b>18:00</b><span>Kolacja + <span class="lock">Apoquel 5.4mg</span>, jedna tabletka ukryta w serze</span></div>
+      <div class="trow pop" style="--i:12"><b>22:00</b><span>Ostatnie siku, potem klatka. Zostaw cicho włączone radio</span></div>
+      <div class="trow pop" style="--i:14"><b>Weterynarz</b><span>Riverside Vets · <span class="lock">020 7946 0000</span></span></div>
+    </div>
+  </div>
+  <div class="note-w rise" style="--i:5;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-lock"/></svg>Locked terms (gold) are copied exactly. Jordan can tap any line to see your original English.</div>
+</div></div></div></div></div></section>
+
+<!-- W35 LOST POSTER -->
+<section class="shot"><div class="cap"><div><div class="n">W35</div><h3>Lost-mode poster</h3><p>The generated poster at print size, with a matching social post and download options. The owner chooses what to include and where it goes. Desktop version of mobile screen 38.</p></div><div class="row"><div class="tags"><b>Owner · AI</b><b>Pop</b></div><button class="replay" data-t="w35">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w35"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/tag/poster</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav on"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main" style="display:grid;grid-template-columns:420px 1fr;gap:26px">
+  <div class="pop" style="--i:1;background:#fff;border-radius:8px;padding:24px;text-align:center;box-shadow:0 30px 60px -24px rgba(28,25,23,.5);border-top:14px solid var(--danger);align-self:start">
+    <div style="font-size:52px;font-weight:900;letter-spacing:.06em;color:var(--danger);line-height:1">MISSING</div>
+    <div style="font-family:var(--serif);font-size:40px;font-weight:600">Freddie</div>
+    <div style="height:220px;border-radius:10px;margin:12px 0;background:linear-gradient(160deg,#cfe0c3,#9fb88f);display:flex;align-items:flex-end;justify-content:center"><svg viewBox="0 0 230 130" style="width:250px"><use href="#dog"/></svg></div>
+    <div style="font-size:14px;line-height:1.5;color:#44403C">Small brown miniature dachshund, red collar with gold tag. Shy, so <b>please don't chase</b>. Last seen near Hyde Park, Tue 2 Dec.</div>
+    <div class="row" style="justify-content:center;gap:14px;margin-top:14px"><div style="width:70px;height:70px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:6px"></div><div style="text-align:left;font-size:13px"><b>Scan the code or call</b><br>Relayed number<br><b style="font-size:16px">0300 000 0001</b></div></div>
+  </div>
+  <div>
+    <div class="sub rise">Lost mode is on</div><div class="lt rise" style="--i:1">Missing poster</div>
+    <div class="rise" style="--i:2;margin-top:10px"><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Written from her approved finder details</span></div>
+    <div class="card rise" style="--i:3;padding:4px 18px;margin-top:16px">
+      <div class="row" style="height:50px"><span style="flex:1;font-size:14px">Photo</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Last seen area</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Relayed phone number</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Reward</span><div class="sw"></div></div>
+    </div>
+    <div class="card rise" style="--i:4;padding:16px;margin-top:14px"><div class="h4">Social post</div><div style="font-size:14px;line-height:1.55"><b>MISSING: Freddie</b>, a small brown dachshund, near Hyde Park since Tuesday. She's shy, so please don't chase. Scan her tag or call 0300 000 0001. Please share.</div></div>
+    <div class="row rise" style="--i:5;gap:10px;margin-top:16px"><button class="btn light">Download A4 PDF</button><button class="btn light">Copy post</button><button class="btn primary">Share</button></div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W36 AI & DATA -->
+<section class="shot"><div class="cap"><div><div class="n">W36</div><h3>AI &amp; your data</h3><p>Per-feature AI controls, plain-English promises and a full AI activity log showing what each feature read and when. Important for GDPR, owner trust and investor due diligence. Desktop version of mobile screen 39.</p></div><div class="row"><div class="tags"><b>Owner · trust</b><b>Toggles · log</b></div><button class="replay" data-t="w36">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w36"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/settings/ai</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav on"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Account</div><div class="lt rise" style="--i:1">AI &amp; your data</div></div><span class="chip ok rise" style="--i:1">AI features are opt-in</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card rise" style="--i:2;padding:4px 18px"><div class="h4" style="margin-top:14px">Features</div>
+      <div class="row" style="height:56px"><div style="flex:1"><b style="font-size:14px">Read my documents</b><div class="sub">Smart import</div></div><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:56px;border-top:1px solid var(--muted)"><div style="flex:1"><b style="font-size:14px">Gap check suggestions</b></div><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:56px;border-top:1px solid var(--muted)"><div style="flex:1"><b style="font-size:14px">Carers can ask questions</b><div class="sub">Only about what they can see</div></div><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:56px;border-top:1px solid var(--muted)"><div style="flex:1"><b style="font-size:14px">Care log summaries</b></div><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:56px;border-top:1px solid var(--muted);margin-bottom:6px"><div style="flex:1"><b style="font-size:14px">Translate for carers</b></div><div class="sw"></div></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:18px"><div class="h4">Our promises</div>
+      <div class="ck"><span class="cb on"></span>Never used to train AI models (contractual no-training terms)</div>
+      <div class="ck"><span class="cb on"></span>Processed in the UK/EU where possible</div>
+      <div class="ck"><span class="cb on"></span>No medical advice; the assistant points to your vet</div>
+      <div class="ck"><span class="cb on"></span>Nothing AI writes is saved without your approval</div>
+      <div class="ck"><span class="cb on"></span>Turn any feature off and its access stops immediately</div>
+    </div>
+  </div>
+  <div class="card rise" style="--i:4;margin-top:18px;overflow:hidden"><div class="h4" style="padding:14px 16px 0">AI activity log</div><table><thead><tr><th>When</th><th>Feature</th><th>What it read</th><th>Result</th></tr></thead><tbody>
+    <tr><td class="sub">Today 9:14</td><td>Ask about Freddie</td><td>Everyday life · Treats (Jordan's view)</td><td><span class="chip ok">Answered with source</span></td></tr>
+    <tr><td class="sub">Today 9:16</td><td>Ask about Freddie</td><td>None, medical question</td><td><span class="chip gold">Routed to vet</span></td></tr>
+    <tr><td class="sub">Yesterday</td><td>Smart import</td><td>vaccination-card.jpg</td><td><span class="chip ok">5 fields · you approved</span></td></tr>
+  </tbody></table></div>
+</div></div></div></div></div></section>
 
 </main>
 <footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Web layouts of the same responsive app. Placeholder people and data. Motion turns off under <code>prefers-reduced-motion</code>.</p></footer>

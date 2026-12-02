@@ -6,7 +6,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 |---|---|
 | `index.html` | Overview page with links to both versions |
 | `mobile.html` | 52 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 9 letter / long stay / rehoming) |
-| `web.html` | 27 desktop screens: core product, admin, investor, partner, verification, letter, temporary care and rehoming |
+| `web.html` | 36 desktop screens: core product, admin, investor, partner, verification, letter, temporary care, rehoming and AI |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -45,6 +45,8 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Web, nose-print identity:** Verify an identity record
 
 **Web, letter, temporary care & rehoming:** Personal letter builder · Letter release & version history · Temporary or permanent? (decision) · Temporary care plan with live vet authorisation · Temporary care dashboard · Rehoming transfer · New owner accepts
+
+**Web, AI features:** Smart document import · Voice interview · Ask about Freddie with sources · Gap check · Care log summary · Drafting help (side-by-side) · Translated carer view · Lost-mode poster · AI & your data (controls + activity log)
 
 ## Nose-print principles
 
