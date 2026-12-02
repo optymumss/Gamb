@@ -5,9 +5,9 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `workflows.html` | 12 user journeys, step by step, linking each mobile screen to its desktop version |
-| `mobile.html` | 53 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 10 letter / temporary care / rehoming) |
-| `web.html` | 55 desktop screens: core product, admin, MVP-required, investor, partner, nose-print identity, letter, temporary care, rehoming, AI and good-to-have |
+| `workflows.html` | 13 user journeys, step by step, linking each mobile screen to its desktop version |
+| `mobile.html` | 63 mobile screens: every desktop screen has a mobile version except the admin dashboard |
+| `web.html` | 56 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -36,6 +36,10 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Mobile, nose-print identity:** Nose print profile · Handover verification · Identity evidence pack
 
 **Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Arrange care start (temporary or permanent?) · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route (links to temporary care) · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
+
+**Mobile, investor, partner & verification:** Pilot metrics · Growth loop · Research insights · Unit economics (live sliders) · Trust centre · Data room · Breeder portal · Dogument for Business · Partner insights · Verify a record
+
+**Web, breeder handover:** New owner accepts from breeder (W56)
 
 **Web, core:** Welcome · Found-dog page · Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 
