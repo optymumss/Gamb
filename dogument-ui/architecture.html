@@ -203,10 +203,10 @@ h2[id]{scroll-margin-top:80px}
       <li><span>Renewals, receipts and cancellation go through Stripe's billing portal.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-stripe,n-db,n-email">Trace on map</button></div>
     <div class="flowc"><h3>Delete my account</h3><div class="who">Export &amp; delete · mobile 19 · web W9</div><ol>
-      <li><span>The owner confirms. A <em>background job</em> revokes every grant, deletes files from <em>storage</em>, removes database rows and any nose-print template.</span></li>
+      <li><span>The owner confirms. A <em>background job</em> revokes every grant, deletes files from <em>storage</em>, removes database rows and any nose-print template. Records under a <em>legal hold</em> for an open concern case are kept until the case closes, as the privacy policy explains.</span></li>
       <li><span>Stripe keeps billing records, as the law requires.</span></li>
       <li><span>Backups expire within 35 days. The deletion is recorded without personal data.</span></li></ol>
-      <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe">Trace on map</button></div>
+      <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe,n-cases">Trace on map</button></div>
     <div class="flowc"><h3>Sign in with Face ID</h3><div class="who">Returning owner signs in · mobile 69 · web W62</div><ol>
       <li><span>The app asks <em>authentication</em> for a one-time passkey challenge.</span></li>
       <li><span>The iPhone confirms with Face ID (or the Mac with Touch ID) and signs the challenge. The face or fingerprint never leaves the device.</span></li>
@@ -256,7 +256,7 @@ h2[id]{scroll-margin-top:80px}
   </div>
 
   <h2 id="services">Services and costs</h2>
-  <p class="sec-lede">Suggested providers, what each one holds, and when it's needed. Costs are rough monthly estimates for a pilot of up to a few hundred users. They match the £20–£100 a month in the original plan, excluding paid professional services.</p>
+  <p class="sec-lede">Suggested providers, what each one holds, and when it's needed. Costs are rough monthly estimates for a pilot of up to a few hundred users. With backups, the revocation store and SMS included, the pilot comes to roughly <b>£60–£120 a month</b>, a little above the £20–£100 in the original plan, excluding paid professional services.</p>
   <table>
     <thead><tr><th>Service</th><th>Job</th><th>Suggested provider</th><th>Personal data it holds</th><th>When</th><th>Rough cost / month</th></tr></thead>
     <tbody>
@@ -272,6 +272,15 @@ h2[id]{scroll-margin-top:80px}
       <tr><td><b>Nose-print matching</b></td><td>Identity verification</td><td>Dogument-owned service (build or licence TBD)</td><td>Encrypted templates</td><td><span class="chip later">After trial</span></td><td>TBD after trial</td></tr>
       <tr><td><b>Wallet passes</b></td><td>Apple and Google Wallet ID card</td><td>Apple PassKit, Google Wallet API</td><td>Pass content only</td><td><span class="chip later">After pilot</span></td><td>Apple developer fee</td></tr>
       <tr><td><b>Print &amp; fulfilment</b></td><td>Tags, ID cards, Life Books</td><td>Print-on-demand partner</td><td>Delivery address per order</td><td><span class="chip later">After pilot</span></td><td>Per order</td></tr>
+      <tr><td><b>Bot protection</b></td><td>Challenges on sign-up, invites and finder messages</td><td>Cloudflare Turnstile</td><td>None stored</td><td><span class="chip mvp">MVP</span></td><td>£0</td></tr>
+      <tr><td><b>Feature flags</b></td><td>Kill switches for risky features and integrations</td><td>Vercel Edge Config</td><td>None</td><td><span class="chip mvp">MVP</span></td><td>Included with hosting</td></tr>
+      <tr><td><b>Session revocation store</b></td><td>Instant sign-out of one user or everyone</td><td>Upstash Redis (London)</td><td>Session IDs and versions only</td><td><span class="chip mvp">MVP</span></td><td>£0–£10</td></tr>
+      <tr><td><b>Audit archive &amp; off-site backups</b></td><td>Write-once security log and encrypted nightly backups in a separate account</td><td>S3-compatible storage with object lock (e.g. AWS S3 or Cloudflare R2, UK/EU)</td><td>Audit events; encrypted backup copies</td><td><span class="chip mvp">MVP</span></td><td>£1–£10</td></tr>
+      <tr><td><b>Push notifications</b></td><td>Scan alerts, expiring access, reminders</td><td>Web Push (APNs/FCM if store apps)</td><td>Device push tokens</td><td><span class="chip mvp">MVP</span></td><td>£0</td></tr>
+      <tr><td><b>Trust &amp; safety</b></td><td>Concern cases, evidence packs, legal hold, suspensions</td><td>Built into the app and admin tools</td><td>Case details, evidence links</td><td><span class="chip mvp">MVP</span></td><td>No extra service (staff time)</td></tr>
+      <tr><td><b>Code &amp; deploys</b></td><td>Repos, reviews, CI, journey tests</td><td>GitHub (company organisation) + Actions</td><td>None</td><td><span class="chip mvp">MVP</span></td><td>£0–£15 (Mac build minutes extra if used)</td></tr>
+      <tr><td><b>Read replica</b></td><td>Isolated reporting and admin queries</td><td>Database provider add-on</td><td>Copy of database</td><td><span class="chip later">After pilot</span></td><td>Provider add-on price</td></tr>
+      <tr><td><b>App store accounts</b></td><td>Publishing store apps (if wanted)</td><td>Apple Developer Program, Google Play</td><td>None</td><td><span class="chip later">When store apps start</span></td><td>$99/yr Apple · $25 once Google</td></tr>
       <tr><td><b>Domain</b></td><td>dogument.co.uk and subdomains</td><td>Existing registrar</td><td>None</td><td><span class="chip mvp">MVP</span></td><td>£10–£30 / year</td></tr>
     </tbody>
   </table>
@@ -371,7 +380,7 @@ h2[id]{scroll-margin-top:80px}
     <thead><tr><th>Phase</th><th>What's running</th><th>Rough cost</th></tr></thead>
     <tbody>
       <tr><td><b>Building</b></td><td>Local development and free preview builds</td><td>£0–£10 / month</td></tr>
-      <tr><td><b>Pilot</b> (10–20 owners and carers)</td><td>Paid hosting (free tiers forbid commercial use or lack backups), database with backups, email, monitoring, revocation store, off-site backup storage</td><td>About £50–£90 / month</td></tr>
+      <tr><td><b>Pilot</b> (10–20 owners and carers)</td><td>Paid hosting (free tiers forbid commercial use or lack backups), database with backups, email, monitoring, revocation store, off-site backup storage</td><td>About £60–£120 / month</td></tr>
       <tr><td><b>After the pilot</b></td><td>Grows with usage, plus SMS, AI and analytics</td><td>£100+ / month</td></tr>
       <tr><td><b>Store apps</b> (when wanted)</td><td>The same app wrapped with Capacitor and built on the Mac with Xcode and Android Studio. Apple Developer Program $99/year, Google Play $25 once. Apple needs a D-U-N-S number for Dogument Ltd, so apply early.</td><td>Fees only</td></tr>
     </tbody>
@@ -455,7 +464,7 @@ const LINKS = [
   ['n-api','n-auth'],['n-api','n-share'],['n-api','n-ai'],['n-api','n-nose'],
   ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-cases'],['n-cases','n-audit'],['n-cases','n-files'],['n-api','n-captcha'],['n-edge','n-flags'],['n-api','n-revoke'],['n-auth','n-revoke'],['n-api','n-audit'],['n-jobs','n-backup'],['n-api','n-replica'],
   ['n-api','n-stripe'],['n-ai','n-llm'],['n-ai','n-stt'],['n-api','n-sms'],['n-api','n-maps'],['n-api','n-analytics'],['n-api','n-monitor'],
-  ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai']
+  ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai'],['n-ci','n-monitor']
 ];
 const INFO = {
   'n-native':'Later: the same web app wrapped with Capacitor for the App Store and Google Play, built locally on the Mac with Xcode and Android Studio. Adds native camera, push and Face ID prompts; talks to the same app server.',
@@ -493,7 +502,7 @@ const INFO = {
   'n-maps':'The finder\'s browser shares a location pin, only with their permission.',
   'n-analytics':'Pseudonymous product analytics that power the pilot metrics (mobile 54, W11).',
   'n-monitor':'Error tracking, uptime alerts and a public status page used during incidents, with personal data scrubbed.',
-  'n-ci':'GitHub holds the code. Actions runs type checks, unit tests, access-rule tests, end-to-end journey tests on phone and desktop sizes, secret and licence scans, and database migrations, then deploys after review.'
+  'n-ci':'GitHub holds the code; each release is reported to monitoring so errors can be traced to a deploy. Actions runs type checks, unit tests, access-rule tests, end-to-end journey tests on phone and desktop sizes, secret and licence scans, and database migrations, then deploys after review.'
 };
 const svg = document.getElementById('wires'), diagram = document.getElementById('diagram');
 function center(el, side){ const d = diagram.getBoundingClientRect(), r = el.getBoundingClientRect();

@@ -208,6 +208,36 @@ def consistency(msrc, wsrc, fsrc, isrc, asrc, rsrc, mob, web):
         errs.append(f'workflows.html headline says "{mm.group(1)} journeys", actual {nj}')
     return errs
 
+def architecture_checks(asrc):
+    """The system map must be self-consistent: every service described, connected and costed."""
+    import html as _h
+    errs = []
+    nodes = re.findall(r'<button class="node [^"]*" id="(n-[a-z]+)"><b>([^<]+)</b>', asrc)
+    ids = {i for i, _ in nodes}
+    info = set(re.findall(r"\s'(n-[a-z]+)':'", asrc))
+    links = re.findall(r"\['(n-[a-z]+)','(n-[a-z]+)'\]", asrc)
+    linked = {x for l in links for x in l}
+    for i in sorted(ids - info): errs.append(f'architecture: {i} has no description')
+    for i in sorted(ids - linked): errs.append(f'architecture: {i} is not connected to anything')
+    for x in sorted(linked - ids): errs.append(f'architecture: a connection uses unknown service {x}')
+    for tr in re.findall(r'data-trace="([^"]+)"', asrc):
+        for x in tr.split(','):
+            if x not in ids: errs.append(f'architecture: a traced flow uses unknown service {x}')
+    table = asrc.split('id="services"')[1].split('</table>')[0] if 'id="services"' in asrc else ''
+    rows = _h.unescape(' '.join(re.findall(r'<tr><td><b>([^<]+)</b>', table))).lower()
+    # services that are part of the app itself or the browser don't need their own cost row
+    builtin = {'n-pwa', 'n-public', 'n-partner', 'n-admin', 'n-api', 'n-share', 'n-ai', 'n-jobs', 'n-consent', 'n-maps', 'n-tpl', 'n-native'}
+    aliases = {'n-edge': 'hosting', 'n-auth': 'auth', 'n-db': 'database', 'n-files': 'storage', 'n-secrets': 'hosting',
+               'n-audit': 'audit archive', 'n-backup': 'off-site backups', 'n-revoke': 'revocation', 'n-flags': 'feature flags',
+               'n-captcha': 'bot protection', 'n-replica': 'read replica', 'n-push': 'push', 'n-cases': 'trust', 'n-stripe': 'payments',
+               'n-email': 'email', 'n-sms': 'sms', 'n-llm': 'language model', 'n-stt': 'speech', 'n-wallet': 'wallet',
+               'n-print': 'print', 'n-analytics': 'analytics', 'n-monitor': 'monitoring', 'n-ci': 'code', 'n-nose': 'nose-print'}
+    for i, name in nodes:
+        if i in builtin: continue
+        key = aliases.get(i, _h.unescape(name).lower().split(' ')[0])
+        if key not in rows: errs.append(f'architecture: "{_h.unescape(name)}" is on the map but not in the services and costs table')
+    return errs
+
 def main():
     mpath, wpath, fpath = ROOT / 'mobile.html', ROOT / 'web.html', ROOT / 'workflows.html'
     msrc, wsrc, fsrc = mpath.read_text(), wpath.read_text(), fpath.read_text()
@@ -226,6 +256,7 @@ def main():
     msrc2, wsrc2, fsrc2 = mpath.read_text(), wpath.read_text(), fpath.read_text()
     isrc = (ROOT / 'index.html').read_text(); asrc = (ROOT / 'architecture.html').read_text(); rsrc = (ROOT / 'README.md').read_text()
     cerrs = consistency(msrc2, wsrc2, fsrc2, isrc, asrc, rsrc, mob, web)
+    cerrs += architecture_checks(asrc)
     if cerrs:
         print('Consistency problems:'); [print(' -', x) for x in cerrs]; sys.exit(2)
     print(f'OK: {len(JOURNEYS)} journeys, {len(mob)} mobile screens, {len(web)} desktop screens, all references consistent')
