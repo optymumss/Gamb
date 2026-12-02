@@ -44,6 +44,7 @@ Act as a security reviewer first. List the top three ways a malicious user could
 ## Tests we always want
 - Row-level security: a carer cannot read after expiry or revocation; owners cannot read other owners' dogs; public pages expose only approved fields
 - Every new API route: unauthenticated, wrong-role and other-user requests are rejected
+- Journeys: each journey on the Workflows page is a Playwright end-to-end test, run at an iPhone size and a desktop size. A pull request that breaks a journey on either layout fails
 
 ## Working style
 - Small pull requests with a clear description; preview deploy for each

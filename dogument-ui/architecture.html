@@ -96,7 +96,7 @@ h2[id]{scroll-margin-top:80px}
 <div class="wrap">
   <div class="eyebrow">Dogument · Technical architecture</div>
   <h1>One app, a few trusted services.</h1>
-  <p class="lede">A deliberately simple, managed-services architecture for the pilot: one responsive web app (installable as a PWA) and one database, with security enforced in the database itself, plus a small set of specialist services. Everything sits in company-owned accounts, hosted in the UK/EU where possible. Provider names are suggestions to discuss, not commitments.</p>
+  <p class="lede">The services behind every screen on the <a href="mobile.html" style="color:var(--accent);font-weight:600">mobile</a> and <a href="web.html" style="color:var(--accent);font-weight:600">desktop</a> concepts and every journey on the <a href="workflows.html" style="color:var(--accent);font-weight:600">Workflows</a> page. A deliberately simple, managed-services architecture for the pilot: one responsive web app (installable as a PWA) and one database, with security enforced in the database itself, plus a small set of specialist services. Everything sits in company-owned accounts, hosted in the UK/EU where possible. Provider names are suggestions to discuss, not commitments.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
     <span class="pill"><i style="background:#1C1917"></i>Clients</span><span class="pill"><i style="background:#fff;border:1px solid #ccc"></i>Edge</span><span class="pill"><i style="background:#FBF6EE;border:1px solid #ecd9b2"></i>Dogument services</span><span class="pill"><i style="background:#F3F7F2;border:1px solid #cfe0c3"></i>Data</span><span class="pill"><i style="background:#fff;border:1px dashed #aaa"></i>Dashed = after the pilot</span>
   </div>
@@ -154,7 +154,7 @@ h2[id]{scroll-margin-top:80px}
       <button class="node ext" id="n-maps"><b>Location</b><small>"Share where she is" pin</small><span class="tag">Browser geolocation</span></button>
       <button class="node ext" id="n-analytics"><b>Product analytics</b><small>Pilot metrics, funnels, cohorts</small><span class="tag">e.g. PostHog (EU)</span></button>
       <button class="node ext" id="n-monitor"><b>Monitoring</b><small>Errors, uptime, alerts, public status page</small><span class="tag">e.g. Sentry</span></button>
-      <button class="node ext" id="n-ci"><b>Code &amp; deploys</b><small>Reviews, preview builds, migrations, access-rule tests, secret and licence scans</small><span class="tag">GitHub + Actions</span></button>
+      <button class="node ext" id="n-ci"><b>Code &amp; deploys</b><small>Reviews, preview builds, migrations, access-rule and journey tests, secret and licence scans</small><span class="tag">GitHub + Actions</span></button>
     </div>
     <div class="info" id="info"><span style="font-size:20px">ⓘ</span><span id="infotext">Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.</span></div>
   </div>
@@ -223,6 +223,18 @@ h2[id]{scroll-margin-top:80px}
       <li><span>The <em>database</em> is restored to a point in time, or from the <em>off-site backup</em> in the separate account if the main one is compromised.</span></li>
       <li><span>Files come back from <em>file storage</em> versions or the off-site copy. Record counts are checked before switching back.</span></li></ol>
       <button data-trace="n-public,n-edge,n-api,n-db,n-files,n-backup,n-monitor">Trace on map</button></div>
+    <div class="flowc"><h3>Temporary care</h3><div class="who">Temporary care · mobile 47 → 48 → 49 → 10 → 50 · web W23 → W24 → W24 → W48 → W25</div><ol>
+      <li><span>The owner sets dates, supplies, spending and a vet limit. The <em>app server</em> saves the plan and creates a time-limited grant in <em>sharing &amp; access</em>, for any length of time.</span></li>
+      <li><span>A <em>background job</em> generates the signed vet authorisation PDF in <em>file storage</em>; <em>email</em> sends it to the carer and the vet.</span></li>
+      <li><span>The carer accepts the invite (signing in and accepting terms if new). Check-ins and supply reminders run as scheduled jobs with <em>push</em> alerts.</span></li>
+      <li><span>On the end date, the grant expires automatically and the <em>revocation store</em> ends the carer's sessions. Ownership never changes.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-jobs,n-files,n-email,n-push,n-revoke">Trace on map</button></div>
+    <div class="flowc"><h3>Rehoming transfer</h3><div class="who">Rehoming · mobile 51 → 53 → 52 · web W26 → W27 → W26</div><ol>
+      <li><span>The owner chooses the new owner (or a partner rescue). <em>Email</em> sends the invitation; the new owner accepts.</span></li>
+      <li><span>The new owner's iPhone scan is checked by the <em>nose-print service</em> against the stored <em>template</em>.</span></li>
+      <li><span>A <em>background job</em> holds a 24-hour cooling-off period, then moves ownership of the Life File, tag and letter in the <em>database</em> in one transaction, and reminds both people about the microchip keeper update.</span></li>
+      <li><span>The previous owner's access ends (unless invited back), recorded in the <em>audit archive</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-nose,n-tpl,n-jobs,n-audit,n-revoke">Trace on map</button></div>
   </div>
 
   <h2 id="services">Services and costs</h2>
@@ -348,7 +360,7 @@ h2[id]{scroll-margin-top:80px}
   <p class="sec-lede">The stack is chosen so everything lives as code in the repository, where Claude Code can read, change, test and run it. You review every change.</p>
   <div class="grid3">
     <div class="box"><b>Where it runs</b><ul><li>Claude Code on your Mac for day-to-day work, including Xcode and Android Studio builds for store apps</li><li>Cloud sessions for quick changes and reviews</li><li>Connectors for Supabase and Vercel, pointed at <strong style="color:var(--fg)">development</strong> only</li></ul></div>
-    <div class="box"><b>Workflow</b><ul><li>One feature per branch; Claude Code opens a pull request with tests</li><li>Preview deployment for every pull request</li><li>You review and merge; CI runs lint, types, tests, RLS tests and secret scanning</li></ul></div>
+    <div class="box"><b>Workflow</b><ul><li>One feature per branch; Claude Code opens a pull request with tests</li><li>The journey map is the single source of truth: Workflows page, navigation and end-to-end tests come from it</li><li>Preview deployment for every pull request</li><li>You review and merge; CI runs lint, types, tests, RLS tests and secret scanning</li></ul></div>
     <div class="box"><b>Guardrails</b><ul><li>No production keys or real customer data in development</li><li>Security review before every feature (threat model first)</li><li>Access-rule tests are mandatory: they catch the AI's mistakes too</li></ul></div>
   </div>
   <div class="cmd"><div class="cmdh"><b>Starter CLAUDE.md</b><span class="sub">Also in the repo at docs/CLAUDE.starter.md</span><button id="copyClaude">Copy</button></div><pre id="claudeMd"># CLAUDE.md — Dogument
@@ -397,6 +409,7 @@ Act as a security reviewer first. List the top three ways a malicious user could
 ## Tests we always want
 - Row-level security: a carer cannot read after expiry or revocation; owners cannot read other owners&#x27; dogs; public pages expose only approved fields
 - Every new API route: unauthenticated, wrong-role and other-user requests are rejected
+- Journeys: each journey on the Workflows page is a Playwright end-to-end test, run at an iPhone size and a desktop size. A pull request that breaks a journey on either layout fails
 
 ## Working style
 - Small pull requests with a clear description; preview deploy for each
@@ -407,7 +420,7 @@ Act as a security reviewer first. List the top three ways a malicious user could
   <h2 id="env">Environments and delivery</h2>
   <div class="grid3">
     <div class="box"><b>Three environments</b>Development, staging (a preview build for every pull request) and production, each with its own database and keys. No real customer data outside production.</div>
-    <div class="box"><b>Automated pipeline</b>GitHub Actions runs type checks, tests and database migration checks on every pull request. Merging to main deploys to production after review.</div>
+    <div class="box"><b>Automated pipeline</b>GitHub Actions runs type checks, tests and database migration checks on every pull request. Each journey on the Workflows page is also an end-to-end test, run at phone and desktop sizes, so a change that breaks a journey on either layout can't be merged. Merging to main deploys to production after review.</div>
     <div class="box"><b>Company-owned accounts</b>Every service is registered to Dogument Ltd with at least two administrators, so the company never depends on one person's login. Runbooks and architecture decisions are kept in the repository.</div>
   </div>
   <p class="sec-lede" style="margin-top:30px">Related pages: <a href="workflows.html" style="color:var(--accent);font-weight:600">Workflows</a> shows the user journeys these services support.</p>
@@ -458,7 +471,7 @@ const INFO = {
   'n-maps':'The finder\'s browser shares a location pin, only with their permission.',
   'n-analytics':'Pseudonymous product analytics that power the pilot metrics (mobile 54, W11).',
   'n-monitor':'Error tracking, uptime alerts and a public status page used during incidents, with personal data scrubbed.',
-  'n-ci':'GitHub holds the code. Actions runs type checks, tests, access-rule tests, secret and licence scans, and database migrations, then deploys after review.'
+  'n-ci':'GitHub holds the code. Actions runs type checks, unit tests, access-rule tests, end-to-end journey tests on phone and desktop sizes, secret and licence scans, and database migrations, then deploys after review.'
 };
 const svg = document.getElementById('wires'), diagram = document.getElementById('diagram');
 function center(el, side){ const d = diagram.getBoundingClientRect(), r = el.getBoundingClientRect();
