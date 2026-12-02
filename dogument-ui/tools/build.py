@@ -17,20 +17,21 @@ ROOT = Path(__file__).resolve().parent.parent
 # (journey title, who, [(step label, mobile screen number, desktop W number)])
 # None means the step only exists in one version (only the admin dashboard).
 JOURNEYS = [
-    ("Owner gets started", "Owner", [("Welcome", 1, 54), ("Cookie choices", 65, 58), ("Sign in", 9, 1), ("Create account", 64, 57), ("Add a dog", 12, 50), ("Smart import", 31, 28), ("Voice interview", 32, 29), ("Home", 2, 2)]),
-    ("Build the Life File", "Owner", [("Life File", 3, 3), ("Edit a section", 13, 51), ("Story & evidence", 4, 4), ("Upload a document", 14, 4), ("Gap check", 34, 31), ("Annual review", 23, 42)]),
-    ("Share with a carer", "Owner → carer", [("Care Circle", 6, 5), ("Share care", 5, 5), ("Accept invite", 10, 48), ("Carer view", 7, 6), ("Ask about Freddie", 33, 30), ("Translated view", 37, 34), ("Care log", 22, 32), ("Summary", 35, 32), ("Revoke", 6, 5), ("Access ended", 11, 49)]),
-    ("Be ready for an emergency", "Owner", [("Her people", 16, 53), ("First 24", 15, 52), ("AI draft", 36, 33), ("Letter questions", 44, 21), ("Letter draft", 45, 21), ("Write by hand", 28, 7), ("Who can read it", 46, 22)]),
-    ("Lost dog", "Owner → finder", [("Tag & finder", 17, 8), ("Lost-mode poster", 38, 35), ("Found-dog page", 8, 55), ("Scan alert", 26, 45)]),
+    ("Owner gets started", "Owner", [("Welcome", 1, 54), ("Cookie choices", 65, 58), ("Sign in", 9, 1), ("Create account", 64, 57), ("Add a dog", 12, 50), ("Smart import", 31, 28), ("Home", 2, 2)]),
+    ("Build the Life File", "Owner", [("Life File", 3, 3), ("Fill in by voice", 32, 29), ("Edit a section", 13, 51), ("Story & evidence", 4, 4), ("Upload a document", 14, 4), ("Gap check", 34, 31), ("Annual review", 23, 42)]),
+    ("Share with a carer", "Owner → carer → owner", [("Care Circle", 6, 5), ("Share care", 5, 5), ("Accept invite", 10, 48), ("Carer view", 7, 6), ("Choose language", 37, 34), ("Ask about Freddie", 33, 30), ("Post updates", 22, 32), ("Owner reads summary", 35, 32), ("Revoke", 6, 5), ("Access ended", 11, 49)]),
+    ("Be ready for an emergency", "Owner", [("Her people", 16, 53), ("First 24", 15, 52), ("AI draft", 36, 33)]),
+    ("Write the personal letter", "Owner", [("Life File", 3, 3), ("Letter questions", 44, 21), ("Letter draft", 45, 21), ("Write by hand", 28, 7), ("Who can read it", 46, 22)]),
+    ("Lost dog", "Owner → finder → owner", [("Tag & finder", 17, 8), ("Lost-mode poster", 38, 35), ("Found-dog page", 8, 55), ("Scan alert", 26, 45)]),
     ("Temporary care", "Owner → carer", [("Care Circle", 6, 5), ("Arrange care", 47, 23), ("Plan", 48, 24), ("Vet authorisation", 49, 24), ("Check-ins", 50, 25)]),
-    ("Rehoming", "Owner → new owner", [("Care Circle", 6, 5), ("Arrange care", 47, 23), ("Choose route", 51, 26), ("Nose-print check", 42, 39), ("Transfer checklist", 52, 26), ("New owner accepts", 53, 27)]),
+    ("Rehoming", "Owner → new owner", [("Care Circle", 6, 5), ("Arrange care", 47, 23), ("Choose route", 51, 26), ("New owner accepts", 53, 27), ("Transfer checklist", 52, 26)]),
     ("Breeder handover", "Breeder → new owner", [("Breeder portal", 60, 17), ("Verify the puppy", 42, 39), ("New owner accepts", 40, 56)]),
     ("Nose-print identity", "Owner → police / insurer", [("Capture", 30, 38), ("Nose print profile", 41, 37), ("Evidence pack", 43, 40), ("Verify a record", 63, 20)]),
-    ("Account & trust", "Owner", [("Settings", 18, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Membership", 20, 9), ("Privacy policy", 66, 59), ("Terms & refunds", 67, 60), ("Trust centre", 58, 15)]),
-    ("Everyday extras", "Owner", [("Dogs & household", 21, 41), ("Health & weight", 27, 46), ("ID card & Wallet", 25, 44), ("Handover sheet", 29, 47), ("Life Book", 24, 43)]),
-    ("Founders, investors & partners", "Founders · investors · partners", [("Pilot metrics", 54, 11), ("Growth loop", 55, 12), ("Research", 56, 13), ("Unit economics", 57, 14), ("Data room", 59, 16), ("For Business", 61, 18), ("Partner insights", 62, 19)]),
-    ("When something goes wrong", "Everyone", [("Page not found", 68, 61), ("Access ended", 11, 49), ("Home", 2, 2)]),
-    ("Internal admin", "Dogument team · desktop only", [("Admin dashboard", None, 10)]),
+    ("Account & trust", "Owner", [("Settings", 18, 9), ("Membership", 20, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Privacy policy", 66, 59), ("Terms & refunds", 67, 60), ("Trust centre", 58, 15)]),
+    ("Everyday extras", "Owner", [("Dogs & household", 21, 41), ("Health & weight", 27, 46), ("ID card & Wallet", 25, 44), ("Handover sheet", 29, 47), ("Life Book", 24, 43)], "set"),
+    ("Founders, investors & partners", "Founders · investors · partners", [("Pilot metrics", 54, 11), ("Growth loop", 55, 12), ("Research", 56, 13), ("Unit economics", 57, 14), ("Data room", 59, 16), ("For Business", 61, 18), ("Partner insights", 62, 19)], "set"),
+    ("When something goes wrong", "Everyone", [("Page not found", 68, 61), ("Access ended", 11, 49), ("Home", 2, 2)], "set"),
+    ("Internal admin", "Dogument team · desktop only", [("Admin dashboard", None, 10)], "set"),
 ]
 
 e = H.escape
@@ -48,7 +49,7 @@ def web_ids(src):
 
 def check(mob, web):
     errors, usedM, usedW = [], set(), set()
-    for title, _, steps in JOURNEYS:
+    for title, _, steps, *_k in JOURNEYS:
         for label, mn, wn in steps:
             if mn is not None:
                 usedM.add(mn)
@@ -69,7 +70,7 @@ def link(version, num, mob):
 def jnav_for(version, num, mob):
     """Navigation block for one screen: journeys it belongs to, prev/next in the same version."""
     rows, other = [], set()
-    for title, _, steps in JOURNEYS:
+    for title, _, steps, *_k in JOURNEYS:
         idx = [i for i, s in enumerate(steps) if (s[1] if version == 'm' else s[2]) == num]
         for i in idx:
             cur = steps[i][1] if version == 'm' else steps[i][2]
@@ -81,7 +82,8 @@ def jnav_for(version, num, mob):
             prev, nxt = neighbour(range(i - 1, -1, -1)), neighbour(range(i + 1, len(steps)))
             p = f'<a href="{link(version, prev[1], mob)}">← {e(prev[0])}</a>' if prev else '<span class="end">Start</span>'
             n = f'<a href="{link(version, nxt[1], mob)}">{e(nxt[0])} →</a>' if nxt else '<span class="end">End</span>'
-            rows.append(f'<div class="jrow"><b>{e(title)}</b>{p}{n}</div>')
+            label = title + (' · any order' if _k else '')
+            rows.append(f'<div class="jrow"><b>{e(label)}</b>{p}{n}</div>')
             o = steps[i][2] if version == 'm' else steps[i][1]
             if o is not None: other.add(o)
     if not rows: return ''
@@ -124,13 +126,16 @@ def inject_web(src, web, mob):
 
 def cards(mob):
     out = []
-    for i, (title, who, steps) in enumerate(JOURNEYS):
+    for i, (title, who, steps, *kind) in enumerate(JOURNEYS):
+        is_set = bool(kind)
         chips = []
         for label, mn, wn in steps:
             ml = f'<a class="lk m" href="mobile.html#{mob[mn]}">Mobile {mn:02d}</a>' if mn else '<span class="lk off">Desktop only</span>'
             wl = f'<a class="lk w" href="web.html#w{wn}">Web W{wn}</a>' if wn else '<span class="lk off">Mobile only</span>'
             chips.append(f'<div class="step"><b>{e(label)}</b><div class="lks">{ml}{wl}</div></div>')
-        out.append(f'<section class="flow" style="--i:{i}"><div class="fh"><span class="no">{i+1:02d}</span><div><h2>{e(title)}</h2><div class="who">{e(who)}</div></div></div><div class="steps">' + '<span class="arr">→</span>'.join(chips) + '</div></section>')
+        sep = '<span class="arr">·</span>' if is_set else '<span class="arr">→</span>'
+        who_l = who + (' · any order' if is_set else '')
+        out.append(f'<section class="flow" style="--i:{i}"><div class="fh"><span class="no">{i+1:02d}</span><div><h2>{e(title)}</h2><div class="who">{e(who_l)}</div></div></div><div class="steps">' + sep.join(chips) + '</div></section>')
     return '\n'.join(out)
 
 def main():
