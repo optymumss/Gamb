@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dogument — Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1C1917;--accent:#A16207;--accent-soft:#F4E9D3;--gold:#C9A25E;--fg:#0C0A09;--secondary:#44403C;--muted:#EEEAE4;--muted-fg:#57534E;--border:#E2DDD6;--paper:#F6F2EC;--ok:#15803D;--ok-soft:#DCFCE7;
+  --serif:"Cormorant","Cormorant Garamond",Georgia,serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+button{font-family:inherit}
+body{font-family:var(--sans);color:var(--fg);-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 600px at 10% -10%,#efe6d6 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e7e1d8 0,transparent 55%),#FAFAF9}
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(250,250,249,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.top-nav div{max-width:1400px;margin:0 auto;padding:12px 32px;display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+.top-nav a{color:var(--secondary);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top-nav a.on{color:var(--fg)} .top-nav a:hover{color:var(--accent)}
+.top-nav .brand{font-family:var(--serif);font-size:22px;color:var(--fg);margin-right:auto}
+.wrap{max-width:1400px;margin:0 auto;padding:48px 32px 80px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 12px}
+h2{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1;margin:56px 0 8px}
+.lede{max-width:860px;color:var(--muted-fg);font-size:16px;line-height:1.55}
+.sec-lede{max-width:860px;color:var(--muted-fg);font-size:14.5px;line-height:1.55;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--border)}
+.pill i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* diagram */
+.diagram{position:relative;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:0 20px 40px -30px rgba(28,25,23,.35);margin-top:22px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#wires path{fill:none;stroke:#d9c49b;stroke-width:1.6;stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+#wires path.hot{stroke:var(--accent);stroke-width:2.4;stroke-dasharray:none;animation:none}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.layer{position:relative;z-index:1;display:grid;gap:12px;margin-bottom:34px}
+.layer:last-child{margin-bottom:0}
+.lh{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-fg);margin:0 0 -4px 2px;position:relative;z-index:1}
+.node{background:var(--paper);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .35s var(--spring),opacity .25s;text-align:left;font:inherit;color:inherit}
+.node:hover,.node.on{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.12)}
+.node:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.node.dim{opacity:.35}
+.node b{display:block;font-size:14px}
+.node small{display:block;font-size:12px;color:var(--muted-fg);margin-top:2px;line-height:1.35}
+.node .tag{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:#fff;border:1px solid var(--border);color:var(--secondary)}
+.node.client{background:#1C1917;color:#fff;border-color:#1C1917} .node.client small{color:rgba(255,255,255,.7)} .node.client .tag{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2)}
+.node.edge{background:#fff}
+.node.core{background:#FBF6EE;border-color:#ecd9b2}
+.node.data{background:#F3F7F2;border-color:#cfe0c3}
+.node.ext{background:#fff}
+.node.later{border-style:dashed}
+.c4{grid-template-columns:repeat(4,1fr)} .c5{grid-template-columns:repeat(5,1fr)} .c1{grid-template-columns:1fr} .c6{grid-template-columns:repeat(6,1fr)}
+.info{position:sticky;bottom:16px;z-index:5;margin-top:16px;background:#1C1917;color:#fff;border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.5;display:flex;gap:14px;align-items:flex-start;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.info b{color:var(--gold)}
+
+/* flows */
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px}
+.flowc{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px}
+.flowc h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.flowc .who{font-size:12.5px;color:var(--muted-fg);margin:2px 0 10px}
+.flowc ol{list-style:none;counter-reset:s}
+.flowc li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:7px 0;font-size:13.5px;line-height:1.45;border-top:1px solid var(--muted)}
+.flowc li::before{content:counter(s);width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:#6b4307;font-weight:700;font-size:11.5px;display:grid;place-items:center}
+.flowc li em{font-style:normal;font-weight:600;color:var(--fg)}
+.flowc button{margin-top:10px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:99px;border:1px solid var(--border);background:var(--paper);cursor:pointer;min-height:32px}
+.flowc button:hover{border-color:var(--accent)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);padding:12px 14px;background:var(--paper);border-bottom:1px solid var(--border)}
+td{padding:11px 14px;border-bottom:1px solid var(--muted);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:0}
+td b{font-weight:600}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.chip.mvp{background:var(--ok-soft);color:#14532d} .chip.later{background:var(--muted);color:var(--secondary)} .chip.pilot{background:var(--accent-soft);color:#6b4307}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.box{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;font-size:14px;line-height:1.55;color:var(--muted-fg)}
+.box b{display:block;color:var(--fg);font-size:15px;margin-bottom:6px}
+.box ul{padding-left:18px} .box li{margin:3px 0}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFFBEB;border:1px solid #fde68a;font-size:13px;color:#78350f;line-height:1.5}
+@media (prefers-reduced-motion:reduce){#wires path{animation:none}*{transition:none!important}}
+@media (max-width:900px){.c4,.c5,.c6{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a class="on" href="architecture.html">Architecture</a><a href="mobile.html">Mobile</a><a href="web.html">Web</a></div></nav>
+<div class="wrap">
+  <div class="eyebrow">Dogument · Technical architecture</div>
+  <h1>One app, a few trusted services.</h1>
+  <p class="lede">A deliberately simple, managed-services architecture for the pilot: one responsive web app (installable as a PWA) and one database, with security enforced in the database itself, plus a small set of specialist services. Everything sits in company-owned accounts, hosted in the UK/EU where possible. Provider names are suggestions to discuss, not commitments.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+    <span class="pill"><i style="background:#1C1917"></i>Clients</span><span class="pill"><i style="background:#fff;border:1px solid #ccc"></i>Edge</span><span class="pill"><i style="background:#FBF6EE;border:1px solid #ecd9b2"></i>Dogument services</span><span class="pill"><i style="background:#F3F7F2;border:1px solid #cfe0c3"></i>Data</span><span class="pill"><i style="background:#fff;border:1px dashed #aaa"></i>Dashed = after the pilot</span>
+  </div>
+
+  <h2>System map</h2>
+  <p class="sec-lede">Click any service to highlight what it talks to, or pick a flow below to trace it through the system.</p>
+  <div class="diagram" id="diagram">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="lh">Clients</div>
+    <div class="layer c4">
+      <button class="node client" id="n-pwa"><b>Owner &amp; carer app</b><small>Responsive web app / PWA · mobile 1–53, web W1–W56</small><span class="tag">Next.js · React</span></button>
+      <button class="node client" id="n-public"><b>Public pages</b><small>Found-dog page, verify a record, trust centre</small><span class="tag">No login</span></button>
+      <button class="node client" id="n-partner"><b>Partner portal</b><small>Breeders, rescues, professional carers</small><span class="tag">Same app · partner role</span></button>
+      <button class="node client" id="n-admin"><b>Admin &amp; insights</b><small>Internal team, founders, investors</small><span class="tag">Desktop · staff only</span></button>
+    </div>
+    <div class="lh">Edge</div>
+    <div class="layer c1">
+      <button class="node edge" id="n-edge"><b>Hosting, CDN &amp; firewall</b><small>HTTPS everywhere, static assets cached at the edge, rate limiting and bot protection on public pages and sign-in. London region.</small><span class="tag">e.g. Vercel (London) + WAF</span></button>
+    </div>
+    <div class="lh">Dogument services</div>
+    <div class="layer c5">
+      <button class="node core" id="n-api"><b>App server &amp; API</b><small>Pages, server actions and API routes. Every request runs as the signed-in user.</small><span class="tag">Next.js server · TypeScript</span></button>
+      <button class="node core" id="n-auth"><b>Authentication</b><small>Passkeys, email magic links, Apple and Google sign-in, optional 2FA, short-lived sessions</small><span class="tag">e.g. Supabase Auth</span></button>
+      <button class="node core" id="n-share"><b>Sharing &amp; access</b><small>Invites, roles, expiry, revocation, audit log. Enforced by database rules, not just the UI</small><span class="tag">Postgres row-level security</span></button>
+      <button class="node core" id="n-ai"><b>AI gateway</b><small>Builds prompts only from sections the user may see, adds sources, blocks medical advice, logs every call</small><span class="tag">Server-side only</span></button>
+      <button class="node core later" id="n-nose"><b>Nose-print matching</b><small>Feature extraction and matching. Owned by Dogument. Planned, not yet trialled</small><span class="tag">Separate service · Python</span></button>
+    </div>
+    <div class="lh">Data &amp; background work</div>
+    <div class="layer c5">
+      <button class="node data" id="n-db"><b>Database</b><small>Owners, dogs, Life File, care circle, audit log. Point-in-time recovery, daily backups</small><span class="tag">e.g. Supabase Postgres · London</span></button>
+      <button class="node data" id="n-files"><b>File storage</b><small>Documents and photos, encrypted, private by default, short-lived signed links</small><span class="tag">S3-compatible storage</span></button>
+      <button class="node data" id="n-jobs"><b>Background jobs</b><small>Reminders, access expiry, exports, deletions, PDF and poster generation</small><span class="tag">Queue + scheduled workers</span></button>
+      <button class="node data later" id="n-tpl"><b>Nose-print templates</b><small>Encrypted with a separate key, never exposed to the app or partners</small><span class="tag">Isolated store + KMS</span></button>
+      <button class="node data" id="n-secrets"><b>Secrets &amp; keys</b><small>API keys and signing keys, never in code</small><span class="tag">Platform secret manager</span></button>
+    </div>
+    <div class="lh">Third-party services</div>
+    <div class="layer c6">
+      <button class="node ext" id="n-stripe"><b>Payments</b><small>Membership, invoices, hosted billing portal</small><span class="tag">Stripe</span></button>
+      <button class="node ext" id="n-email"><b>Email</b><small>Invites, magic links, receipts</small><span class="tag">e.g. Postmark / Resend</span></button>
+      <button class="node ext" id="n-sms"><b>Calls &amp; SMS</b><small>Masked numbers for finders</small><span class="tag">e.g. Twilio</span></button>
+      <button class="node ext" id="n-push"><b>Push</b><small>Scan alerts, expiring access</small><span class="tag">Web Push</span></button>
+      <button class="node ext" id="n-llm"><b>Language model</b><small>Import, Q&amp;A, summaries, drafts, translation</small><span class="tag">e.g. Claude API · no-training terms</span></button>
+      <button class="node ext" id="n-stt"><b>Speech-to-text</b><small>Voice interview transcripts</small><span class="tag">Hosted STT</span></button>
+      <button class="node ext later" id="n-wallet"><b>Wallet passes</b><small>Apple &amp; Google Wallet ID card</small><span class="tag">PassKit · Google Wallet API</span></button>
+      <button class="node ext later" id="n-print"><b>Print &amp; fulfilment</b><small>Tags, ID cards, Life Books</small><span class="tag">Print partner API</span></button>
+      <button class="node ext" id="n-maps"><b>Location</b><small>"Share where she is" pin</small><span class="tag">Browser geolocation</span></button>
+      <button class="node ext" id="n-analytics"><b>Product analytics</b><small>Pilot metrics, funnels, cohorts</small><span class="tag">e.g. PostHog (EU)</span></button>
+      <button class="node ext" id="n-monitor"><b>Monitoring</b><small>Errors, uptime, alerts</small><span class="tag">e.g. Sentry</span></button>
+      <button class="node ext" id="n-ci"><b>Code &amp; deploys</b><small>Repos, reviews, CI, preview builds</small><span class="tag">GitHub + Actions</span></button>
+    </div>
+    <div class="info" id="info"><span style="font-size:20px">ⓘ</span><span id="infotext">Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.</span></div>
+  </div>
+
+  <h2>Key flows</h2>
+  <p class="sec-lede">How the most important journeys move through the services. "Trace" highlights the path on the map above.</p>
+  <div class="flows">
+    <div class="flowc"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 7 · web W5 → W48 → W6</div><ol>
+      <li><span>Owner picks sections and an end date. The <em>app server</em> stores an invite with a random, single-use token in the <em>database</em>.</span></li>
+      <li><span><em>Email</em> sends the link. The token expires and can be revoked.</span></li>
+      <li><span>Carer signs in through <em>authentication</em>. The <em>sharing</em> rules grant read access to the chosen sections only, until the end date.</span></li>
+      <li><span>Every page load re-checks access in the database. The <em>audit log</em> records views.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-auth">Trace on map</button></div>
+    <div class="flowc"><h3>Owner revokes access</h3><div class="who">Care Circle · mobile 6 → 11 · web W5 → W49</div><ol>
+      <li><span>Owner taps Revoke. The <em>app server</em> deletes the grant in the <em>database</em>.</span></li>
+      <li><span><em>Authentication</em> ends the carer's sessions on every device.</span></li>
+      <li><span>Database rules now refuse every request from that carer, even with an old link or cached page.</span></li>
+      <li><span>The carer sees "Access ended". The audit log records who revoked and when.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-auth">Trace on map</button></div>
+    <div class="flowc"><h3>Finder scans the tag</h3><div class="who">Lost dog · mobile 8 → 26 · web W55 → W45</div><ol>
+      <li><span>The QR opens a <em>public page</em>, rate-limited at the <em>edge</em>. Only owner-approved fields are returned.</span></li>
+      <li><span>"Contact owner" starts a masked call or SMS through <em>Calls &amp; SMS</em>. Neither number is revealed.</span></li>
+      <li><span>Optional "share where she is" uses the finder's <em>browser location</em>, with their permission.</span></li>
+      <li><span>A <em>background job</em> sends the owner a <em>push</em> alert and logs the scan.</span></li></ol>
+      <button data-trace="n-public,n-edge,n-api,n-db,n-sms,n-maps,n-jobs,n-push">Trace on map</button></div>
+    <div class="flowc"><h3>Carer asks the AI a question</h3><div class="who">Ask about Freddie · mobile 33 · web W30</div><ol>
+      <li><span>The question goes to the <em>app server</em>, never straight to the model.</span></li>
+      <li><span>The <em>AI gateway</em> loads only the Life File sections this carer is allowed to see. The file is small, so no vector database is needed.</span></li>
+      <li><span>The <em>language model</em> answers with citations. Medical questions are refused and routed to the vet.</span></li>
+      <li><span>The call is logged in the AI activity log (W36). Nothing is used to train models.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-ai,n-share,n-db,n-llm">Trace on map</button></div>
+    <div class="flowc"><h3>Smart document import</h3><div class="who">Owner gets started · mobile 31 · web W28</div><ol>
+      <li><span>The photo uploads straight to private <em>file storage</em> using a short-lived signed link.</span></li>
+      <li><span>The <em>AI gateway</em> sends it to the <em>language model</em> to extract fields with confidence scores.</span></li>
+      <li><span>Nothing is saved until the owner confirms. Then the record and the original document are stored, labelled by source.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-files,n-ai,n-llm,n-db">Trace on map</button></div>
+    <div class="flowc"><h3>Nose-print verification</h3><div class="who">Breeder handover · mobile 42 · web W39</div><ol>
+      <li><span>The iPhone camera captures in the browser. The image goes to the app server over HTTPS.</span></li>
+      <li><span>The <em>nose-print service</em> extracts features and compares them with the stored <em>template</em>, which is decrypted only inside that service.</span></li>
+      <li><span>Only "match / no match" and a score go back. Templates never leave the isolated store.</span></li></ol>
+      <button data-trace="n-pwa,n-partner,n-edge,n-api,n-nose,n-tpl">Trace on map</button></div>
+    <div class="flowc"><h3>Membership payment</h3><div class="who">Membership · mobile 20 · web W9</div><ol>
+      <li><span>The owner is sent to <em>Stripe's</em> hosted checkout. Card details never touch Dogument.</span></li>
+      <li><span>Stripe calls a signed webhook on the <em>app server</em>, which updates the membership in the <em>database</em>.</span></li>
+      <li><span>Renewals, receipts and cancellation go through Stripe's billing portal.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-stripe,n-db,n-email">Trace on map</button></div>
+    <div class="flowc"><h3>Delete my account</h3><div class="who">Export &amp; delete · mobile 19 · web W9</div><ol>
+      <li><span>The owner confirms. A <em>background job</em> revokes every grant, deletes files from <em>storage</em>, removes database rows and any nose-print template.</span></li>
+      <li><span>Stripe keeps billing records, as the law requires.</span></li>
+      <li><span>Backups expire within 35 days. The deletion is recorded without personal data.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe">Trace on map</button></div>
+  </div>
+
+  <h2>Services and costs</h2>
+  <p class="sec-lede">Suggested providers, what each one holds, and when it's needed. Costs are rough monthly estimates for a pilot of up to a few hundred users. They match the £20–£100 a month in the original plan, excluding paid professional services.</p>
+  <table>
+    <thead><tr><th>Service</th><th>Job</th><th>Suggested provider</th><th>Personal data it holds</th><th>When</th><th>Rough cost / month</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hosting &amp; edge</b></td><td>Runs the web app, CDN, firewall</td><td>Vercel (London region)</td><td>None stored; request logs only</td><td><span class="chip mvp">MVP</span></td><td>£0–£20</td></tr>
+      <tr><td><b>Database, auth &amp; storage</b></td><td>All app data, sign-in, files, row-level security</td><td>Supabase (London region)</td><td>Owner and dog records, documents, photos</td><td><span class="chip mvp">MVP</span></td><td>£0–£25</td></tr>
+      <tr><td><b>Email</b></td><td>Invites, magic links, receipts</td><td>Postmark or Resend</td><td>Email addresses, message content</td><td><span class="chip mvp">MVP</span></td><td>£0–£15</td></tr>
+      <tr><td><b>Language model</b></td><td>Import, Q&amp;A, summaries, drafts, translation</td><td>Claude API (Anthropic), commercial terms</td><td>Processed per request, not used for training</td><td><span class="chip pilot">Pilot</span></td><td>£5–£30 (usage)</td></tr>
+      <tr><td><b>Calls &amp; SMS</b></td><td>Masked contact for finders</td><td>Twilio</td><td>Phone numbers, call metadata</td><td><span class="chip pilot">Pilot</span></td><td>£5–£15</td></tr>
+      <tr><td><b>Payments</b></td><td>Membership billing</td><td>Stripe</td><td>Billing details (held by Stripe)</td><td><span class="chip pilot">When paid plans start</span></td><td>Per-transaction fees</td></tr>
+      <tr><td><b>Analytics</b></td><td>Funnels, retention, pilot metrics</td><td>PostHog (EU cloud)</td><td>Pseudonymous usage events</td><td><span class="chip mvp">MVP</span></td><td>£0</td></tr>
+      <tr><td><b>Monitoring</b></td><td>Errors, uptime</td><td>Sentry</td><td>Error traces (personal data scrubbed)</td><td><span class="chip mvp">MVP</span></td><td>£0–£20</td></tr>
+      <tr><td><b>Speech-to-text</b></td><td>Voice interview</td><td>Hosted STT provider</td><td>Audio, processed per request</td><td><span class="chip later">After pilot</span></td><td>Usage-based</td></tr>
+      <tr><td><b>Nose-print matching</b></td><td>Identity verification</td><td>Dogument-owned service (build or licence TBD)</td><td>Encrypted templates</td><td><span class="chip later">After trial</span></td><td>TBD after trial</td></tr>
+      <tr><td><b>Wallet passes</b></td><td>Apple and Google Wallet ID card</td><td>Apple PassKit, Google Wallet API</td><td>Pass content only</td><td><span class="chip later">After pilot</span></td><td>Apple developer fee</td></tr>
+      <tr><td><b>Print &amp; fulfilment</b></td><td>Tags, ID cards, Life Books</td><td>Print-on-demand partner</td><td>Delivery address per order</td><td><span class="chip later">After pilot</span></td><td>Per order</td></tr>
+      <tr><td><b>Domain</b></td><td>dogument.co.uk and subdomains</td><td>Existing registrar</td><td>None</td><td><span class="chip mvp">MVP</span></td><td>£10–£30 / year</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Use UK or EU regions and sign a data processing agreement with every provider that handles personal data. Check current pricing and data terms before choosing; these change often.</div>
+
+  <h2>Security and data protection</h2>
+  <div class="grid3">
+    <div class="box"><b>Access is enforced in the database</b><ul><li>Row-level security policies on every table: owners see their dogs; carers see granted sections until the end date</li><li>Revoking deletes the grant and ends sessions</li><li>Public pages read from a restricted view of approved fields only</li></ul></div>
+    <div class="box"><b>Encryption and secrets</b><ul><li>HTTPS everywhere; encryption at rest for the database, files and backups</li><li>Files private by default, served through short-lived signed links</li><li>Nose-print templates encrypted with a separate key</li><li>Secrets in the platform secret manager, never in code</li></ul></div>
+    <div class="box"><b>AI safeguards</b><ul><li>Server-side only; clients never call the model</li><li>Prompts include only sections the user may see</li><li>No medical advice; answers cite their source</li><li>Opt-in per feature, every call logged, no training on data</li></ul></div>
+    <div class="box"><b>GDPR</b><ul><li>DPIA before launch; ICO registration</li><li>Export everything and delete account (background job)</li><li>Data processing agreements with every provider</li><li>Analytics pseudonymous; personal data scrubbed from logs</li></ul></div>
+    <div class="box"><b>Abuse protection</b><ul><li>Rate limits on sign-in, invites and public pages</li><li>Unguessable, expiring tokens for invites and share links</li><li>Masked contact so finders and owners never see each other's numbers</li><li>Audit log for access changes and sensitive views</li></ul></div>
+    <div class="box"><b>Before handling data at scale</b><ul><li>Independent penetration test</li><li>Legal review of privacy policy and terms</li><li>Restore test from backup, documented</li></ul></div>
+  </div>
+
+  <h2>Environments and delivery</h2>
+  <div class="grid3">
+    <div class="box"><b>Three environments</b>Development, staging (a preview build for every pull request) and production, each with its own database and keys. No real customer data outside production.</div>
+    <div class="box"><b>Automated pipeline</b>GitHub Actions runs type checks, tests and database migration checks on every pull request. Merging to main deploys to production after review.</div>
+    <div class="box"><b>Company-owned accounts</b>Every service is registered to Dogument Ltd with at least two administrators, so the company never depends on one person's login. Runbooks and architecture decisions are kept in the repository.</div>
+  </div>
+  <p class="sec-lede" style="margin-top:30px">Related pages: <a href="workflows.html" style="color:var(--accent);font-weight:600">Workflows</a> shows the user journeys these services support.</p>
+</div>
+
+<script>
+// Connections between services: [from, to]
+const LINKS = [
+  ['n-pwa','n-edge'],['n-public','n-edge'],['n-partner','n-edge'],['n-admin','n-edge'],
+  ['n-edge','n-api'],
+  ['n-api','n-auth'],['n-api','n-share'],['n-api','n-ai'],['n-api','n-nose'],
+  ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],
+  ['n-api','n-stripe'],['n-ai','n-llm'],['n-ai','n-stt'],['n-api','n-sms'],['n-api','n-maps'],['n-api','n-analytics'],['n-api','n-monitor'],
+  ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai']
+];
+const INFO = {
+  'n-pwa':'The owner and carer app: one responsive codebase that serves every mobile and desktop screen. It talks only to the app server.',
+  'n-public':'Public pages need no login. They read only owner-approved fields, and are rate-limited at the edge.',
+  'n-partner':'Breeders and professional carers use the same app with a partner role. Owners still control what partners can see.',
+  'n-admin':'The internal admin and investor dashboards. Staff accounts only, with 2FA required. Admins see metadata, not owners\' private documents.',
+  'n-edge':'Hosting, CDN and firewall. Terminates HTTPS, caches static files, rate-limits sign-in and public pages.',
+  'n-api':'The app server checks who the user is and what they may do on every request, then calls the database and other services.',
+  'n-auth':'Passwordless sign-in: passkeys, magic links, Apple and Google, with optional 2FA. Revocation ends sessions everywhere.',
+  'n-share':'Invites, roles, expiry and revocation, enforced by database row-level security, so even a bug in the UI can\'t leak data.',
+  'n-ai':'The AI gateway builds prompts from permitted sections only, adds citations, blocks medical advice and logs every call.',
+  'n-nose':'Dogument-owned matching service, isolated from the main app. Planned; accuracy trial needed first.',
+  'n-db':'The single source of truth: owners, dogs, Life File, Care Circle, audit log. London region with point-in-time recovery.',
+  'n-files':'Documents and photos: private, encrypted, served through short-lived signed links.',
+  'n-jobs':'Background work: reminders, expiring access, exports, deletion, PDFs and posters, alerts.',
+  'n-tpl':'Encrypted nose-print templates with a separate key. Only the matching service can read them.',
+  'n-secrets':'API keys and signing keys live in the platform secret manager, never in code.',
+  'n-stripe':'Stripe handles card details and the billing portal. Dogument stores only membership status.',
+  'n-email':'Transactional email: invites, magic links, receipts.',
+  'n-sms':'Masked calls and SMS so finders and owners never see each other\'s numbers.',
+  'n-push':'Web Push alerts for tag scans and expiring access, sent by background jobs.',
+  'n-llm':'The language model, used server-side under commercial terms that exclude training on customer data.',
+  'n-stt':'Speech-to-text for the voice interview. After the pilot.',
+  'n-wallet':'Signed Apple and Google Wallet passes for the ID card. After the pilot.',
+  'n-print':'Print partner for tags, ID cards and Life Books. After the pilot.',
+  'n-maps':'The finder\'s browser shares a location pin, only with their permission.',
+  'n-analytics':'Pseudonymous product analytics that power the pilot metrics (mobile 54, W11).',
+  'n-monitor':'Error tracking and uptime alerts, with personal data scrubbed.',
+  'n-ci':'GitHub holds the code. Actions runs tests and deploys after review.'
+};
+const svg = document.getElementById('wires'), diagram = document.getElementById('diagram');
+function center(el, side){ const d = diagram.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - d.left + r.width/2, y: side==='top' ? r.top - d.top : r.bottom - d.top }; }
+function draw(){ svg.innerHTML=''; LINKS.forEach(([a,b]) => { const A=document.getElementById(a), B=document.getElementById(b);
+  const ra=A.getBoundingClientRect(), rb=B.getBoundingClientRect(); let p1,p2;
+  if (Math.abs(ra.top-rb.top) < 10) { const d=diagram.getBoundingClientRect(); p1={x:(ra.left<rb.left?ra.right:ra.left)-d.left,y:ra.top-d.top+ra.height/2}; p2={x:(ra.left<rb.left?rb.left:rb.right)-d.left,y:rb.top-d.top+rb.height/2};
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path'); path.setAttribute('d',`M${p1.x} ${p1.y} L${p2.x} ${p2.y}`); path.dataset.a=a; path.dataset.b=b; svg.appendChild(path); return; }
+  const down = ra.top < rb.top; p1=center(A, down?'bottom':'top'); p2=center(B, down?'top':'bottom');
+  const my=(p1.y+p2.y)/2; const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',`M${p1.x} ${p1.y} C${p1.x} ${my} ${p2.x} ${my} ${p2.x} ${p2.y}`); path.dataset.a=a; path.dataset.b=b; svg.appendChild(path); }); }
+function highlight(ids, text){ const set=new Set(ids);
+  document.querySelectorAll('.node').forEach(n => { n.classList.toggle('on', set.has(n.id)); n.classList.toggle('dim', set.size>0 && !set.has(n.id)); });
+  svg.querySelectorAll('path').forEach(p => p.classList.toggle('hot', set.has(p.dataset.a) && set.has(p.dataset.b)));
+  if (text) document.getElementById('infotext').innerHTML = text; }
+document.querySelectorAll('.node').forEach(n => n.addEventListener('click', () => {
+  const ids=[n.id]; LINKS.forEach(([a,b]) => { if(a===n.id) ids.push(b); if(b===n.id) ids.push(a); });
+  highlight(ids, '<b>'+n.querySelector('b').textContent+':</b> '+(INFO[n.id]||'')); }));
+document.querySelectorAll('[data-trace]').forEach(btn => btn.addEventListener('click', () => {
+  const card=btn.closest('.flowc'); highlight(btn.dataset.trace.split(','), '<b>'+card.querySelector('h3').textContent+':</b> highlighted on the map. Click any service to see its role, or click empty space to reset.');
+  diagram.scrollIntoView({behavior:'smooth', block:'start'}); }));
+diagram.addEventListener('click', e => { if (e.target===diagram || e.target.classList.contains('layer')) highlight([], 'Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.'); });
+addEventListener('resize', draw); document.fonts ? document.fonts.ready.then(draw) : draw(); draw();
+</script>
+</body>
+</html>

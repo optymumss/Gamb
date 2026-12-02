@@ -554,13 +554,21 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 #s58 .status{color:#fff}
 .trusthead{margin:0 -18px;padding:70px 18px 44px;color:#fff;background:radial-gradient(120% 120% at 20% 0,#3a2f22,#1C1917 60%)}
 
+/*jnav*/.jnav{margin-top:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.7);padding:6px 10px;font-size:12px}
+.jrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 0}
+.jrow+.jrow{border-top:1px solid var(--muted)}
+.jrow b{flex-basis:100%;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.jrow a{color:var(--fg);font-weight:600;text-decoration:none;padding:3px 8px;border-radius:99px;background:var(--paper);border:1px solid var(--border)}
+.jrow a:hover{border-color:var(--accent)} .jrow a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.jrow a.ov{background:var(--accent-soft);color:#6b4307;border-color:#ecd9b2}
+.jrow .end{color:#a8a29e;font-weight:600;padding:3px 0}/*/jnav*/
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a class="on" href="mobile.html">Mobile · 63 screens</a><a href="web.html">Web · 56 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a class="on" href="mobile.html">Mobile · 63 screens</a><a href="web.html">Web · 56 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -639,7 +647,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
         <button class="btn ghost glass-dark rise" style="--i:11"><svg class="i"><use href="#i-link"/></svg>I've been invited to care</button>
       </div>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">01</div><h3>Welcome</h3><p>Brand moment for first launch. The medallion springs in and floats, gold rings ripple outwards, and the headline arrives word by word with a blur-to-sharp stagger. Carers get their own entry point.</p><div class="tags"><b>Owner + carer</b><b>Spring pop · ripple</b></div><button class="replay" data-t="s1">↻ Replay</button></div>
+  <div class="cap"><div class="n">01</div><h3>Welcome</h3><p>Brand moment for first launch. The medallion springs in and floats, gold rings ripple outwards, and the headline arrives word by word with a blur-to-sharp stagger. Carers get their own entry point.</p><div class="tags"><b>Owner + carer</b><b>Spring pop · ripple</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><span class="end">Start</span><a href="mobile.html#s9">Sign in →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w54">Desktop W54</a></div></div><!--/jnav--><button class="replay" data-t="s1">↻ Replay</button></div>
 </section>
 
 <!-- ============ 2. HOME ============ -->
@@ -677,7 +685,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
     <nav class="tabbar glass"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><button class="replay" data-t="s2">↻ Replay</button></div>
+  <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s32">← Voice interview</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w2">Desktop W2</a></div></div><!--/jnav--><button class="replay" data-t="s2">↻ Replay</button></div>
 </section>
 
 <!-- ============ 3. LIFE FILE ============ -->
@@ -703,7 +711,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
       </div>
       <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><button class="replay" data-t="s3">↻ Replay</button></div>
+  <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><span class="end">Start</span><a href="mobile.html#s13">Edit a section →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w3">Desktop W3</a></div></div><!--/jnav--><button class="replay" data-t="s3">↻ Replay</button></div>
 </section>
 
 <!-- ============ 4. STORY & EVIDENCE ============ -->
@@ -727,7 +735,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
     <div class="fab"><svg class="i" style="width:26px;height:26px"><use href="#i-plus"/></svg></div>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">04</div><h3>Story &amp; evidence</h3><p>A dated, append-only history. Every document is labelled by where it came from (owner, vet, chip database), which supports the "evidence" promise without claiming to prove ownership. The gold timeline line draws down as entries settle in.</p><div class="tags"><b>Owner</b><b>Line draw · stagger</b></div><button class="replay" data-t="s4">↻ Replay</button></div>
+  <div class="cap"><div class="n">04</div><h3>Story &amp; evidence</h3><p>A dated, append-only history. Every document is labelled by where it came from (owner, vet, chip database), which supports the "evidence" promise without claiming to prove ownership. The gold timeline line draws down as entries settle in.</p><div class="tags"><b>Owner</b><b>Line draw · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><a href="mobile.html#s13">← Edit a section</a><a href="mobile.html#s14">Upload a document →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w4">Desktop W4</a></div></div><!--/jnav--><button class="replay" data-t="s4">↻ Replay</button></div>
 </section>
 
 <!-- ============ 5. SHARE SHEET ============ -->
@@ -755,7 +763,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
         <button class="btn primary send" id="s5send"><span class="lbl row" style="gap:8px"><svg class="i"><use href="#i-lock"/></svg>Send secure invite</span><span class="done row" style="gap:8px"><svg class="i"><use href="#i-check"/></svg>Invite sent</span></button>
       </div>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">05</div><h3>Share with a carer</h3><p>The owner picks exactly what to share and for how long. The background card-stacks back (iOS sheet depth), switches flip on one by one with springy knobs, the duration pill glides, and the button morphs into a confirmation.</p><div class="tags"><b>Owner</b><b>Sheet · toggles · morph</b></div><button class="replay" data-t="s5">↻ Replay</button></div>
+  <div class="cap"><div class="n">05</div><h3>Share with a carer</h3><p>The owner picks exactly what to share and for how long. The background card-stacks back (iOS sheet depth), switches flip on one by one with springy knobs, the duration pill glides, and the button morphs into a confirmation.</p><div class="tags"><b>Owner</b><b>Sheet · toggles · morph</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s6">← Care Circle</a><a href="mobile.html#s10">Accept invite →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w5">Desktop W5</a></div></div><!--/jnav--><button class="replay" data-t="s5">↻ Replay</button></div>
 </section>
 
 <!-- ============ 6. CARE CIRCLE & ACCESS ============ -->
@@ -782,7 +790,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
       </div>
       <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">06</div><h3>Care Circle &amp; access</h3><p>Who can see what, and for how long, with an expiry meter on each person. Swipe left to revoke: the row springs open, collapses, and a glass toast drops in confirming the server ended every session. An audit log sits underneath.</p><div class="tags"><b>Owner</b><b>Swipe · collapse · toast</b></div><button class="replay" data-t="s6">↻ Replay</button></div>
+  <div class="cap"><div class="n">06</div><h3>Care Circle &amp; access</h3><p>Who can see what, and for how long, with an expiry meter on each person. Swipe left to revoke: the row springs open, collapses, and a glass toast drops in confirming the server ended every session. An audit log sits underneath.</p><div class="tags"><b>Owner</b><b>Swipe · collapse · toast</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><span class="end">Start</span><a href="mobile.html#s5">Share care →</a></div><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s35">← Summary</a><a href="mobile.html#s11">Access ended →</a></div><div class="jrow"><b>Temporary care</b><span class="end">Start</span><a href="mobile.html#s53">Arrange care →</a></div><div class="jrow"><b>Rehoming</b><span class="end">Start</span><a href="mobile.html#s53">Arrange care →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w5">Desktop W5</a></div></div><!--/jnav--><button class="replay" data-t="s6">↻ Replay</button></div>
 </section>
 
 <!-- ============ 7. CARER VIEW ============ -->
@@ -805,7 +813,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
     <div class="sos rise" style="--i:4"><button class="btn call"><svg class="i"><use href="#i-phone"/></svg>Emergency vet</button><button class="btn vet glass"><svg class="i"><use href="#i-users"/></svg>Call Sam</button></div>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">07</div><h3>Carer view</h3><p>What a sitter sees from the invite link, on any phone and without menus. Critical allergies are pinned at the top, today's tasks tick off with a stroke-drawn check, and the segmented control glides between tabs. One-tap emergency actions stay within thumb reach.</p><div class="tags"><b>Carer · no install</b><b>Check draw · segment glide</b></div><button class="replay" data-t="s7">↻ Replay</button></div>
+  <div class="cap"><div class="n">07</div><h3>Carer view</h3><p>What a sitter sees from the invite link, on any phone and without menus. Critical allergies are pinned at the top, today's tasks tick off with a stroke-drawn check, and the segmented control glides between tabs. One-tap emergency actions stay within thumb reach.</p><div class="tags"><b>Carer · no install</b><b>Check draw · segment glide</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s10">← Accept invite</a><a href="mobile.html#s33">Ask about Freddie →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w6">Desktop W6</a></div></div><!--/jnav--><button class="replay" data-t="s7">↻ Replay</button></div>
 </section>
 
 <!-- ============ 8. QR FINDER ============ -->
@@ -831,7 +839,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
     <div class="url glass"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/f/DG0001</div>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">08</div><h3>Found-dog page (QR tag)</h3><p>A public web page anyone opens by scanning the tag, with no app or account. It shows only what the owner approved, never their address, and uses a relayed call. A gold ring pulses and the button shimmers to draw the eye.</p><div class="tags"><b>Public · web</b><b>Pulse · shimmer</b></div><button class="replay" data-t="s8">↻ Replay</button></div>
+  <div class="cap"><div class="n">08</div><h3>Found-dog page (QR tag)</h3><p>A public web page anyone opens by scanning the tag, with no app or account. It shows only what the owner approved, never their address, and uses a relayed call. A gold ring pulses and the button shimmers to draw the eye.</p><div class="tags"><b>Public · web</b><b>Pulse · shimmer</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Lost dog</b><a href="mobile.html#s38">← Lost-mode poster</a><a href="mobile.html#s26">Scan alert →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w55">Desktop W55</a></div></div><!--/jnav--><button class="replay" data-t="s8">↻ Replay</button></div>
 </section>
 
 
@@ -840,7 +848,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 <!-- 09 SIGN IN -->
 <section class="frame"><div class="phone" id="s9"><div class="screen"><div class="body" style="padding-top:96px">
   <div class="medal-s pop"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
-  <div class="center rise" style="--i:1;margin-top:18px"><div class="lt sm">Welcome back</div><div class="sub" style="margin-top:6px">Sign in to Freddie's Life File</div></div>
+  <div class="center rise" style="--i:1;margin-top:18px"><div class="lt sm">Welcome to Dogument</div><div class="sub" style="margin-top:6px">Sign in, or create your account</div></div>
   <div style="margin-top:26px">
     <button class="btn black rise" style="--i:2"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Continue with Apple</button>
     <button class="btn light rise" style="--i:3;margin-top:10px"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
@@ -851,7 +859,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   <div class="center rise" style="--i:7;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)">Use a passkey instead</div>
   <div class="note rise" style="--i:8;margin-top:22px"><svg class="i"><use href="#i-shield"/></svg><span>No passwords to remember. Two-step verification is optional in Settings.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">09</div><h3>Sign in</h3><p>Passwordless by default: Apple, Google, an email magic link or a passkey. Fewer passwords means fewer account takeovers and fewer support tickets.</p><div class="tags"><b>Owner + carer</b><b>Focus ring · stagger</b></div><button class="replay" data-t="s9">↻ Replay</button></div></section>
+<div class="cap"><div class="n">09</div><h3>Sign in or create account</h3><p>One screen for new and returning users. Passwordless by default: Apple, Google, an email magic link or a passkey. Fewer passwords means fewer account takeovers and fewer support tickets.</p><div class="tags"><b>Owner + carer</b><b>Focus ring · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s1">← Welcome</a><a href="mobile.html#s12">Add a dog →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w1">Desktop W1</a></div></div><!--/jnav--><button class="replay" data-t="s9">↻ Replay</button></div></section>
 
 <!-- 10 ACCEPT INVITE -->
 <section class="frame"><div class="phone" id="s10"><div class="screen"><div class="body" style="padding-top:84px">
@@ -869,7 +877,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:6">Accept and continue</button><button class="btn rise" style="--i:7;background:transparent;color:var(--muted-fg);min-height:44px;margin-top:4px">Decline</button></div>
 </div></div>
-<div class="cap"><div class="n">10</div><h3>Accept an invite</h3><p>The first thing a carer sees from the link: who invited them, exactly what they'll see, and when access ends. Builds trust on both sides before any data is shown.</p><div class="tags"><b>Carer</b><b>Spring pop · stagger</b></div><button class="replay" data-t="s10">↻ Replay</button></div></section>
+<div class="cap"><div class="n">10</div><h3>Accept an invite</h3><p>The first thing a carer sees from the link: who invited them, exactly what they'll see, and when access ends. Builds trust on both sides before any data is shown.</p><div class="tags"><b>Carer</b><b>Spring pop · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s5">← Share care</a><a href="mobile.html#s7">Carer view →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w48">Desktop W48</a></div></div><!--/jnav--><button class="replay" data-t="s10">↻ Replay</button></div></section>
 
 <!-- 11 ACCESS ENDED -->
 <section class="frame"><div class="phone" id="s11"><div class="screen"><div class="body" style="padding-top:170px">
@@ -880,7 +888,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:3">Ask Sam for access</button><button class="btn light rise" style="--i:4;margin-top:10px">Done</button></div>
 </div></div>
-<div class="cap"><div class="n">11</div><h3>Access ended</h3><p>The calm dead end after expiry or revocation. It visibly proves that the server enforces access, and offers a polite way to ask again.</p><div class="tags"><b>Carer</b><b>Pop · fade</b></div><button class="replay" data-t="s11">↻ Replay</button></div></section>
+<div class="cap"><div class="n">11</div><h3>Access ended</h3><p>The calm dead end after expiry or revocation. It visibly proves that the server enforces access, and offers a polite way to ask again.</p><div class="tags"><b>Carer</b><b>Pop · fade</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s6">← Revoke</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w49">Desktop W49</a></div></div><!--/jnav--><button class="replay" data-t="s11">↻ Replay</button></div></section>
 
 <!-- 12 ADD A DOG -->
 <section class="frame"><div class="phone" id="s12"><div class="screen"><div class="body">
@@ -895,7 +903,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:5">Continue</button><div class="center sub" style="font-size:12px;margin-top:8px">Saved as you go</div></div>
 </div></div>
-<div class="cap"><div class="n">12</div><h3>Add a dog</h3><p>Short onboarding in five steps: basics, photo, chip and vet, routine, people. It autosaves, so an owner can stop halfway and pick up later. Breed search autocompletes.</p><div class="tags"><b>Owner</b><b>Step progress · autocomplete</b></div><button class="replay" data-t="s12">↻ Replay</button></div></section>
+<div class="cap"><div class="n">12</div><h3>Add a dog</h3><p>Short onboarding in five steps: basics, photo, chip and vet, routine, people. It autosaves, so an owner can stop halfway and pick up later. Breed search autocompletes.</p><div class="tags"><b>Owner</b><b>Step progress · autocomplete</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s9">← Sign in</a><a href="mobile.html#s31">Smart import →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w50">Desktop W50</a></div></div><!--/jnav--><button class="replay" data-t="s12">↻ Replay</button></div></section>
 
 <!-- 13 EDIT MEDICATION -->
 <section class="frame"><div class="phone" id="s13"><div class="screen"><div class="body">
@@ -912,7 +920,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   <div class="field rise" style="--i:5"><label>Notes for carers</label><div class="in" style="min-height:70px;align-items:flex-start;padding-top:12px;font-size:14px">Hide in a small piece of cheese. She'll spit it out otherwise.</div></div>
   <div class="center rise" style="--i:6;color:var(--danger);font-weight:600;font-size:15px;margin-top:8px">Delete medication</div>
 </div></div></div>
-<div class="cap"><div class="n">13</div><h3>Edit a section</h3><p>A typical Life File form, here medication. Big fields, visible labels, and a "Show to carers" toggle so owners decide what flows into the carer's Today list.</p><div class="tags"><b>Owner</b><b>Toggle springs</b></div><button class="replay" data-t="s13">↻ Replay</button></div></section>
+<div class="cap"><div class="n">13</div><h3>Edit a section</h3><p>A typical Life File form, here medication. Big fields, visible labels, and a "Show to carers" toggle so owners decide what flows into the carer's Today list.</p><div class="tags"><b>Owner</b><b>Toggle springs</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><a href="mobile.html#s3">← Life File</a><a href="mobile.html#s4">Story &amp; evidence →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w51">Desktop W51</a></div></div><!--/jnav--><button class="replay" data-t="s13">↻ Replay</button></div></section>
 
 <!-- 14 UPLOAD DOCUMENT -->
 <section class="frame"><div class="phone dark" id="s14"><div class="screen">
@@ -926,7 +934,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <button class="btn primary" style="margin-top:12px">Save to timeline</button>
   </div>
 </div></div>
-<div class="cap"><div class="n">14</div><h3>Upload a document</h3><p>Scan with the camera or pick a file. Gold corners lock onto the page edges, then the owner labels the type and source, which feeds the "evidence" timeline. The date stamp is fixed once saved.</p><div class="tags"><b>Owner</b><b>Scan line · sheet</b></div><button class="replay" data-t="s14">↻ Replay</button></div></section>
+<div class="cap"><div class="n">14</div><h3>Upload a document</h3><p>Scan with the camera or pick a file. Gold corners lock onto the page edges, then the owner labels the type and source, which feeds the "evidence" timeline. The date stamp is fixed once saved.</p><div class="tags"><b>Owner</b><b>Scan line · sheet</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><a href="mobile.html#s4">← Story &amp; evidence</a><a href="mobile.html#s34">Gap check →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w4">Desktop W4</a></div></div><!--/jnav--><button class="replay" data-t="s14">↻ Replay</button></div></section>
 
 <!-- 15 FIRST 24 -->
 <section class="frame"><div class="phone" id="s15"><div class="screen"><div class="body">
@@ -943,7 +951,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:7"><svg class="i"><use href="#i-users"/></svg>Share with Care Circle</button></div>
 </div></div>
-<div class="cap"><div class="n">15</div><h3>First 24 plan</h3><p>Dogument's headline continuity feature: a simple, ordered plan for the first day if the owner is suddenly unavailable. The red-to-gold timeline shows urgency at a glance.</p><div class="tags"><b>Owner + Care Circle</b><b>Stagger</b></div><button class="replay" data-t="s15">↻ Replay</button></div></section>
+<div class="cap"><div class="n">15</div><h3>First 24 plan</h3><p>Dogument's headline continuity feature: a simple, ordered plan for the first day if the owner is suddenly unavailable. The red-to-gold timeline shows urgency at a glance.</p><div class="tags"><b>Owner + Care Circle</b><b>Stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s16">← Her people</a><a href="mobile.html#s36">AI draft →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w52">Desktop W52</a></div></div><!--/jnav--><button class="replay" data-t="s15">↻ Replay</button></div></section>
 
 <!-- 16 CONTACTS & VET -->
 <section class="frame"><div class="phone" id="s16"><div class="screen"><div class="body">
@@ -963,7 +971,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="rise" style="--i:5;margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:15px;padding:0 4px;min-height:44px"><svg class="i"><use href="#i-plus"/></svg>Add a contact</div>
 </div></div></div>
-<div class="cap"><div class="n">16</div><h3>Emergency contacts &amp; vet</h3><p>Drag to set the call order the First 24 plan and the carer view follow. The vet, out-of-hours clinic and insurance sit together so nobody searches in a panic.</p><div class="tags"><b>Owner</b><b>Reorderable list</b></div><button class="replay" data-t="s16">↻ Replay</button></div></section>
+<div class="cap"><div class="n">16</div><h3>Emergency contacts &amp; vet</h3><p>Drag to set the call order the First 24 plan and the carer view follow. The vet, out-of-hours clinic and insurance sit together so nobody searches in a panic.</p><div class="tags"><b>Owner</b><b>Reorderable list</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><span class="end">Start</span><a href="mobile.html#s15">First 24 →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w53">Desktop W53</a></div></div><!--/jnav--><button class="replay" data-t="s16">↻ Replay</button></div></section>
 
 <!-- 17 TAG & FINDER SETTINGS -->
 <section class="frame"><div class="phone" id="s17"><div class="screen"><div class="body">
@@ -983,7 +991,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb"><svg class="i"><use href="#i-tag"/></svg></div><div class="t">Order a replacement tag</div><svg class="i chev"><use href="#i-chev"/></svg></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">17</div><h3>Tag &amp; finder settings</h3><p>The owner controls every field on the public page. Lost mode adds a banner and a scan alert to the owner, without claiming to alert police or rescues (which Dogument says it doesn't do).</p><div class="tags"><b>Owner</b><b>Toggle cascade</b></div><button class="replay" data-t="s17">↻ Replay</button></div></section>
+<div class="cap"><div class="n">17</div><h3>Tag &amp; finder settings</h3><p>The owner controls every field on the public page. Lost mode adds a banner and a scan alert to the owner, without claiming to alert police or rescues (which Dogument says it doesn't do).</p><div class="tags"><b>Owner</b><b>Toggle cascade</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Lost dog</b><span class="end">Start</span><a href="mobile.html#s38">Lost-mode poster →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w8">Desktop W8</a></div></div><!--/jnav--><button class="replay" data-t="s17">↻ Replay</button></div></section>
 
 <!-- 18 SETTINGS -->
 <section class="frame"><div class="phone" id="s18"><div class="screen"><div class="body">
@@ -1008,7 +1016,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="t">Privacy policy</div><svg class="i chev"><use href="#i-chev"/></svg></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">18</div><h3>Settings, privacy &amp; security</h3><p>Standard iOS grouped settings. Signed-in devices plus "Sign out everywhere" back up the revocation story, and notifications are opt-in by type.</p><div class="tags"><b>Owner + carer</b><b>Grouped list</b></div><button class="replay" data-t="s18">↻ Replay</button></div></section>
+<div class="cap"><div class="n">18</div><h3>Settings, privacy &amp; security</h3><p>Standard iOS grouped settings. Signed-in devices plus "Sign out everywhere" back up the revocation story, and notifications are opt-in by type.</p><div class="tags"><b>Owner + carer</b><b>Grouped list</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><span class="end">Start</span><a href="mobile.html#s39">AI &amp; your data →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w9">Desktop W9</a></div></div><!--/jnav--><button class="replay" data-t="s18">↻ Replay</button></div></section>
 
 <!-- 19 EXPORT & DELETE -->
 <section class="frame"><div class="phone" id="s19"><div class="screen"><div class="body">
@@ -1026,7 +1034,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <button class="btn danger" style="margin-top:12px;opacity:.5">Delete account</button>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">19</div><h3>Export &amp; delete my data</h3><p>GDPR rights done honestly: a full export, and deletion that spells out what happens (access ended, files deleted, backup expiry, legal retention). Typing a confirmation prevents accidental deletion.</p><div class="tags"><b>Owner</b><b>Progress · guarded action</b></div><button class="replay" data-t="s19">↻ Replay</button></div></section>
+<div class="cap"><div class="n">19</div><h3>Export &amp; delete my data</h3><p>GDPR rights done honestly: a full export, and deletion that spells out what happens (access ended, files deleted, backup expiry, legal retention). Typing a confirmation prevents accidental deletion.</p><div class="tags"><b>Owner</b><b>Progress · guarded action</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="mobile.html#s39">← AI &amp; your data</a><a href="mobile.html#s20">Membership →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w9">Desktop W9</a></div></div><!--/jnav--><button class="replay" data-t="s19">↻ Replay</button></div></section>
 
 <!-- 20 MEMBERSHIP -->
 <section class="frame"><div class="phone" id="s20"><div class="screen"><div class="body">
@@ -1049,7 +1057,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="t" style="color:var(--danger)">Cancel membership</div></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">20</div><h3>Membership &amp; billing</h3><p>The "Dogument Live" card with a slow gold shimmer, what's included, and billing handled by Stripe's hosted pages. Cancelling is one tap away, as UK consumer rules expect.</p><div class="tags"><b>Owner</b><b>Gold shimmer</b></div><button class="replay" data-t="s20">↻ Replay</button></div></section>
+<div class="cap"><div class="n">20</div><h3>Membership &amp; billing</h3><p>The "Dogument Live" card with a slow gold shimmer, what's included, and billing handled by Stripe's hosted pages. Cancelling is one tap away, as UK consumer rules expect.</p><div class="tags"><b>Owner</b><b>Gold shimmer</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="mobile.html#s19">← Export &amp; delete</a><a href="mobile.html#s58">Trust centre →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w9">Desktop W9</a></div></div><!--/jnav--><button class="replay" data-t="s20">↻ Replay</button></div></section>
 
 <div class="group-h"><h2>Good to have</h2><p>Screens 21–30 come after the pilot: features that bring owners back to the app, physical products, and nose-print capture.</p></div>
 
@@ -1072,7 +1080,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
   </div>
 </div></div>
-<div class="cap"><div class="n">21</div><h3>Dogs &amp; household</h3><p>Switch between dogs from a sheet, and add a co-owner with full access. A co-owner differs from a carer: permanent, can edit, and shares the membership.</p><div class="tags"><b>Owner</b><b>Sheet depth</b></div><button class="replay" data-t="s21">↻ Replay</button></div></section>
+<div class="cap"><div class="n">21</div><h3>Dogs &amp; household</h3><p>Switch between dogs from a sheet, and add a co-owner with full access. A co-owner differs from a carer: permanent, can edit, and shares the membership.</p><div class="tags"><b>Owner</b><b>Sheet depth</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras</b><span class="end">Start</span><a href="mobile.html#s27">Health &amp; weight →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w41">Desktop W41</a></div></div><!--/jnav--><button class="replay" data-t="s21">↻ Replay</button></div></section>
 
 <!-- 22 CARE LOG -->
 <section class="frame"><div class="phone" id="s22"><div class="screen"><div class="body">
@@ -1088,7 +1096,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="task" style="padding-left:14px"><div class="cb" style="border-color:var(--gold);background:var(--accent-soft)"><svg class="i" style="width:13px;height:13px;stroke:var(--accent);stroke-dasharray:none;stroke-dashoffset:0"><use href="#i-alert"/></svg></div><div class="t"><b>Dinner</b><small>Yesterday · ate about half</small></div><span class="chip gold">Flagged</span></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">22</div><h3>Care log</h3><p>Carers post quick updates and photos; owners get peace of mind and a reason to open the app daily. Anything unusual (half a dinner) is flagged gently, not alarmingly.</p><div class="tags"><b>Owner ← carer</b><b>Feed · stagger</b></div><button class="replay" data-t="s22">↻ Replay</button></div></section>
+<div class="cap"><div class="n">22</div><h3>Care log</h3><p>Carers post quick updates and photos; owners get peace of mind and a reason to open the app daily. Anything unusual (half a dinner) is flagged gently, not alarmingly.</p><div class="tags"><b>Owner ← carer</b><b>Feed · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s37">← Translated view</a><a href="mobile.html#s35">Summary →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w32">Desktop W32</a></div></div><!--/jnav--><button class="replay" data-t="s22">↻ Replay</button></div></section>
 
 <!-- 23 ANNUAL REVIEW -->
 <section class="frame"><div class="phone" id="s23"><div class="screen"><div class="body">
@@ -1105,7 +1113,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3">Update</button><button class="btn primary rise" style="--i:4">Yes, still right</button></div>
 </div></div>
-<div class="cap"><div class="n">23</div><h3>Annual review</h3><p>The membership's "review prompt" as a guided flow: one question at a time, most answered with a single tap. It keeps the Life File trustworthy and justifies the annual fee.</p><div class="tags"><b>Owner</b><b>Step progress · pop</b></div><button class="replay" data-t="s23">↻ Replay</button></div></section>
+<div class="cap"><div class="n">23</div><h3>Annual review</h3><p>The membership's "review prompt" as a guided flow: one question at a time, most answered with a single tap. It keeps the Life File trustworthy and justifies the annual fee.</p><div class="tags"><b>Owner</b><b>Step progress · pop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><a href="mobile.html#s34">← Gap check</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w42">Desktop W42</a></div></div><!--/jnav--><button class="replay" data-t="s23">↻ Replay</button></div></section>
 
 <!-- 24 LIFE BOOK -->
 <section class="frame"><div class="phone" id="s24"><div class="screen"><div class="body">
@@ -1117,7 +1125,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:5">Order · £— (pricing TBC)</button></div>
 </div></div>
-<div class="cap"><div class="n">24</div><h3>Life Book preview &amp; order</h3><p>The printed keepsake mentioned on Dogument's site. The book swings in with 3D perspective, page thumbnails preview the layout, and covers suit the heritage brand.</p><div class="tags"><b>Owner</b><b>3D perspective</b></div><button class="replay" data-t="s24">↻ Replay</button></div></section>
+<div class="cap"><div class="n">24</div><h3>Life Book preview &amp; order</h3><p>The printed keepsake mentioned on Dogument's site. The book swings in with 3D perspective, page thumbnails preview the layout, and covers suit the heritage brand.</p><div class="tags"><b>Owner</b><b>3D perspective</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras</b><a href="mobile.html#s29">← Handover sheet</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w43">Desktop W43</a></div></div><!--/jnav--><button class="replay" data-t="s24">↻ Replay</button></div></section>
 
 <!-- 25 WALLET -->
 <section class="frame"><div class="phone dark" id="s25"><div class="screen"><div class="body">
@@ -1132,7 +1140,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn black rise" style="--i:6;border:1px solid rgba(255,255,255,.25)"><svg class="i"><use href="#i-file"/></svg>Add to Apple Wallet</button></div>
 </div></div>
-<div class="cap"><div class="n">25</div><h3>Wallet ID card</h3><p>A digital version of the physical ID card, in Apple or Google Wallet. The pass springs up out of the card stack, with key facts and the finder QR always one swipe away.</p><div class="tags"><b>Owner</b><b>Pass spring</b></div><button class="replay" data-t="s25">↻ Replay</button></div></section>
+<div class="cap"><div class="n">25</div><h3>Wallet ID card</h3><p>A digital version of the physical ID card, in Apple or Google Wallet. The pass springs up out of the card stack, with key facts and the finder QR always one swipe away.</p><div class="tags"><b>Owner</b><b>Pass spring</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras</b><a href="mobile.html#s27">← Health &amp; weight</a><a href="mobile.html#s29">Handover sheet →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w44">Desktop W44</a></div></div><!--/jnav--><button class="replay" data-t="s25">↻ Replay</button></div></section>
 
 <!-- 26 NOTIFICATIONS -->
 <section class="frame"><div class="phone" id="s26"><div class="screen"><div class="body">
@@ -1152,7 +1160,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div class="on"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
 </div></div>
-<div class="cap"><div class="n">26</div><h3>Notifications</h3><p>One feed for everything: tag scans (highlighted), invites, expiring access with a one-tap extend, and reminders. It works as in-app activity on day one, with push notifications later.</p><div class="tags"><b>Owner</b><b>Stagger</b></div><button class="replay" data-t="s26">↻ Replay</button></div></section>
+<div class="cap"><div class="n">26</div><h3>Notifications</h3><p>One feed for everything: tag scans (highlighted), invites, expiring access with a one-tap extend, and reminders. It works as in-app activity on day one, with push notifications later.</p><div class="tags"><b>Owner</b><b>Stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Lost dog</b><a href="mobile.html#s8">← Found-dog page</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w45">Desktop W45</a></div></div><!--/jnav--><button class="replay" data-t="s26">↻ Replay</button></div></section>
 
 <!-- 27 HEALTH & WEIGHT -->
 <section class="frame"><div class="phone" id="s27"><div class="screen"><div class="body">
@@ -1174,7 +1182,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb"><svg class="i"><use href="#i-clock"/></svg></div><div class="t">Flea &amp; worm<small>Due in 9 days</small></div></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">27</div><h3>Health &amp; weight</h3><p>A simple chart with a healthy-range band, drawn on as you arrive, plus the vaccination record. Purely informational: Dogument doesn't give medical advice.</p><div class="tags"><b>Owner</b><b>Line draw</b></div><button class="replay" data-t="s27">↻ Replay</button></div></section>
+<div class="cap"><div class="n">27</div><h3>Health &amp; weight</h3><p>A simple chart with a healthy-range band, drawn on as you arrive, plus the vaccination record. Purely informational: Dogument doesn't give medical advice.</p><div class="tags"><b>Owner</b><b>Line draw</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras</b><a href="mobile.html#s21">← Dogs &amp; household</a><a href="mobile.html#s25">ID card &amp; Wallet →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w46">Desktop W46</a></div></div><!--/jnav--><button class="replay" data-t="s27">↻ Replay</button></div></section>
 
 <!-- 28 PERSONAL LETTER -->
 <section class="frame"><div class="phone" id="s28"><div class="screen"><div class="body" style="padding-bottom:300px">
@@ -1187,7 +1195,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 <div class="tool glass"><span>B</span><span style="font-style:italic;font-family:var(--serif)">I</span><span style="font-family:var(--serif)">Aa</span><svg class="i"><use href="#i-file"/></svg><svg class="i"><use href="#i-heart"/></svg></div>
 <div class="kb"><div class="k"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k"><i style="width:44px"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:44px"></i></div><div class="k"><i style="width:80px"></i><i style="width:160px"></i><i style="width:80px"></i></div></div>
 </div></div>
-<div class="cap"><div class="n">28</div><h3>Personal letter</h3><p>A warm writing space in the brand's serif, with a glass formatting bar riding above the keyboard. This is the emotional heart of the Life File and a big part of the brand story.</p><div class="tags"><b>Owner</b><b>Keyboard + toolbar spring</b></div><button class="replay" data-t="s28">↻ Replay</button></div></section>
+<div class="cap"><div class="n">28</div><h3>Personal letter</h3><p>A warm writing space in the brand's serif, with a glass formatting bar riding above the keyboard. This is the emotional heart of the Life File and a big part of the brand story.</p><div class="tags"><b>Owner</b><b>Keyboard + toolbar spring</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s45">← Letter draft</a><a href="mobile.html#s46">Who can read it →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w7">Desktop W7</a></div></div><!--/jnav--><button class="replay" data-t="s28">↻ Replay</button></div></section>
 
 <!-- 29 HANDOVER SUMMARY -->
 <section class="frame"><div class="phone" id="s29"><div class="screen" style="background:#E7E3DC"><div class="body">
@@ -1208,7 +1216,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:2"><svg class="i"><use href="#i-file"/></svg>Print</button><button class="btn primary rise" style="--i:3"><svg class="i"><use href="#i-link"/></svg>Share PDF</button></div>
 </div></div>
-<div class="cap"><div class="n">29</div><h3>Handover summary</h3><p>A one-page printable sheet for carers who won't use a phone (grandparents, kennels). It's generated from the same sharing choices and carries an expiry date.</p><div class="tags"><b>Owner → carer</b><b>Rise</b></div><button class="replay" data-t="s29">↻ Replay</button></div></section>
+<div class="cap"><div class="n">29</div><h3>Handover summary</h3><p>A one-page printable sheet for carers who won't use a phone (grandparents, kennels). It's generated from the same sharing choices and carries an expiry date.</p><div class="tags"><b>Owner → carer</b><b>Rise</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras</b><a href="mobile.html#s25">← ID card &amp; Wallet</a><a href="mobile.html#s24">Life Book →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w47">Desktop W47</a></div></div><!--/jnav--><button class="replay" data-t="s29">↻ Replay</button></div></section>
 
 <!-- 30 NOSE SCAN -->
 <section class="frame"><div class="phone dark" id="s30"><div class="screen">
@@ -1222,7 +1230,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="note" style="margin-top:16px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);text-align:left"><svg class="i"><use href="#i-shield"/></svg><span>Used for ID verification only. An extra layer, never a replacement for a microchip.</span></div>
   </div>
 </div></div>
-<div class="cap"><div class="n">30</div><h3>Nose-scan identity</h3><p>Capture with the iPhone camera (Android to be assessed), with a spinning guide ring and a gold progress arc. Planned and not yet trialled. Used for ID verification, and clearly "not a microchip replacement". See screens 41–43 for how the print is used.</p><div class="tags"><b>Owner · planned</b><b>Spin · arc fill</b></div><button class="replay" data-t="s30">↻ Replay</button></div></section>
+<div class="cap"><div class="n">30</div><h3>Nose-scan identity</h3><p>Capture with the iPhone camera (Android to be assessed), with a spinning guide ring and a gold progress arc. Planned and not yet trialled. Used for ID verification, and clearly "not a microchip replacement". See screens 41–43 for how the print is used.</p><div class="tags"><b>Owner · planned</b><b>Spin · arc fill</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Nose-print identity</b><span class="end">Start</span><a href="mobile.html#s41">Nose print profile →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w38">Desktop W38</a></div></div><!--/jnav--><button class="replay" data-t="s30">↻ Replay</button></div></section>
 
 
 <div class="group-h"><h2>AI features</h2><p>Screens 31–39. AI does the tedious work and answers only from the owner's own Life File, always showing its source. It never gives medical advice (Dogument isn't a vet service), and every AI feature is opt-in.</p></div>
@@ -1239,7 +1247,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   <div class="glist rise" style="--i:6"><div class="li"><div class="icb"><svg class="i"><use href="#i-bell"/></svg></div><div class="t">Remind me before next due date</div><div class="sw" data-on="1"></div></div></div>
   <div class="note rise" style="--i:7;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Nothing is saved until you confirm. The original photo stays attached as evidence.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">31</div><h3>Smart document import</h3><p>Photograph a vet card, policy or letter, and AI fills in the fields with a confidence score for each. Anything uncertain is flagged for the owner to check. This removes the biggest drop-off in any records app: typing it all in.</p><div class="tags"><b>Owner · AI</b><b>Field sweep · confidence</b></div><button class="replay" data-t="s31">↻ Replay</button></div></section>
+<div class="cap"><div class="n">31</div><h3>Smart document import</h3><p>Photograph a vet card, policy or letter, and AI fills in the fields with a confidence score for each. Anything uncertain is flagged for the owner to check. This removes the biggest drop-off in any records app: typing it all in.</p><div class="tags"><b>Owner · AI</b><b>Field sweep · confidence</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s12">← Add a dog</a><a href="mobile.html#s32">Voice interview →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w28">Desktop W28</a></div></div><!--/jnav--><button class="replay" data-t="s31">↻ Replay</button></div></section>
 
 <!-- 32 VOICE INTERVIEW -->
 <section class="frame"><div class="phone" id="s32"><div class="screen"><div class="body">
@@ -1257,7 +1265,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta" style="bottom:30px"><div class="mic" style="width:66px;height:66px"><svg class="i" style="width:30px;height:30px"><use href="#i-mic"/></svg></div></div>
 </div></div>
-<div class="cap"><div class="n">32</div><h3>Voice interview onboarding</h3><p>The owner talks for five minutes and AI turns speech into structured entries they can review. It feels like a conversation rather than a form, which suits a warm brand.</p><div class="tags"><b>Owner · AI</b><b>Waveform · live chips</b></div><button class="replay" data-t="s32">↻ Replay</button></div></section>
+<div class="cap"><div class="n">32</div><h3>Voice interview onboarding</h3><p>The owner talks for five minutes and AI turns speech into structured entries they can review. It feels like a conversation rather than a form, which suits a warm brand.</p><div class="tags"><b>Owner · AI</b><b>Waveform · live chips</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s31">← Smart import</a><a href="mobile.html#s2">Home →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w29">Desktop W29</a></div></div><!--/jnav--><button class="replay" data-t="s32">↻ Replay</button></div></section>
 
 <!-- 33 ASK ABOUT FREDDIE -->
 <section class="frame"><div class="phone" id="s33"><div class="screen"><div class="body" style="padding-bottom:120px">
@@ -1271,7 +1279,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="composer glass">Ask about feeding, walks, quirks…<span class="send"><svg class="i" style="width:16px;transform:rotate(-90deg)"><use href="#i-chev"/></svg></span></div>
 </div></div>
-<div class="cap"><div class="n">33</div><h3>Ask about Freddie</h3><p>A carer assistant that answers only from the sections the carer is allowed to see, citing the source. When something isn't in the file or is medical, it refuses and routes to the vet or owner. Grounded, permission-aware and safe.</p><div class="tags"><b>Carer · AI</b><b>Chat · citations</b></div><button class="replay" data-t="s33">↻ Replay</button></div></section>
+<div class="cap"><div class="n">33</div><h3>Ask about Freddie</h3><p>A carer assistant that answers only from the sections the carer is allowed to see, citing the source. When something isn't in the file or is medical, it refuses and routes to the vet or owner. Grounded, permission-aware and safe.</p><div class="tags"><b>Carer · AI</b><b>Chat · citations</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s7">← Carer view</a><a href="mobile.html#s37">Translated view →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w30">Desktop W30</a></div></div><!--/jnav--><button class="replay" data-t="s33">↻ Replay</button></div></section>
 
 <!-- 34 GAP CHECK -->
 <section class="frame"><div class="phone" id="s34"><div class="screen"><div class="body">
@@ -1287,7 +1295,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Suggestions come from your own file and documents. Dismiss anything that doesn't apply.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">34</div><h3>AI gap check</h3><p>AI reads the Life File and points out what's missing or out of date, ranked by risk. It turns the annual membership from passive storage into something that actively looks after the dog.</p><div class="tags"><b>Owner · AI</b><b>Score ring · stagger</b></div><button class="replay" data-t="s34">↻ Replay</button></div></section>
+<div class="cap"><div class="n">34</div><h3>AI gap check</h3><p>AI reads the Life File and points out what's missing or out of date, ranked by risk. It turns the annual membership from passive storage into something that actively looks after the dog.</p><div class="tags"><b>Owner · AI</b><b>Score ring · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><a href="mobile.html#s14">← Upload a document</a><a href="mobile.html#s23">Annual review →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w31">Desktop W31</a></div></div><!--/jnav--><button class="replay" data-t="s34">↻ Replay</button></div></section>
 
 <!-- 35 CARE SUMMARY -->
 <section class="frame"><div class="phone" id="s35"><div class="screen"><div class="body">
@@ -1305,7 +1313,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <button class="btn light rise" style="--i:6;margin-top:14px">See all 14 updates</button>
 </div></div></div>
-<div class="cap"><div class="n">35</div><h3>Care log summary</h3><p>Instead of scrolling every update, owners get a calm summary with the one thing worth knowing, linked back to the original message. Reassurance in ten seconds.</p><div class="tags"><b>Owner · AI</b><b>Rise</b></div><button class="replay" data-t="s35">↻ Replay</button></div></section>
+<div class="cap"><div class="n">35</div><h3>Care log summary</h3><p>Instead of scrolling every update, owners get a calm summary with the one thing worth knowing, linked back to the original message. Reassurance in ten seconds.</p><div class="tags"><b>Owner · AI</b><b>Rise</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s22">← Care log</a><a href="mobile.html#s6">Revoke →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w32">Desktop W32</a></div></div><!--/jnav--><button class="replay" data-t="s35">↻ Replay</button></div></section>
 
 <!-- 36 DRAFTING HELP -->
 <section class="frame"><div class="phone" id="s36"><div class="screen"><div class="body" style="padding-bottom:130px">
@@ -1325,7 +1333,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:6">Edit</button><button class="btn primary rise" style="--i:7"><svg class="i"><use href="#i-check"/></svg>Accept</button></div>
 </div></div>
-<div class="cap"><div class="n">36</div><h3>Drafting help</h3><p>AI drafts the First 24 plan, the handover sheet or a first pass at the Personal Letter, using only what's already in the file. Changes are shown in green, and the owner edits and accepts. Nothing is published automatically.</p><div class="tags"><b>Owner · AI</b><b>Tracked changes</b></div><button class="replay" data-t="s36">↻ Replay</button></div></section>
+<div class="cap"><div class="n">36</div><h3>Drafting help</h3><p>AI drafts the First 24 plan, the handover sheet or a first pass at the Personal Letter, using only what's already in the file. Changes are shown in green, and the owner edits and accepts. Nothing is published automatically.</p><div class="tags"><b>Owner · AI</b><b>Tracked changes</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s15">← First 24</a><a href="mobile.html#s44">Letter questions →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w33">Desktop W33</a></div></div><!--/jnav--><button class="replay" data-t="s36">↻ Replay</button></div></section>
 
 <!-- 37 TRANSLATION -->
 <section class="frame"><div class="phone" id="s37"><div class="screen"><div class="body">
@@ -1339,7 +1347,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-file"/></svg><span>Medicine names and phone numbers are never translated. Tap any line to see Sam's original English.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">37</div><h3>Translated carer view</h3><p>Many UK sitters and walkers don't speak English as a first language. The carer chooses a language and the instructions switch over, while drug names and numbers stay exactly as the owner wrote them. The demo flips between English and Polish.</p><div class="tags"><b>Carer · AI</b><b>Crossfade swap</b></div><button class="replay" data-t="s37">↻ Replay</button></div></section>
+<div class="cap"><div class="n">37</div><h3>Translated carer view</h3><p>Many UK sitters and walkers don't speak English as a first language. The carer chooses a language and the instructions switch over, while drug names and numbers stay exactly as the owner wrote them. The demo flips between English and Polish.</p><div class="tags"><b>Carer · AI</b><b>Crossfade swap</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s33">← Ask about Freddie</a><a href="mobile.html#s22">Care log →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w34">Desktop W34</a></div></div><!--/jnav--><button class="replay" data-t="s37">↻ Replay</button></div></section>
 
 <!-- 38 LOST POSTER -->
 <section class="frame"><div class="phone" id="s38"><div class="screen" style="background:#E7E3DC"><div class="body">
@@ -1354,7 +1362,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:4"><svg class="i"><use href="#i-file"/></svg>Print</button><button class="btn primary rise" style="--i:5"><svg class="i"><use href="#i-link"/></svg>Share post</button></div>
 </div></div>
-<div class="cap"><div class="n">38</div><h3>Lost-mode poster</h3><p>One tap creates a printable poster and a social post from the owner-approved photo and details, with a relayed number and the tag QR. The owner decides where it goes, so it doesn't conflict with Dogument saying it doesn't alert authorities.</p><div class="tags"><b>Owner · AI</b><b>Pop</b></div><button class="replay" data-t="s38">↻ Replay</button></div></section>
+<div class="cap"><div class="n">38</div><h3>Lost-mode poster</h3><p>One tap creates a printable poster and a social post from the owner-approved photo and details, with a relayed number and the tag QR. The owner decides where it goes, so it doesn't conflict with Dogument saying it doesn't alert authorities.</p><div class="tags"><b>Owner · AI</b><b>Pop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Lost dog</b><a href="mobile.html#s17">← Tag &amp; finder</a><a href="mobile.html#s8">Found-dog page →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w35">Desktop W35</a></div></div><!--/jnav--><button class="replay" data-t="s38">↻ Replay</button></div></section>
 
 <!-- 39 AI TRANSPARENCY -->
 <section class="frame"><div class="phone" id="s39"><div class="screen"><div class="body">
@@ -1374,7 +1382,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div class="t">See AI activity log</div><svg class="i chev"><use href="#i-chev"/></svg></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">39</div><h3>AI transparency &amp; controls</h3><p>Per-feature opt-in, plain-English promises (no training on data, where it's processed, no medical advice) and an activity log. Needed for GDPR, owner trust and investor due diligence.</p><div class="tags"><b>Owner · trust</b><b>Toggle cascade</b></div><button class="replay" data-t="s39">↻ Replay</button></div></section>
+<div class="cap"><div class="n">39</div><h3>AI transparency &amp; controls</h3><p>Per-feature opt-in, plain-English promises (no training on data, where it's processed, no medical advice) and an activity log. Needed for GDPR, owner trust and investor due diligence.</p><div class="tags"><b>Owner · trust</b><b>Toggle cascade</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="mobile.html#s18">← Settings</a><a href="mobile.html#s19">Export &amp; delete →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w36">Desktop W36</a></div></div><!--/jnav--><button class="replay" data-t="s39">↻ Replay</button></div></section>
 
 <div class="group-h"><h2>Partners</h2><p>Screen 40 is the new owner's side of a breeder or rescue handover. The breeder portal and the business tools are in the web version.</p></div>
 
@@ -1396,7 +1404,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:5">Accept Freddie's Life File</button></div>
 </div></div>
-<div class="cap"><div class="n">40</div><h3>Breeder handover</h3><p>The moment a dog's story begins: the breeder or rescue hands over a pre-filled Life File on collection day, with records labelled by source. It's an ideal acquisition channel, and ownership transfers cleanly to the new owner.</p><div class="tags"><b>New owner ← breeder</b><b>Conic glow · pop</b></div><button class="replay" data-t="s40">↻ Replay</button></div></section>
+<div class="cap"><div class="n">40</div><h3>Breeder handover</h3><p>The moment a dog's story begins: the breeder or rescue hands over a pre-filled Life File on collection day, with records labelled by source. It's an ideal acquisition channel, and ownership transfers cleanly to the new owner.</p><div class="tags"><b>New owner ← breeder</b><b>Conic glow · pop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Breeder handover</b><a href="mobile.html#s42">← Verify the puppy</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w56">Desktop W56</a></div></div><!--/jnav--><button class="replay" data-t="s40">↻ Replay</button></div></section>
 
 
 <div class="group-h"><h2>Nose-print identity</h2><p>Screens 41–43. The nose print is the identity anchor that links a verified Life File to one specific dog. It's used for <b>ID verification only</b> (handover and disputes), not lost-dog searching. Dogument holds and owns the templates, captures use the iPhone camera (Android to be assessed), and the feature hasn't been trialled yet. Match figures shown are illustrative.</p></div>
@@ -1426,7 +1434,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:8;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Held encrypted by Dogument, never sold or shared with third parties. We'll remind you to re-scan each year.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">41</div><h3>Nose print profile</h3><p>The enrolled nose print as the dog's identity anchor, linked to the microchip and the dated Life File. The screen states plainly what it's used for (verification) and what it isn't (lost-dog search). Feature points pop in as the scan line passes.</p><div class="tags"><b>Owner · identity</b><b>Scan line · feature points</b></div><button class="replay" data-t="s41">↻ Replay</button></div></section>
+<div class="cap"><div class="n">41</div><h3>Nose print profile</h3><p>The enrolled nose print as the dog's identity anchor, linked to the microchip and the dated Life File. The screen states plainly what it's used for (verification) and what it isn't (lost-dog search). Feature points pop in as the scan line passes.</p><div class="tags"><b>Owner · identity</b><b>Scan line · feature points</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Nose-print identity</b><a href="mobile.html#s30">← Capture</a><a href="mobile.html#s43">Evidence pack →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w37">Desktop W37</a></div></div><!--/jnav--><button class="replay" data-t="s41">↻ Replay</button></div></section>
 
 <!-- 42 HANDOVER VERIFICATION -->
 <section class="frame"><div class="phone" id="s42"><div class="screen"><div class="body">
@@ -1446,7 +1454,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:15">Accept Pepper's Life File</button></div>
 </div></div>
-<div class="cap"><div class="n">42</div><h3>Handover verification</h3><p>On collection day, the new owner scans the puppy's nose with their iPhone and it's compared with the breeder's enrolment. Matching features link up, then a confirmation springs in. This protects buyers against puppy swaps and scams.</p><div class="tags"><b>New owner · breeder</b><b>Feature linking · match</b></div><button class="replay" data-t="s42">↻ Replay</button></div></section>
+<div class="cap"><div class="n">42</div><h3>Handover verification</h3><p>On collection day, the new owner scans the puppy's nose with their iPhone and it's compared with the breeder's enrolment. Matching features link up, then a confirmation springs in. This protects buyers against puppy swaps and scams.</p><div class="tags"><b>New owner · breeder</b><b>Feature linking · match</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Rehoming</b><a href="mobile.html#s50">← Choose route</a><a href="mobile.html#s51">Transfer checklist →</a></div><div class="jrow"><b>Breeder handover</b><a href="mobile.html#s60">← Breeder portal</a><a href="mobile.html#s40">New owner accepts →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w39">Desktop W39</a></div></div><!--/jnav--><button class="replay" data-t="s42">↻ Replay</button></div></section>
 
 <!-- 43 EVIDENCE PACK -->
 <section class="frame"><div class="phone" id="s43"><div class="screen" style="background:#E7E3DC"><div class="body">
@@ -1465,7 +1473,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:5"><svg class="i"><use href="#i-file"/></svg>PDF</button><button class="btn primary rise" style="--i:6"><svg class="i"><use href="#i-link"/></svg>Share verify link</button></div>
 </div></div>
-<div class="cap"><div class="n">43</div><h3>Identity evidence pack</h3><p>For theft disputes or insurer checks: a dated record combining the nose print, microchip and Life File history, with a verification code anyone can check. The wording stays careful ("not, on its own, legal proof of ownership"), matching Dogument's own position.</p><div class="tags"><b>Owner · evidence</b><b>Rise</b></div><button class="replay" data-t="s43">↻ Replay</button></div></section>
+<div class="cap"><div class="n">43</div><h3>Identity evidence pack</h3><p>For theft disputes or insurer checks: a dated record combining the nose print, microchip and Life File history, with a verification code anyone can check. The wording stays careful ("not, on its own, legal proof of ownership"), matching Dogument's own position.</p><div class="tags"><b>Owner · evidence</b><b>Rise</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Nose-print identity</b><a href="mobile.html#s41">← Nose print profile</a><a href="mobile.html#s63">Verify a record →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w40">Desktop W40</a></div></div><!--/jnav--><button class="replay" data-t="s43">↻ Replay</button></div></section>
 
 
 <div class="group-h"><h2>Personal letter, temporary care &amp; rehoming</h2><p>Screens 44–53. The letter is built from the Life File plus a few quick questions, with AI drafting and the owner approving. There is no time limit. What matters is whether the arrangement is <b>temporary</b> (ownership stays with the owner, for any length of time) or <b>permanent</b> (ownership transfers). Temporary care is organised with someone the owner trusts (Dogument doesn't supply sitters). Rehoming goes to someone the owner knows or a partner rescue, never a public listing.</p></div>
@@ -1484,7 +1492,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:7">Skip</button><button class="btn primary rise" style="--i:8">Next</button></div>
 </div></div>
-<div class="cap"><div class="n">44</div><h3>Letter: quick questions</h3><p>Five short questions about personality only (comforts, fears, favourite things, habits, hopes), answered by tapping, typing or voice. The facts are pulled from the Life File, so the owner never types them twice.</p><div class="tags"><b>Owner</b><b>Chips · voice</b></div><button class="replay" data-t="s44">↻ Replay</button></div></section>
+<div class="cap"><div class="n">44</div><h3>Letter: quick questions</h3><p>Five short questions about personality only (comforts, fears, favourite things, habits, hopes), answered by tapping, typing or voice. The facts are pulled from the Life File, so the owner never types them twice.</p><div class="tags"><b>Owner</b><b>Chips · voice</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s36">← AI draft</a><a href="mobile.html#s45">Letter draft →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w21">Desktop W21</a></div></div><!--/jnav--><button class="replay" data-t="s44">↻ Replay</button></div></section>
 
 <!-- 45 LETTER DRAFT -->
 <section class="frame"><div class="phone" id="s45"><div class="screen"><div class="body" style="padding-bottom:120px">
@@ -1504,7 +1512,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3">Regenerate</button><button class="btn primary rise" style="--i:4"><svg class="i"><use href="#i-check"/></svg>Approve</button></div>
 </div></div>
-<div class="cap"><div class="n">45</div><h3>Letter: AI draft with live facts</h3><p>A warm letter in the owner's voice, plus an essentials block that stays linked to the Life File, so a changed dose or new vaccine updates itself. Medical details are copied exactly, and stale data is flagged. The owner edits, regenerates or approves.</p><div class="tags"><b>Owner · AI</b><b>Live data block</b></div><button class="replay" data-t="s45">↻ Replay</button></div></section>
+<div class="cap"><div class="n">45</div><h3>Letter: AI draft with live facts</h3><p>A warm letter in the owner's voice, plus an essentials block that stays linked to the Life File, so a changed dose or new vaccine updates itself. Medical details are copied exactly, and stale data is flagged. The owner edits, regenerates or approves.</p><div class="tags"><b>Owner · AI</b><b>Live data block</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s44">← Letter questions</a><a href="mobile.html#s28">Write by hand →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w21">Desktop W21</a></div></div><!--/jnav--><button class="replay" data-t="s45">↻ Replay</button></div></section>
 
 <!-- 46 LETTER RELEASE -->
 <section class="frame"><div class="phone" id="s46"><div class="screen"><div class="body">
@@ -1528,7 +1536,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:6;margin-top:12px"><svg class="i"><use href="#i-clock"/></svg><span>Version 3 · approved 2 Dec 2026. Earlier versions are kept and can be restored.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">46</div><h3>Letter: release settings</h3><p>The owner chooses when the letter opens (always, when First 24 starts, or only after a nominated person confirms the owner can't care for the dog) and who can read it. Private from short-term sitters by default, with version history.</p><div class="tags"><b>Owner</b><b>Radios · toggles</b></div><button class="replay" data-t="s46">↻ Replay</button></div></section>
+<div class="cap"><div class="n">46</div><h3>Letter: release settings</h3><p>The owner chooses when the letter opens (always, when First 24 starts, or only after a nominated person confirms the owner can't care for the dog) and who can read it. Private from short-term sitters by default, with version history.</p><div class="tags"><b>Owner</b><b>Radios · toggles</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Be ready for an emergency</b><a href="mobile.html#s28">← Write by hand</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w22">Desktop W22</a></div></div><!--/jnav--><button class="replay" data-t="s46">↻ Replay</button></div></section>
 
 <!-- 47 LONG STAY PLAN -->
 <section class="frame"><div class="phone" id="s53"><div class="screen"><div class="body">
@@ -1546,7 +1554,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:5" id="s53cta">Plan temporary care</button></div>
 </div></div>
-<div class="cap"><div class="n">47</div><h3>Arrange care: start</h3><p>The single starting question: "Will you be coming back for her?" Yes leads to temporary care (48–50) for any length of time; No leads to rehoming (51–53). No time limit, just whether ownership stays or transfers. Tap either card; the demo switches between them.</p><div class="tags"><b>Owner</b><b>Choice cards</b></div><button class="replay" data-t="s53">↻ Replay</button></div></section>
+<div class="cap"><div class="n">47</div><h3>Arrange care: start</h3><p>The single starting question: "Will you be coming back for her?" Yes leads to temporary care (48–50) for any length of time; No leads to rehoming (51–53). No time limit, just whether ownership stays or transfers. Tap either card; the demo switches between them.</p><div class="tags"><b>Owner</b><b>Choice cards</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Temporary care</b><a href="mobile.html#s6">← Care Circle</a><a href="mobile.html#s47">Plan →</a></div><div class="jrow"><b>Rehoming</b><a href="mobile.html#s6">← Care Circle</a><a href="mobile.html#s50">Choose route →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w23">Desktop W23</a></div></div><!--/jnav--><button class="replay" data-t="s53">↻ Replay</button></div></section>
 
 <section class="frame"><div class="phone" id="s47"><div class="screen"><div class="body">
   <div class="navbar"><span class="back">Cancel</span><b>Temporary care</b><span class="r">Next</span></div>
@@ -1566,7 +1574,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Check my insurance covers this</div><svg class="i chev"><use href="#i-chev"/></svg></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">48</div><h3>Temporary care: plan</h3><p>For any length of time, whether a fortnight or six months: choose a trusted carer, set the dates, and agree supplies, money, check-ins and vet permissions up front. It stays clearly temporary, and the owner remains the owner. Access expires automatically at the end.</p><div class="tags"><b>Owner</b><b>Date span · toggles</b></div><button class="replay" data-t="s47">↻ Replay</button></div></section>
+<div class="cap"><div class="n">48</div><h3>Temporary care: plan</h3><p>For any length of time, whether a fortnight or six months: choose a trusted carer, set the dates, and agree supplies, money, check-ins and vet permissions up front. It stays clearly temporary, and the owner remains the owner. Access expires automatically at the end.</p><div class="tags"><b>Owner</b><b>Date span · toggles</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Temporary care</b><a href="mobile.html#s53">← Arrange care</a><a href="mobile.html#s48">Vet authorisation →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w24">Desktop W24</a></div></div><!--/jnav--><button class="replay" data-t="s47">↻ Replay</button></div></section>
 
 <!-- 48 VET AUTHORISATION -->
 <section class="frame"><div class="phone" id="s48"><div class="screen" style="background:#E7E3DC"><div class="body" style="padding-bottom:120px">
@@ -1586,7 +1594,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3"><svg class="i"><use href="#i-file"/></svg>PDF</button><button class="btn primary rise" style="--i:4"><svg class="i"><use href="#i-link"/></svg>Share with Morgan</button></div>
 </div></div>
-<div class="cap"><div class="n">49</div><h3>Temporary care: vet authorisation</h3><p>A signed letter letting the carer approve treatment up to a set amount, with the medical history attached. It removes the "the owner's abroad and unreachable" problem for vets. The signature draws itself in.</p><div class="tags"><b>Owner · vet</b><b>Signature draw</b></div><button class="replay" data-t="s48">↻ Replay</button></div></section>
+<div class="cap"><div class="n">49</div><h3>Temporary care: vet authorisation</h3><p>A signed letter letting the carer approve treatment up to a set amount, with the medical history attached. It removes the "the owner's abroad and unreachable" problem for vets. The signature draws itself in.</p><div class="tags"><b>Owner · vet</b><b>Signature draw</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Temporary care</b><a href="mobile.html#s47">← Plan</a><a href="mobile.html#s49">Check-ins →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w24">Desktop W24</a></div></div><!--/jnav--><button class="replay" data-t="s48">↻ Replay</button></div></section>
 
 <!-- 49 LONG STAY CHECK-INS -->
 <section class="frame"><div class="phone" id="s49"><div class="screen"><div class="body">
@@ -1606,7 +1614,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="row rise" style="--i:6;gap:10px;margin-top:14px"><button class="btn light">End early</button><button class="btn primary">Extend stay</button></div>
 </div></div></div>
-<div class="cap"><div class="n">50</div><h3>Temporary care: check-ins</h3><p>Progress through the stay, an AI weekly summary from the carer's updates, and supply warnings before anything runs out. One tap to extend or end early. Extending never changes ownership. If the owner decides it should become permanent, that leads to rehoming.</p><div class="tags"><b>Owner</b><b>Progress ring · summary</b></div><button class="replay" data-t="s49">↻ Replay</button></div></section>
+<div class="cap"><div class="n">50</div><h3>Temporary care: check-ins</h3><p>Progress through the stay, an AI weekly summary from the carer's updates, and supply warnings before anything runs out. One tap to extend or end early. Extending never changes ownership. If the owner decides it should become permanent, that leads to rehoming.</p><div class="tags"><b>Owner</b><b>Progress ring · summary</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Temporary care</b><a href="mobile.html#s48">← Vet authorisation</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w25">Desktop W25</a></div></div><!--/jnav--><button class="replay" data-t="s49">↻ Replay</button></div></section>
 
 <!-- 50 REHOMING ROUTE -->
 <section class="frame"><div class="phone" id="s50"><div class="screen"><div class="body">
@@ -1622,7 +1630,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:8">Continue with Morgan</button></div>
 </div></div>
-<div class="cap"><div class="n">51</div><h3>Rehoming: choose a route</h3><p>Rehoming only: someone the owner knows or a partner rescue, never a public listing. Owners who will be coming back get a clear link to temporary care (screens 48–50) instead of a duplicate flow here. On this page the link jumps to screen 48.</p><div class="tags"><b>Owner</b><b>Radios · link out</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
+<div class="cap"><div class="n">51</div><h3>Rehoming: choose a route</h3><p>Rehoming only: someone the owner knows or a partner rescue, never a public listing. Owners who will be coming back get a clear link to temporary care (screens 48–50) instead of a duplicate flow here. On this page the link jumps to screen 48.</p><div class="tags"><b>Owner</b><b>Radios · link out</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Rehoming</b><a href="mobile.html#s53">← Arrange care</a><a href="mobile.html#s42">Nose-print check →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w26">Desktop W26</a></div></div><!--/jnav--><button class="replay" data-t="s50">↻ Replay</button></div></section>
 
 <!-- 51 REHOMING CHECKLIST -->
 <section class="frame"><div class="phone" id="s51"><div class="screen"><div class="body">
@@ -1641,7 +1649,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn danger rise" style="--i:5">Cancel transfer</button></div>
 </div></div>
-<div class="cap"><div class="n">52</div><h3>Rehoming: transfer checklist</h3><p>Identity confirmed by nose print, the file and letter included, the legal microchip keeper update tracked, insurance reminded, and a 24-hour cooling-off period before anything becomes permanent, because rehoming is emotional and final.</p><div class="tags"><b>Owner</b><b>Checks · countdown</b></div><button class="replay" data-t="s51">↻ Replay</button></div></section>
+<div class="cap"><div class="n">52</div><h3>Rehoming: transfer checklist</h3><p>Identity confirmed by nose print, the file and letter included, the legal microchip keeper update tracked, insurance reminded, and a 24-hour cooling-off period before anything becomes permanent, because rehoming is emotional and final.</p><div class="tags"><b>Owner</b><b>Checks · countdown</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Rehoming</b><a href="mobile.html#s42">← Nose-print check</a><a href="mobile.html#s52">New owner accepts →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w26">Desktop W26</a></div></div><!--/jnav--><button class="replay" data-t="s51">↻ Replay</button></div></section>
 
 <!-- 52 NEW OWNER ACCEPTS -->
 <section class="frame"><div class="phone" id="s52"><div class="screen"><div class="body">
@@ -1660,7 +1668,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:5">Yes, I'll be her owner</button><button class="btn rise" style="--i:6;background:transparent;color:var(--muted-fg);min-height:44px;margin-top:4px">Not right now</button></div>
 </div></div>
-<div class="cap"><div class="n">53</div><h3>Rehoming: new owner accepts</h3><p>The receiving side: a heartfelt invitation, an excerpt from the letter, and exactly what transfers (Life File, tag) and what they need to do (microchip). After acceptance, the original owner's access ends unless the new owner invites them back.</p><div class="tags"><b>New owner</b><b>Conic glow · pop</b></div><button class="replay" data-t="s52">↻ Replay</button></div></section>
+<div class="cap"><div class="n">53</div><h3>Rehoming: new owner accepts</h3><p>The receiving side: a heartfelt invitation, an excerpt from the letter, and exactly what transfers (Life File, tag) and what they need to do (microchip). After acceptance, the original owner's access ends unless the new owner invites them back.</p><div class="tags"><b>New owner</b><b>Conic glow · pop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Rehoming</b><a href="mobile.html#s51">← Transfer checklist</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w27">Desktop W27</a></div></div><!--/jnav--><button class="replay" data-t="s52">↻ Replay</button></div></section>
 
 
 <div class="group-h"><h2>Investor, partner &amp; verification · mobile</h2><p>Screens 54–63 are mobile versions of desktop W11–W20, so founders can check metrics on the go, breeders and professional carers can work from their phones, and police or insurers can verify a record on the spot. The admin dashboard (W10) stays desktop-only. Investor figures are illustrative.</p></div>
@@ -1683,7 +1691,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="card rise" style="--i:3;padding:14px;margin-top:12px"><div class="sec-h" style="margin:0 0 8px">Retention cohorts</div><div class="mcoh" id="mcoh"></div></div>
 </div></div></div>
-<div class="cap"><div class="n">54</div><h3>Pilot metrics</h3><p>The headline numbers, signup funnel and a compact retention heatmap, for founders checking progress on their phone or showing an investor across the table. Mobile version of W11.</p><div class="tags"><b>Founders · investors</b><b>Count-up · heatmap</b></div><button class="replay" data-t="s54">↻ Replay</button></div></section>
+<div class="cap"><div class="n">54</div><h3>Pilot metrics</h3><p>The headline numbers, signup funnel and a compact retention heatmap, for founders checking progress on their phone or showing an investor across the table. Mobile version of W11.</p><div class="tags"><b>Founders · investors</b><b>Count-up · heatmap</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><span class="end">Start</span><a href="mobile.html#s55">Growth loop →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w11">Desktop W11</a></div></div><!--/jnav--><button class="replay" data-t="s54">↻ Replay</button></div></section>
 
 <!-- 55 GROWTH LOOP -->
 <section class="frame"><div class="phone" id="s55"><div class="screen"><div class="body">
@@ -1703,7 +1711,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="card rise" style="--i:3;padding:14px;margin-top:12px;background:var(--primary);color:#fff"><div class="row" style="justify-content:space-between"><div><div style="font-size:12px;opacity:.7">Viral coefficient (K)</div><div style="font-family:var(--serif);font-size:40px;font-weight:600;color:var(--gold);line-height:1.05">0.34</div></div><div style="font-size:12px;opacity:.75;text-align:right;line-height:1.45">2.4 × 47% × 30%<br>£0 paid acquisition</div></div></div>
 </div></div></div>
-<div class="cap"><div class="n">55</div><h3>Growth loop</h3><p>The owner → carer → new owner loop drawn for a phone screen, with flowing arrows and the viral-growth score. Mobile version of W12.</p><div class="tags"><b>Investors</b><b>Flowing loop</b></div><button class="replay" data-t="s55">↻ Replay</button></div></section>
+<div class="cap"><div class="n">55</div><h3>Growth loop</h3><p>The owner → carer → new owner loop drawn for a phone screen, with flowing arrows and the viral-growth score. Mobile version of W12.</p><div class="tags"><b>Investors</b><b>Flowing loop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s54">← Pilot metrics</a><a href="mobile.html#s56">Research →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w12">Desktop W12</a></div></div><!--/jnav--><button class="replay" data-t="s55">↻ Replay</button></div></section>
 
 <!-- 56 RESEARCH -->
 <section class="frame"><div class="phone" id="s56"><div class="screen"><div class="body">
@@ -1714,7 +1722,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   <div class="card rise" style="--i:5;padding:14px;margin-top:10px"><div class="row" style="justify-content:space-between"><b style="font-size:14.5px">Carers miss key details</b><span class="chip gold">12 / 22</span></div><div class="bar anim" style="margin:8px 0"><i style="--p:.55"></i></div><div class="mq">"I only found out about the allergy after I gave him a chew."</div></div>
   <div class="card rise" style="--i:6;padding:14px;margin-top:10px"><div class="row" style="justify-content:space-between"><b style="font-size:14.5px">Privacy worries</b><span class="chip gold">9 / 22</span></div><div class="bar anim" style="margin:8px 0"><i style="--p:.41"></i></div><div class="mq">"I don't want my address on a tag."</div></div>
 </div></div></div>
-<div class="cap"><div class="n">56</div><h3>Research insights</h3><p>Interview themes as stacked cards, each with how many people raised it and a real-style quote. Mobile version of W13.</p><div class="tags"><b>Founders · investors</b><b>AI clustering</b></div><button class="replay" data-t="s56">↻ Replay</button></div></section>
+<div class="cap"><div class="n">56</div><h3>Research insights</h3><p>Interview themes as stacked cards, each with how many people raised it and a real-style quote. Mobile version of W13.</p><div class="tags"><b>Founders · investors</b><b>AI clustering</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s55">← Growth loop</a><a href="mobile.html#s57">Unit economics →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w13">Desktop W13</a></div></div><!--/jnav--><button class="replay" data-t="s56">↻ Replay</button></div></section>
 
 <!-- 57 UNIT ECONOMICS -->
 <section class="frame"><div class="phone" id="s57"><div class="screen"><div class="body">
@@ -1731,7 +1739,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:3;margin-top:12px"><svg class="i"><use href="#i-alert"/></svg><span>Max affordable acquisition cost at 3:1: <b>£<span id="mCac">88</span></b>. Placeholder assumptions, not a forecast.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">57</div><h3>Unit economics</h3><p>The interactive model on a phone. Drag the sliders and lifetime value, revenue and affordable acquisition cost update live. Mobile version of W14.</p><div class="tags"><b>Investors</b><b>Live sliders</b></div><button class="replay" data-t="s57">↻ Replay</button></div></section>
+<div class="cap"><div class="n">57</div><h3>Unit economics</h3><p>The interactive model on a phone. Drag the sliders and lifetime value, revenue and affordable acquisition cost update live. Mobile version of W14.</p><div class="tags"><b>Investors</b><b>Live sliders</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s56">← Research</a><a href="mobile.html#s59">Data room →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w14">Desktop W14</a></div></div><!--/jnav--><button class="replay" data-t="s57">↻ Replay</button></div></section>
 
 <!-- 58 TRUST CENTRE -->
 <section class="frame"><div class="phone" id="s58"><div class="screen"><div class="body" style="padding-top:0">
@@ -1749,7 +1757,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="t">Penetration test</div><span class="chip gold">Scheduled</span></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">58</div><h3>Trust centre</h3><p>The public trust page on a phone: security promises, compliance status and the nose-print data policy. It's what owners or partners check before signing up. Mobile version of W15.</p><div class="tags"><b>Public · investors</b></div><button class="replay" data-t="s58">↻ Replay</button></div></section>
+<div class="cap"><div class="n">58</div><h3>Trust centre</h3><p>The public trust page on a phone: security promises, compliance status and the nose-print data policy. It's what owners or partners check before signing up. Mobile version of W15.</p><div class="tags"><b>Public · investors</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="mobile.html#s20">← Membership</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w15">Desktop W15</a></div></div><!--/jnav--><button class="replay" data-t="s58">↻ Replay</button></div></section>
 
 <!-- 59 DATA ROOM -->
 <section class="frame"><div class="phone" id="s59"><div class="screen"><div class="body">
@@ -1765,7 +1773,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-clock"/></svg><span>Investor A viewed "Pilot metrics" · 2h ago. Every view is logged and watermarked.</span></div>
 </div></div></div>
-<div class="cap"><div class="n">59</div><h3>Data room</h3><p>Diligence readiness and each section's status at a glance, plus the access log, so founders can follow investor activity from their phone. Mobile version of W16.</p><div class="tags"><b>Founders · investors</b></div><button class="replay" data-t="s59">↻ Replay</button></div></section>
+<div class="cap"><div class="n">59</div><h3>Data room</h3><p>Diligence readiness and each section's status at a glance, plus the access log, so founders can follow investor activity from their phone. Mobile version of W16.</p><div class="tags"><b>Founders · investors</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s57">← Unit economics</a><a href="mobile.html#s61">For Business →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w16">Desktop W16</a></div></div><!--/jnav--><button class="replay" data-t="s59">↻ Replay</button></div></section>
 
 <!-- 60 BREEDER PORTAL -->
 <section class="frame"><div class="phone" id="s60"><div class="screen"><div class="body">
@@ -1784,7 +1792,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:3">Send Pepper's handover</button></div>
 </div></div>
-<div class="cap"><div class="n">60</div><h3>Breeder portal</h3><p>Breeders manage a litter and send handover packs from their phone, often on collection day itself. Mobile version of W17.</p><div class="tags"><b>Breeders · rescues</b></div><button class="replay" data-t="s60">↻ Replay</button></div></section>
+<div class="cap"><div class="n">60</div><h3>Breeder portal</h3><p>Breeders manage a litter and send handover packs from their phone, often on collection day itself. Mobile version of W17.</p><div class="tags"><b>Breeders · rescues</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Breeder handover</b><span class="end">Start</span><a href="mobile.html#s42">Verify the puppy →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w17">Desktop W17</a></div></div><!--/jnav--><button class="replay" data-t="s60">↻ Replay</button></div></section>
 
 <!-- 61 BUSINESS -->
 <section class="frame"><div class="phone" id="s61"><div class="screen"><div class="body">
@@ -1802,7 +1810,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="avatar" style="width:36px;height:36px;background:#78716C">OT</div><div class="t">Otto<small>Insulin at 12:30</small></div><span class="chip red">Meds</span></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">61</div><h3>Dogument for Business</h3><p>A professional walker's day on their phone: every dog with allergies and medication flagged. Owners still control what's shared. Mobile version of W18.</p><div class="tags"><b>Professional carers</b></div><button class="replay" data-t="s61">↻ Replay</button></div></section>
+<div class="cap"><div class="n">61</div><h3>Dogument for Business</h3><p>A professional walker's day on their phone: every dog with allergies and medication flagged. Owners still control what's shared. Mobile version of W18.</p><div class="tags"><b>Professional carers</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s59">← Data room</a><a href="mobile.html#s62">Partner insights →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w18">Desktop W18</a></div></div><!--/jnav--><button class="replay" data-t="s61">↻ Replay</button></div></section>
 
 <!-- 62 PARTNER INSIGHTS -->
 <section class="frame"><div class="phone" id="s62"><div class="screen"><div class="body">
@@ -1819,7 +1827,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">No names, addresses or photos</div></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">62</div><h3>Partner insights</h3><p>Anonymised, opted-in trends for partners such as insurers, with the privacy safeguards always visible. Exploratory only. Mobile version of W19.</p><div class="tags"><b>Partners · later</b><b>Privacy-first</b></div><button class="replay" data-t="s62">↻ Replay</button></div></section>
+<div class="cap"><div class="n">62</div><h3>Partner insights</h3><p>Anonymised, opted-in trends for partners such as insurers, with the privacy safeguards always visible. Exploratory only. Mobile version of W19.</p><div class="tags"><b>Partners · later</b><b>Privacy-first</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Founders, investors &amp; partners</b><a href="mobile.html#s61">← For Business</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w19">Desktop W19</a></div></div><!--/jnav--><button class="replay" data-t="s62">↻ Replay</button></div></section>
 
 <!-- 63 VERIFY A RECORD -->
 <section class="frame"><div class="phone" id="s63"><div class="screen"><div class="body">
@@ -1834,7 +1842,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:7"><svg class="i"><use href="#i-search"/></svg>Compare with the dog</button></div>
 </div></div>
-<div class="cap"><div class="n">63</div><h3>Verify a record</h3><p>Police, insurers or vets check an identity record code on the spot. With the owner's consent, they can scan the dog's nose on an iPhone to compare. Mobile version of W20.</p><div class="tags"><b>Police · insurers · vets</b></div><button class="replay" data-t="s63">↻ Replay</button></div></section>
+<div class="cap"><div class="n">63</div><h3>Verify a record</h3><p>Police, insurers or vets check an identity record code on the spot. With the owner's consent, they can scan the dog's nose on an iPhone to compare. Mobile version of W20.</p><div class="tags"><b>Police · insurers · vets</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Nose-print identity</b><a href="mobile.html#s43">← Evidence pack</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w20">Desktop W20</a></div></div><!--/jnav--><button class="replay" data-t="s63">↻ Replay</button></div></section>
 
 </main>
 

@@ -5,10 +5,16 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
+| `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, environments and costs |
 | `workflows.html` | 13 user journeys, step by step, linking each mobile screen to its desktop version |
+| `tools/build.py` | Single source of truth for the journeys: regenerates workflows.html and the previous/next links under every screen, and fails if any screen is missing |
 | `mobile.html` | 63 mobile screens: every desktop screen has a mobile version except the admin dashboard |
 | `web.html` | 56 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
 | `screenshots/` | Static PNG previews |
+
+## Updating the journeys
+
+Edit the `JOURNEYS` list in `tools/build.py`, then run `python3 tools/build.py` from this folder. It checks that every screen exists in both versions (except the admin dashboard) and rewrites the navigation.
 
 ## View it
 
