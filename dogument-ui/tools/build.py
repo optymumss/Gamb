@@ -28,7 +28,7 @@ JOURNEYS = [
     ("Rehoming", "Owner → new owner", [("Care Circle", 6, 5), ("Arrange care", 47, 23), ("Choose route", 51, 26), ("New owner accepts", 53, 27), ("Transfer checklist", 52, 26)]),
     ("Breeder handover", "Breeder → new owner", [("Breeder portal", 60, 17), ("Verify the puppy", 42, 39), ("New owner accepts", 40, 56)]),
     ("Nose-print identity", "Owner → police / insurer", [("Capture", 30, 38), ("Nose print profile", 41, 37), ("Evidence pack", 43, 40), ("Verify a record", 63, 20)]),
-    ("Account & trust", "Owner", [("Settings", 18, 9), ("Membership", 20, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Privacy policy", 66, 59), ("Terms & refunds", 67, 60), ("Trust centre", 58, 15)]),
+    ("Account & trust", "Owner · all open from Settings", [("Settings", 18, 9), ("Membership", 20, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Privacy policy", 66, 59), ("Terms & refunds", 67, 60), ("Trust centre", 58, 15)], "set"),
     ("Everyday extras", "Owner", [("Dogs & household", 21, 41), ("Health & weight", 27, 46), ("ID card & Wallet", 25, 44), ("Handover sheet", 29, 47), ("Life Book", 24, 43)], "set"),
     ("Founders, investors & partners", "Founders · investors · partners", [("Pilot metrics", 54, 11), ("Growth loop", 55, 12), ("Research", 56, 13), ("Unit economics", 57, 14), ("Data room", 59, 16), ("For Business", 61, 18), ("Partner insights", 62, 19)], "set"),
     ("When something goes wrong", "Everyone", [("Page not found", 68, 61), ("Access ended", 11, 49), ("Home", 2, 2)], "set"),
