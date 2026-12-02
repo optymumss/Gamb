@@ -121,12 +121,13 @@ h2[id]{scroll-margin-top:80px}
       <button class="node edge" id="n-flags"><b>Feature flags &amp; kill switches</b><small>Turn off payments, uploads, invites or any integration in seconds, without a deploy</small><span class="tag">e.g. Vercel Edge Config</span></button>
     </div>
     <div class="lh">Dogument services</div>
-    <div class="layer c5">
+    <div class="layer c6">
       <button class="node core" id="n-api"><b>App server &amp; API</b><small>Pages, server actions and API routes. Every request runs as the signed-in user.</small><span class="tag">Next.js server · TypeScript</span></button>
       <button class="node core" id="n-auth"><b>Authentication</b><small>Passkeys with Face ID or Touch ID (biometrics never leave the device), magic links, Apple and Google sign-in, short-lived sessions</small><span class="tag">e.g. Supabase Auth</span></button>
       <button class="node core" id="n-share"><b>Sharing &amp; access</b><small>Invites, roles, expiry, revocation, audit log. Enforced by database rules, not just the UI</small><span class="tag">Postgres row-level security</span></button>
       <button class="node core" id="n-ai"><b>AI gateway</b><small>Builds prompts only from sections the user may see, adds sources, blocks medical advice, logs every call</small><span class="tag">Server-side only</span></button>
       <button class="node core later" id="n-nose"><b>Nose-print matching</b><small>Feature extraction and matching. Owned by Dogument. Planned, not yet trialled</small><span class="tag">Separate service · Python</span></button>
+      <button class="node core" id="n-cases"><b>Trust &amp; safety</b><small>Concern cases about carers, evidence packs, legal hold, account suspension</small><span class="tag">Admin-reviewed</span></button>
     </div>
     <div class="lh">Data &amp; background work</div>
     <div class="layer c5">
@@ -235,6 +236,23 @@ h2[id]{scroll-margin-top:80px}
       <li><span>A <em>background job</em> holds a 24-hour cooling-off period, then moves ownership of the Life File, tag and letter in the <em>database</em> in one transaction, and reminds both people about the microchip keeper update.</span></li>
       <li><span>The previous owner's access ends (unless invited back), recorded in the <em>audit archive</em>.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-nose,n-tpl,n-jobs,n-audit,n-revoke">Trace on map</button></div>
+    <div class="flowc"><h3>Mobility &amp; recovery</h3><div class="who">Mobility &amp; recovery · mobile 70 → 71 → 72 · web W63 → W64 → W65</div><ol>
+      <li><span>The owner records the injury, device and rehab plan from the vet's and physio's instructions in the <em>database</em>, with documents in <em>file storage</em> labelled by source.</span></li>
+      <li><span>The fitting video uploads to private <em>file storage</em>; carers stream it through short-lived signed links.</span></li>
+      <li><span>Exercises marked "show to carers" appear in the carer's Today list through <em>sharing &amp; access</em>. <em>Background jobs</em> send appointment reminders by <em>push</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-db,n-files,n-share,n-jobs,n-push">Trace on map</button></div>
+    <div class="flowc"><h3>Remembrance</h3><div class="who">Remembrance · mobile 21 → 73 → 74 · web W41 → W66 → W67</div><ol>
+      <li><span>The owner confirms each choice. Nothing happens before that.</span></li>
+      <li><span>The <em>app server</em> switches the dog's file to memorial mode in the <em>database</em> and deactivates the tag, so public scans show a gentle message.</span></li>
+      <li><span>A <em>background job</em> sends the Care Circle the owner's message by <em>email</em>, then ends carers' access. <em>Payments</em> pauses or ends the membership.</span></li>
+      <li><span>A memorial Life Book can be ordered through <em>print &amp; fulfilment</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-db,n-jobs,n-email,n-share,n-stripe,n-print,n-public">Trace on map</button></div>
+    <div class="flowc"><h3>Report a concern about a carer</h3><div class="who">Report a concern · mobile 22 → 75 → 76 · web W32 → W68 → W69</div><ol>
+      <li><span>The owner reports from the care log. If they choose, <em>sharing &amp; access</em> revokes the carer and the <em>revocation store</em> ends their sessions at once.</span></li>
+      <li><span><em>Trust &amp; safety</em> opens a case, attaches the care log, access log and photos, and places a <em>legal hold</em> so the records survive account deletion while the case is open.</span></li>
+      <li><span>A copy goes to the <em>audit archive</em>. Staff review it in the <em>admin</em> tools and can suspend the carer's account.</span></li>
+      <li><span>A <em>background job</em> builds the evidence pack PDF for the police, RSPCA, an insurer or a solicitor.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-revoke,n-cases,n-db,n-files,n-audit,n-admin,n-jobs">Trace on map</button></div>
   </div>
 
   <h2 id="services">Services and costs</h2>
@@ -265,7 +283,7 @@ h2[id]{scroll-margin-top:80px}
     <div class="box"><b>Encryption and secrets</b><ul><li>HTTPS everywhere; encryption at rest for the database, files and backups</li><li>Files private by default, served through short-lived signed links</li><li>Nose-print templates encrypted with a separate key</li><li>Secrets in the platform secret manager, never in code</li></ul></div>
     <div class="box"><b>AI safeguards</b><ul><li>Server-side only; clients never call the model</li><li>Prompts include only sections the user may see</li><li>No medical advice; answers cite their source</li><li>Opt-in per feature, every call logged, no training on data</li></ul></div>
     <div class="box"><b>GDPR</b><ul><li>DPIA before launch; ICO registration</li><li>Consent records with policy versions (sign-up, cookies, marketing, AI)</li><li>Export everything and delete account (background job)</li><li>Data processing agreements with every provider</li><li>Analytics pseudonymous; personal data scrubbed from logs</li></ul></div>
-    <div class="box"><b>Abuse protection</b><ul><li>Rate limits on sign-in, invites and public pages</li><li>Unguessable, expiring tokens for invites and share links</li><li>Masked contact so finders and owners never see each other's numbers</li><li>Audit log for access changes and sensitive views</li></ul></div>
+    <div class="box"><b>Abuse protection</b><ul><li>Owners can report a carer; access can be revoked in the same step and the evidence is preserved under a legal hold</li><li>Rate limits on sign-in, invites and public pages</li><li>Unguessable, expiring tokens for invites and share links</li><li>Masked contact so finders and owners never see each other's numbers</li><li>Audit log for access changes and sensitive views</li></ul></div>
     <div class="box"><b>Before handling data at scale</b><ul><li>Independent penetration test</li><li>Legal review of privacy policy and terms</li><li>Restore test from backup, documented</li></ul></div>
   </div>
 
@@ -292,6 +310,9 @@ h2[id]{scroll-margin-top:80px}
       <tr><td><b>Keep private pages out of search</b></td><td>Found-dog, verify and app pages shouldn't appear in Google</td><td>"noindex" headers and robots.txt</td><td><span class="chip mvp">Designed</span></td></tr>
       <tr><td><b>Accessibility</b></td><td>Equality Act; target WCAG 2.2 AA</td><td>44px tap targets, labels, contrast, reduced motion; alt text for real photos</td><td><span class="chip pilot">Audit before launch</span></td></tr>
       <tr><td><b>404 and broken links</b></td><td>Quality</td><td>Mobile 68 · W61 · link check in tools/build.py</td><td><span class="chip mvp">Designed</span></td></tr>
+      <tr><td><b>Complaints about carers</b></td><td>Owners need a route to act if a carer harms a dog; evidence must survive</td><td>Mobile 75–76 · W68–W69 · Trust &amp; safety · terms and privacy sections on carers and concerns</td><td><span class="chip mvp">Designed</span></td></tr>
+      <tr><td><b>Legal hold vs. deletion</b></td><td>Records for open cases kept despite deletion requests (UK GDPR allows this for legal claims); needs a written retention policy</td><td>Trust &amp; safety · privacy policy</td><td><span class="chip pilot">Needs solicitor</span></td></tr>
+      <tr><td><b>Memorial data</b></td><td>The dog's records stay the owner's; Care Circle access ends; nothing shared without consent</td><td>Mobile 73–74 · W66–W67</td><td><span class="chip mvp">Designed</span></td></tr>
       <tr><td><b>Penetration test</b></td><td>Independent security check</td><td>Trust centre · data room</td><td><span class="chip later">Before launch</span></td></tr>
     </tbody>
   </table>
@@ -432,7 +453,7 @@ const LINKS = [
   ['n-pwa','n-edge'],['n-native','n-edge'],['n-public','n-edge'],['n-partner','n-edge'],['n-admin','n-edge'],
   ['n-edge','n-api'],
   ['n-api','n-auth'],['n-api','n-share'],['n-api','n-ai'],['n-api','n-nose'],
-  ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-captcha'],['n-edge','n-flags'],['n-api','n-revoke'],['n-auth','n-revoke'],['n-api','n-audit'],['n-jobs','n-backup'],['n-api','n-replica'],
+  ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-cases'],['n-cases','n-audit'],['n-cases','n-files'],['n-api','n-captcha'],['n-edge','n-flags'],['n-api','n-revoke'],['n-auth','n-revoke'],['n-api','n-audit'],['n-jobs','n-backup'],['n-api','n-replica'],
   ['n-api','n-stripe'],['n-ai','n-llm'],['n-ai','n-stt'],['n-api','n-sms'],['n-api','n-maps'],['n-api','n-analytics'],['n-api','n-monitor'],
   ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai']
 ];
@@ -457,6 +478,7 @@ const INFO = {
   'n-audit':'Security events are copied to a write-once archive in a separate account. The app can add entries but cannot change or delete them, so an attacker can\'t cover their tracks.',
   'n-backup':'Nightly encrypted copies of the database and files, stored with a second provider account and object lock, so a compromised main account can\'t delete them.',
   'n-replica':'A read-only copy of the database for admin dashboards and reports. After the pilot; until then admin uses a read-only database role.',
+  'n-cases':'Concern cases about carers: the owner\'s report, automatic evidence (care log, access log, photos), a legal hold so records survive account deletion while a case is open, an evidence pack for police, RSPCA, insurers or solicitors, and staff review that can suspend accounts.',
   'n-consent':'An append-only record of every consent: terms acceptance, marketing opt-in, cookie choices and AI features, each with a timestamp and policy version. Proves consent if the ICO asks.',
   'n-captcha':'Invisible bot checks on sign-up, invites and the finder message form, verified by the app server.',
   'n-secrets':'API keys and signing keys live in the platform secret manager, never in code.',

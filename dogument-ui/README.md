@@ -6,11 +6,11 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 |---|---|
 | `index.html` | Overview page with links to both versions |
 | `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, containment and hardening, backup and disaster recovery, launch compliance, hosting phases and app stores, building with Claude Code |
-| `workflows.html` | 16 user journeys, step by step, linking each mobile screen to its desktop version |
+| `workflows.html` | 19 user journeys, step by step, linking each mobile screen to its desktop version |
 | `docs/CLAUDE.starter.md` | Starter instructions for Claude Code on the real app repo: stack, commands, security rules, AI guardrails, threat-model-first workflow |
 | `tools/build.py` | Single source of truth for the journeys: regenerates workflows.html and the previous/next links under every screen, and fails if any screen is missing |
-| `mobile.html` | 69 mobile screens: every desktop screen has a mobile version except the admin dashboard |
-| `web.html` | 62 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
+| `mobile.html` | 76 mobile screens: every desktop screen has a mobile version except the admin dashboard |
+| `web.html` | 69 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
 | `screenshots/` | Static PNG previews |
 
 ## Updating the journeys
@@ -47,6 +47,12 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Mobile, investor, partner & verification:** Pilot metrics · Growth loop · Research insights · Unit economics (live sliders) · Trust centre · Data room · Breeder portal · Dogument for Business · Partner insights · Verify a record
 
 **Web, breeder handover:** New owner accepts from breeder (W56)
+
+**Mobility & recovery (mobile 70–72, web W63–W65):** Overview · Fitting guide · Rehab plan
+
+**Remembrance (mobile 73–74, web W66–W67):** Saying goodbye · Memorial
+
+**Report a concern about a carer (mobile 75–76, web W68–W69):** Report · Case & evidence pack
 
 **Sign-in with Face ID (mobile 69) and Touch ID or iPhone passkey (web W62)**
 

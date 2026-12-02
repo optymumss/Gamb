@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Mobile UI concept (69 screens)</title>
+<title>Dogument — Mobile UI concept (76 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -591,6 +591,23 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 @keyframes fidScan{0%{opacity:1;transform:scale(1)}40%{transform:scale(.92)}70%{transform:scale(1.04)}90%{opacity:1}100%{opacity:0}}
 @keyframes fidOk{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 
+/* ===== Mobility, remembrance & concerns 70-76 ===== */
+.video{height:170px;border-radius:18px;background:linear-gradient(160deg,#3b2a1c,#1C1917);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:13px;font-weight:600}
+.play-btn{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff}
+.play-btn svg{width:26px;height:26px;margin-left:3px}
+.play .play-btn{animation:ripple2 2.4s var(--soft) infinite 1s}
+@keyframes ripple2{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.wbars{display:flex;align-items:flex-end;gap:8px;height:80px;margin:12px 0 6px}
+.wbars.big{height:150px}
+.wbars i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:var(--accent-soft);transform-origin:bottom}
+.wbars i.now{background:linear-gradient(var(--gold),var(--accent))}
+.play .wbars i{animation:growUp .9s var(--spring) both .5s}
+@keyframes growUp{from{transform:scaleY(0)}}
+.memhead{text-align:center;padding:8px 6px 0}
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.memgrid i{display:block;height:80px;border-radius:12px}
+.danger-box{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:13px;line-height:1.45}
+.danger-box svg{width:18px;height:18px;flex:none;color:var(--danger);margin-top:1px}
 /*jnav*/.jnav{margin-top:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.7);padding:6px 10px;font-size:12px}
 .jrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 0}
 .jrow+.jrow{border-top:1px solid var(--muted)}
@@ -605,7 +622,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a class="on" href="mobile.html">Mobile · 69 screens</a><a href="web.html">Web · 62 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a class="on" href="mobile.html">Mobile · 76 screens</a><a href="web.html">Web · 69 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -659,8 +676,8 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 
 <header class="page-head">
   <div class="eyebrow">Dogument · Product concept · Responsive web app (PWA)</div>
-  <h1>Sixty-nine screens, one Life File.</h1>
-  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, 10 screens for the personal letter, temporary care and rehoming, 10 investor, partner and verification screens, 5 legal, consent and error screens, and Face ID sign-in. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
+  <h1>Seventy-six screens, one Life File.</h1>
+  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, 10 screens for the personal letter, temporary care and rehoming, 10 investor, partner and verification screens, 5 legal, consent and error screens, Face ID sign-in, and mobility, remembrance and carer-concern screens. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
   <div class="legend"><span>Spring physics (SwiftUI-like)</span><span>Blur-on-enter stagger</span><span>Sheet + card-stack depth</span><span>Swipe-to-revoke</span><span>Respects reduced motion</span><span>44px touch targets</span></div>
 </header>
 
@@ -745,11 +762,11 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
           <div class="sec card pop" style="--i:8"><div><div class="num">VI</div><b>Keep it current</b><span>Reviews · history</span></div><div class="bar"><i style="--p:.7;--i:5"></i></div></div>
         </div>
         <div class="review card rise" style="--i:9"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center"><svg class="i"><use href="#i-cal"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Annual review</b><div class="sub" style="font-size:12px">Confirm weight, meds and contacts</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
-        <a class="altlink" href="#s34"><svg class="i"><use href="#i-spark"/></svg><span><b>Gap check:</b> 4 suggestions to make her file emergency-ready.</span><svg class="i chev"><use href="#i-chev"/></svg></a><a class="altlink" href="#s32"><svg class="i"><use href="#i-mic"/></svg><span><b>Fill it in by voice:</b> tell us about her day in five minutes.</span><svg class="i chev"><use href="#i-chev"/></svg></a><div class="review card rise" style="--i:10"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--paper);color:var(--secondary);display:grid;place-items:center"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Personal letter</b><div class="sub" style="font-size:12px">A note for whoever cares for her</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
+        <a class="altlink" href="#s34"><svg class="i"><use href="#i-spark"/></svg><span><b>Gap check:</b> 4 suggestions to make her file emergency-ready.</span><svg class="i chev"><use href="#i-chev"/></svg></a><a class="altlink" href="#s32"><svg class="i"><use href="#i-mic"/></svg><span><b>Fill it in by voice:</b> tell us about her day in five minutes.</span><svg class="i chev"><use href="#i-chev"/></svg></a><a class="altlink" href="#s70"><svg class="i"><use href="#i-paw"/></svg><span><b>Mobility &amp; recovery:</b> knee brace and rehab plan.</span><svg class="i chev"><use href="#i-chev"/></svg></a><div class="review card rise" style="--i:10"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--paper);color:var(--secondary);display:grid;place-items:center"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Personal letter</b><div class="sub" style="font-size:12px">A note for whoever cares for her</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
       </div>
       <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><span class="end">Start</span><a href="mobile.html#s32">Fill in by voice →</a></div><div class="jrow"><b>Write the personal letter</b><span class="end">Start</span><a href="mobile.html#s44">Letter questions →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w3">Desktop W3</a></div></div><!--/jnav--><button class="replay" data-t="s3">↻ Replay</button></div>
+  <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Build the Life File</b><span class="end">Start</span><a href="mobile.html#s32">Fill in by voice →</a></div><div class="jrow"><b>Write the personal letter</b><span class="end">Start</span><a href="mobile.html#s44">Letter questions →</a></div><div class="jrow"><b>Mobility &amp; recovery</b><span class="end">Start</span><a href="mobile.html#s70">Mobility &amp; recovery →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w3">Desktop W3</a></div></div><!--/jnav--><button class="replay" data-t="s3">↻ Replay</button></div>
 </section>
 
 <!-- ============ 4. STORY & EVIDENCE ============ -->
@@ -1118,6 +1135,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
       <div class="li"><div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#efe2c4,#c8a46a);display:grid;place-items:center;filter:hue-rotate(-15deg) saturate(.6) brightness(1.2)"><svg viewBox="0 0 230 130" style="width:38px"><use href="#dog"/></svg></div><div class="t">Bramble<small>Labrador · DG 0214</small></div></div>
       <div class="li" style="color:var(--accent);font-weight:600"><div class="icb" style="width:44px;height:44px;border-radius:14px"><svg class="i"><use href="#i-plus"/></svg></div><div class="t" style="color:var(--accent)">Add another dog</div></div>
     </div>
+    <a class="altlink" href="#s73"><svg class="i"><use href="#i-heart"/></svg><span><b>Saying goodbye to a dog?</b> Keep their file as a memorial.</span><svg class="i chev"><use href="#i-chev"/></svg></a>
     <div class="sec-h">Household</div>
     <div class="glist">
       <div class="li"><div class="avatar" style="width:36px;height:36px;background:#44403C">S</div><div class="t">Sam Carter<small>Owner · billing</small></div></div>
@@ -1125,7 +1143,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
   </div>
 </div></div>
-<div class="cap"><div class="n">21</div><h3>Dogs &amp; household</h3><p>Switch between dogs from a sheet, and add a co-owner with full access. A co-owner differs from a carer: permanent, can edit, and shares the membership.</p><div class="tags"><b>Owner</b><b>Sheet depth</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras · any order</b><span class="end">Start</span><a href="mobile.html#s27">Health &amp; weight →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w41">Desktop W41</a></div></div><!--/jnav--><button class="replay" data-t="s21">↻ Replay</button></div></section>
+<div class="cap"><div class="n">21</div><h3>Dogs &amp; household</h3><p>Switch between dogs from a sheet, and add a co-owner with full access. A co-owner differs from a carer: permanent, can edit, and shares the membership.</p><div class="tags"><b>Owner</b><b>Sheet depth</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Remembrance</b><span class="end">Start</span><a href="mobile.html#s73">Saying goodbye →</a></div><div class="jrow"><b>Everyday extras · any order</b><span class="end">Start</span><a href="mobile.html#s27">Health &amp; weight →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w41">Desktop W41</a></div></div><!--/jnav--><button class="replay" data-t="s21">↻ Replay</button></div></section>
 
 <!-- 22 CARE LOG -->
 <section class="frame"><div class="phone" id="s22"><div class="screen"><div class="body">
@@ -1137,12 +1155,13 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div style="font-size:14px;margin-top:10px">Lovely walk in the park. Met a spaniel and was very brave!</div>
     <div class="row" style="margin-top:10px;gap:16px;color:var(--muted-fg);font-size:13px"><span class="row" style="gap:5px;color:var(--danger)"><svg class="i" style="width:17px;fill:var(--danger);stroke:var(--danger)"><use href="#i-heart"/></svg>Loved</span><span>Reply</span></div>
   </div>
+  <a class="altlink" href="#s75"><svg class="i"><use href="#i-alert"/></svg><span><b>Something wrong?</b> Report a concern about a carer.</span><svg class="i chev"><use href="#i-chev"/></svg></a>
   <div class="card rise" style="--i:3;margin-top:12px;padding:12px 14px">
     <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Breakfast</b><small>7:34am · ate it all</small></div></div>
     <div class="task" style="padding-left:14px"><div class="cb" style="border-color:var(--gold);background:var(--accent-soft)"><svg class="i" style="width:13px;height:13px;stroke:var(--accent);stroke-dasharray:none;stroke-dashoffset:0"><use href="#i-alert"/></svg></div><div class="t"><b>Dinner</b><small>Yesterday · ate about half</small></div><span class="chip gold">Flagged</span></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">22</div><h3>Care log (owner's view)</h3><p>Carers post quick updates and photos from the carer view; owners see them here and get peace of mind and a reason to open the app daily. Anything unusual (half a dinner) is flagged gently, not alarmingly.</p><div class="tags"><b>Owner ← carer</b><b>Feed · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s33">← Ask about Freddie</a><a href="mobile.html#s35">Owner reads summary →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w32">Desktop W32</a></div></div><!--/jnav--><button class="replay" data-t="s22">↻ Replay</button></div></section>
+<div class="cap"><div class="n">22</div><h3>Care log (owner's view)</h3><p>Carers post quick updates and photos from the carer view; owners see them here and get peace of mind and a reason to open the app daily. Anything unusual (half a dinner) is flagged gently, not alarmingly.</p><div class="tags"><b>Owner ← carer</b><b>Feed · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="mobile.html#s33">← Ask about Freddie</a><a href="mobile.html#s35">Owner reads summary →</a></div><div class="jrow"><b>Report a concern about a carer</b><span class="end">Start</span><a href="mobile.html#s75">Report a concern →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w32">Desktop W32</a></div></div><!--/jnav--><button class="replay" data-t="s22">↻ Replay</button></div></section>
 
 <!-- 23 ANNUAL REVIEW -->
 <section class="frame"><div class="phone" id="s23"><div class="screen"><div class="body">
@@ -1171,7 +1190,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:5">Order · £— (pricing TBC)</button></div>
 </div></div>
-<div class="cap"><div class="n">24</div><h3>Life Book preview &amp; order</h3><p>The printed keepsake mentioned on Dogument's site. The book swings in with 3D perspective, page thumbnails preview the layout, and covers suit the heritage brand.</p><div class="tags"><b>Owner</b><b>3D perspective</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Everyday extras · any order</b><a href="mobile.html#s29">← Handover sheet</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w43">Desktop W43</a></div></div><!--/jnav--><button class="replay" data-t="s24">↻ Replay</button></div></section>
+<div class="cap"><div class="n">24</div><h3>Life Book preview &amp; order</h3><p>The printed keepsake mentioned on Dogument's site. The book swings in with 3D perspective, page thumbnails preview the layout, and covers suit the heritage brand.</p><div class="tags"><b>Owner</b><b>3D perspective</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Remembrance</b><a href="mobile.html#s74">← Memorial</a><span class="end">End</span></div><div class="jrow"><b>Everyday extras · any order</b><a href="mobile.html#s29">← Handover sheet</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w43">Desktop W43</a></div></div><!--/jnav--><button class="replay" data-t="s24">↻ Replay</button></div></section>
 
 <!-- 25 WALLET -->
 <section class="frame"><div class="phone dark" id="s25"><div class="screen"><div class="body">
@@ -1942,6 +1961,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <h5>What we collect</h5><p>Your name, email and sign-in details; your dogs' Life File; documents and photos you upload; who you share with; billing status; and basic usage data if you allow analytics.</p>
     <h5>Why, and our lawful basis</h5><p><b>Contract:</b> to run your account and sharing. <b>Legitimate interests:</b> security and fraud prevention. <b>Consent:</b> marketing, analytics cookies and optional AI features. <b>Legal obligation:</b> billing records.</p>
     <h5>Who we share it with</h5><p>Only the people you choose, and service providers who process data for us (hosting, email, payments, AI), under contract.</p>
+    <h5>If you report a concern</h5><p>We keep the records linked to an open case, including the carer's activity, even if an account is deleted, and may share them with the police if required by law.</p>
     <h5>Your rights</h5><p>Access, correct, delete, export, object, and withdraw consent. You can also complain to the ICO.</p>
   </div>
 </div></div></div>
@@ -1957,6 +1977,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <h5>Membership</h5><p>Annual, renews automatically. We remind you before renewal. Cancel any time in two taps; you keep access until the end of the paid year.</p>
     <h5>14-day cooling-off</h5><p>You can cancel within 14 days of buying for a refund. If you've already used the service, we may keep a fair amount for the days used.</p>
     <h5>Tags, cards and Life Books</h5><p>Return unused, standard items within 14 days. Personalised items such as engraved tags and Life Books can't be returned unless faulty. Faulty items are always replaced or refunded.</p>
+    <h5>Carers and concerns</h5><p>You choose your carers; Dogument doesn't employ or vet them. If something goes wrong, report it in the app: you can revoke access at once, we preserve the records, and we may suspend accounts that break these terms. Nothing here limits your right to take action against a carer.</p>
     <h5>AI features</h5><p>Optional. AI can make mistakes; always check, and never rely on it for medical decisions.</p>
   </div>
 </div></div></div>
@@ -1990,6 +2011,143 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 </div></div>
 <div class="cap"><div class="n">69</div><h3>Sign in with Face ID</h3><p>For returning owners on iPhone: one tap, Face ID confirms, and they're in. Built on passkeys, so it works in Safari and the home-screen app today, and carries over unchanged if the app is later wrapped for the App Store. Email link as a fallback.</p><div class="tags"><b>Owner + carer</b><b>Face ID sheet · check</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Returning owner signs in</b><span class="end">Start</span><a href="mobile.html#s2">Home →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w62">Desktop W62</a></div></div><!--/jnav--><button class="replay" data-t="s69">↻ Replay</button></div></section>
+
+
+<div class="group-h"><h2>Mobility &amp; recovery</h2><p>Screens 70–72: records and care instructions for a dog recovering from an injury or living with a prosthetic, brace or wheelchair cart. Dogument stores what the vet and physio decided and makes it easy for carers to follow. It never gives medical advice. Desktop versions: W63–W65.</p></div>
+
+<!-- 70 MOBILITY OVERVIEW -->
+<section class="frame"><div class="phone" id="s70"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Life File</span><b></b><span class="r">Edit</span></div>
+  <div class="sub rise">Freddie</div><div class="lt rise" style="--i:1">Mobility &amp; recovery</div>
+  <div class="rise" style="--i:2;margin-top:8px"><span class="chip gold">Records and care only · not medical advice</span></div>
+  <div class="card rise" style="--i:3;margin-top:14px;padding:14px;display:flex;gap:14px;align-items:center">
+    <div class="score" style="width:84px;height:84px"><svg width="84" height="84"><circle cx="42" cy="42" r="35" stroke="var(--muted)" style="stroke-width:9"/><circle class="val" cx="42" cy="42" r="35" stroke="url(#goldGrad)" stroke-dasharray="220" stroke-dashoffset="110" style="--len:220;stroke-width:9"/></svg><b style="font-size:20px;line-height:1;text-align:center">6<span style="font-size:11px;display:block;font-family:var(--sans);color:var(--muted-fg)">of 12 wks</span></b></div>
+    <div style="flex:1"><b style="font-size:15px">Knee rehab</b><div class="sub" style="font-size:12.5px;margin-top:2px">Torn cruciate ligament, right hind leg · surgery 14 Sep 2026</div><span class="chip ok" style="margin-top:6px">On track</span></div></div>
+  <div class="glist rise" style="--i:4;margin-top:12px">
+    <a class="li lnk" href="#s71"><div class="icb"><svg class="i"><use href="#i-paw"/></svg></div><div class="t">Knee brace · fitting guide<small>Custom orthotic, fitted by vet physio 3 Oct</small></div><svg class="i chev"><use href="#i-chev"/></svg></a>
+    <a class="li lnk" href="#s72"><div class="icb"><svg class="i"><use href="#i-cal"/></svg></div><div class="t">Rehab plan<small>3 exercises today · physio Thursday</small></div><svg class="i chev"><use href="#i-chev"/></svg></a>
+    <div class="li"><div class="icb red"><svg class="i"><use href="#i-alert"/></svg></div><div class="t">Restrictions until 12 Dec<small>No stairs, no off-lead running, no jumping</small></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:5">Records</div>
+  <div class="glist rise" style="--i:6">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Surgery report<small>14 Sep 2026</small></div><span class="chip ok">Vet-issued</span></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Insurance claim<small>Submitted 20 Sep</small></div><span class="chip">Owner</span></div>
+  </div>
+  <div class="note rise" style="--i:7;margin-top:12px"><svg class="i"><use href="#i-users"/></svg><span>Carers see the fitting guide, today's exercises and restrictions.</span></div>
+</div></div></div>
+<div class="cap"><div class="n">70</div><h3>Mobility &amp; recovery</h3><p>One place for an injury or disability: what happened, the device (prosthetic, brace or wheelchair cart), the rehab plan with progress, restrictions, and vet documents labelled by source. Shared with carers automatically.</p><div class="tags"><b>Owner</b><b>Progress ring</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Mobility &amp; recovery</b><a href="mobile.html#s3">← Life File</a><a href="mobile.html#s71">Fitting guide →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w63">Desktop W63</a></div></div><!--/jnav--><button class="replay" data-t="s70">↻ Replay</button></div></section>
+
+<!-- 71 FITTING GUIDE -->
+<section class="frame"><div class="phone" id="s71"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Mobility</span><b>Fitting guide</b><span class="r"></span></div>
+  <div class="video rise"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div><span>Watch Sam fit it · 1:12</span></div>
+  <div class="card rise" style="--i:2;margin-top:12px;padding:4px 14px">
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Check her skin</b><small>No redness or sores under the straps</small></div></div>
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Line the hinge up with her knee</b><small>Gold dot faces outwards</small></div></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Fasten the lower strap first</b><small>Then the top two</small></div></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Two-finger check</b><small>Snug, but two fingers fit under each strap</small></div></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Take it off at bedtime</b><small>Leave it on the hook by her crate</small></div></div>
+  </div>
+  <div class="note rise" style="--i:3;margin-top:12px;background:#FEF2F2;color:#991B1B"><svg class="i" style="color:var(--danger)"><use href="#i-alert"/></svg><span>Stop and call the vet physio if her skin is red or she won't put weight on the leg.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn light rise" style="--i:4"><svg class="i"><use href="#i-phone"/></svg>Call vet physio</button></div>
+</div></div>
+<div class="cap"><div class="n">71</div><h3>Fitting guide</h3><p>Step-by-step instructions any carer can follow, with a short video recorded by the owner. Steps tick off as you go, and the warning says exactly when to stop and call the professional.</p><div class="tags"><b>Owner + carer</b><b>Checklist · video</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Mobility &amp; recovery</b><a href="mobile.html#s70">← Mobility &amp; recovery</a><a href="mobile.html#s72">Rehab plan →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w64">Desktop W64</a></div></div><!--/jnav--><button class="replay" data-t="s71">↻ Replay</button></div></section>
+
+<!-- 72 REHAB PLAN -->
+<section class="frame"><div class="phone" id="s72"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Mobility</span><b>Rehab plan</b><span class="r">Edit</span></div>
+  <div class="sec-h rise" style="margin-top:4px">Today</div>
+  <div class="card rise" style="--i:1;padding:4px 14px">
+    <div class="task" data-done="1"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Sit-to-stand × 5</b><small>Morning · slow and steady</small></div></div>
+    <div class="task" data-done="1"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Lead walk · 10 min</b><small>Flat ground, brace on</small></div></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Weight shifting · 2 min</b><small>Evening</small></div></div>
+  </div>
+  <div class="card rise" style="--i:2;padding:14px;margin-top:12px"><div class="row" style="justify-content:space-between"><b style="font-size:14.5px">Walking minutes per week</b><span class="chip ok">Up 40%</span></div>
+    <div class="wbars"><i style="--h:30%"></i><i style="--h:38%"></i><i style="--h:46%"></i><i style="--h:55%"></i><i style="--h:63%"></i><i style="--h:78%" class="now"></i></div>
+    <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted-fg)"><span>Wk 1</span><span>Wk 6</span></div></div>
+  <div class="glist rise" style="--i:3;margin-top:12px">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-cal"/></svg></div><div class="t">Physio · Thursday 10:00<small>Riverside Vets hydrotherapy</small></div></div>
+    <div class="li"><div class="t">Show today's exercises to carers</div><div class="sw" data-on="1"></div></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">72</div><h3>Rehab plan</h3><p>The physio's plan as today's exercises (which also appear in the carer's Today list), weekly progress, and the next appointment. The plan is entered from the physio's instructions; Dogument doesn't change it.</p><div class="tags"><b>Owner + carer</b><b>Checks · bars</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Mobility &amp; recovery</b><a href="mobile.html#s71">← Fitting guide</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w65">Desktop W65</a></div></div><!--/jnav--><button class="replay" data-t="s72">↻ Replay</button></div></section>
+
+<div class="group-h"><h2>Remembrance</h2><p>Screens 73–74: when a dog dies, the Life File becomes a private memorial. Nothing happens until the owner confirms, every choice can be changed later, and the Care Circle is told gently. Desktop versions: W66–W67.</p></div>
+
+<!-- 73 START REMEMBRANCE -->
+<section class="frame"><div class="phone" id="s73"><div class="screen" style="background:#F1ECE4"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Your dogs</span><b></b><span class="r"></span></div>
+  <div class="center rise"><div class="medal-s" style="filter:grayscale(.35)"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+    <div class="lt sm" style="margin-top:14px">We're so sorry</div><div class="sub" style="font-size:14px;margin-top:6px;line-height:1.5">Take your time. Nothing changes until you confirm, and you can change any of this later.</div></div>
+  <div class="glist rise" style="--i:2;margin-top:18px">
+    <div class="li"><div class="t">Keep Freddie's Life File as a memorial<small>Private to you and people you choose</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Deactivate her tag<small>Scans show a gentle message instead</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Let her Care Circle know<small>Morgan, Chris and Jordan · preview message</small></div><div class="sw" data-on="1"></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:3">Membership</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="radio on"></div><div class="t">Pause it and keep the memorial<small>No charge while paused</small></div></div>
+    <div class="li"><div class="radio"></div><div class="t">End it<small>Export everything first if you like</small></div></div>
+  </div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:5">Continue</button></div>
+</div></div>
+<div class="cap"><div class="n">73</div><h3>Saying goodbye</h3><p>A calm, unhurried screen when a dog dies. The owner chooses whether to keep the memorial, deactivate the tag, tell the Care Circle, and pause or end the membership. No charges while paused; everything can be undone.</p><div class="tags"><b>Owner</b><b>Gentle · toggles</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Remembrance</b><a href="mobile.html#s21">← Dogs &amp; household</a><a href="mobile.html#s74">Memorial →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w66">Desktop W66</a></div></div><!--/jnav--><button class="replay" data-t="s73">↻ Replay</button></div></section>
+
+<!-- 74 MEMORIAL -->
+<section class="frame"><div class="phone" id="s74"><div class="screen" style="background:#F1ECE4"><div class="body">
+  <div class="memhead rise"><div class="pet" style="width:110px;height:110px;border-radius:50%;margin:0 auto;filter:sepia(.5)"><svg viewBox="0 0 230 130" style="width:92px"><use href="#dog"/></svg></div>
+    <div style="font-family:var(--serif);font-size:38px;font-weight:600;line-height:1;margin-top:12px">Freddie</div>
+    <div class="sub" style="margin-top:4px">12 January 2020 – 28 November 2026</div>
+    <div style="font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;margin-top:12px;color:#2a2420">"She was brave in her own small way, every single day."</div></div>
+  <div class="memgrid rise" style="--i:2"><i style="background:linear-gradient(160deg,#cfe0c3,#9fb88f)"></i><i style="background:linear-gradient(160deg,#e9dcc6,#c9a97a)"></i><i style="background:linear-gradient(160deg,#dfe7ef,#a8b8c8)"></i></div>
+  <div class="sec-h rise" style="--i:3">From her Care Circle</div>
+  <div class="card rise" style="--i:4;padding:12px 14px"><div class="row" style="align-items:flex-start"><div class="avatar" style="width:32px;height:32px;font-size:11px;background:#44403C">MK</div><div style="font-size:13.5px;line-height:1.45">"Twelve weeks on my landing and she owned the place. I'll miss her squeaky fox at 6am."<div class="sub" style="font-size:11.5px;margin-top:4px">Morgan</div></div></div></div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><a class="btn light rise" href="#s24" style="--i:5;text-decoration:none">Memorial book</a><button class="btn primary rise" style="--i:6">Share with family</button></div>
+</div></div>
+<div class="cap"><div class="n">74</div><h3>Memorial</h3><p>The Life File as a private memorial: dates, a line from the personal letter, photos and messages from her Care Circle. The owner can order a memorial edition of the Life Book or share it with family.</p><div class="tags"><b>Owner + family</b><b>Rise</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Remembrance</b><a href="mobile.html#s73">← Saying goodbye</a><a href="mobile.html#s24">Memorial Life Book →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w67">Desktop W67</a></div></div><!--/jnav--><button class="replay" data-t="s74">↻ Replay</button></div></section>
+
+<div class="group-h"><h2>Report a concern about a carer</h2><p>Screens 75–76: if a carer hurts, neglects or loses a dog, or misuses information, the owner can act immediately: revoke access, preserve the evidence, get a pack for the police, RSPCA, insurer or a solicitor, and ask Dogument to review the carer's account. Desktop versions: W68–W69.</p></div>
+
+<!-- 75 REPORT A CONCERN -->
+<section class="frame"><div class="phone" id="s75"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back">Cancel</span><b>Report a concern</b><span class="r"></span></div>
+  <div class="danger-box rise"><svg class="i"><use href="#i-phone"/></svg><span><b>If Freddie is in danger now, call 999.</b> To report cruelty, call the RSPCA on 0300 1234 999.</span></div>
+  <div class="glist rise" style="--i:1;margin-top:12px"><div class="li"><div class="avatar" style="width:36px;height:36px;background:#A16207">JR</div><div class="t">Jordan Reed<small>Dog sitter · 5–7 Dec</small></div></div></div>
+  <div class="field rise" style="--i:2;margin-top:12px"><label>What happened?</label><div class="pills"><span class="on">Injury</span><span>Neglect</span><span>Ignored instructions</span><span>Lost or stolen</span><span>Misused information</span></div></div>
+  <div class="field rise" style="--i:3"><label>Tell us more</label><div class="in" style="min-height:64px;align-items:flex-start;padding-top:10px;font-size:13.5px">She came home limping with a cut on her front paw. Jordan didn't mention it.</div></div>
+  <div class="sec-h rise" style="--i:4;margin-top:6px">Evidence attached automatically</div>
+  <div class="glist rise" style="--i:5">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Care log 5–7 Dec<small>14 updates, timestamped</small></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-lock"/></svg></div><div class="t">Access log &amp; your photos</div><span class="v" style="color:var(--accent);font-weight:600">+ Add</span></div>
+    <div class="li"><div class="t" style="color:var(--danger)">Revoke Jordan's access now</div><div class="sw" data-on="1"></div></div>
+  </div>
+</div>
+<div class="bottom-cta"><a class="btn danger rise" href="#s76" style="--i:6;text-decoration:none;background:var(--danger);color:#fff;border:0">Submit report</a></div>
+</div></div>
+<div class="cap"><div class="n">75</div><h3>Report a concern</h3><p>Emergency numbers first, then what happened, with the care log and access log attached automatically and the option to revoke access in the same step. Reachable from the care log and Care Circle.</p><div class="tags"><b>Owner</b><b>Safeguarding</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Report a concern about a carer</b><a href="mobile.html#s22">← Care log</a><a href="mobile.html#s76">Case &amp; evidence →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w68">Desktop W68</a></div></div><!--/jnav--><button class="replay" data-t="s75">↻ Replay</button></div></section>
+
+<!-- 76 CASE & EVIDENCE -->
+<section class="frame"><div class="phone" id="s76"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Care Circle</span><b>Case C-0042</b><span class="r"></span></div>
+  <div class="card rise" style="padding:6px 14px">
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Reported</b><small>Sun 7 Dec, 9:14pm</small></div></div>
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Jordan's access revoked</b><small>All sessions ended</small></div></div>
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Records preserved</b><small>Kept while the case is open, even if an account is deleted</small></div></div>
+    <div class="task"><div class="cb" style="border-color:var(--accent)"></div><div class="t"><b>Dogument review</b><small>We'll reply within 2 working days</small></div><span class="chip gold">In progress</span></div>
+  </div>
+  <div class="sec-h rise" style="--i:2">Your next steps</div>
+  <div class="glist rise" style="--i:3">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div class="t">Get a vet report<small>Add it to this case</small></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Report to the police<small>101, or online · add the crime reference</small></div></div>
+  </div>
+  <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-alert"/></svg><span>Owners choose their own carers; Dogument doesn't employ or vet them. We can suspend accounts that break our rules and will cooperate with the police.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:5"><svg class="i"><use href="#i-file"/></svg>Download evidence pack</button></div>
+</div></div>
+<div class="cap"><div class="n">76</div><h3>Case &amp; evidence</h3><p>The case's progress (reported, access revoked, records preserved, under review), practical next steps, and a timestamped evidence pack for the police, RSPCA, insurer or a solicitor. Clear about Dogument's role.</p><div class="tags"><b>Owner</b><b>Timeline · evidence</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Report a concern about a carer</b><a href="mobile.html#s75">← Report a concern</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w69">Desktop W69</a></div></div><!--/jnav--><button class="replay" data-t="s76">↻ Replay</button></div></section>
 
 </main>
 
