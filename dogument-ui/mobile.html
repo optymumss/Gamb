@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dogument — Mobile UI concept (30 screens)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens (ui-ux-pro-max: Liquid Glass · premium stone + gold · Cormorant) ===== */
+:root{
+  --primary:#1C1917; --on-primary:#fff; --secondary:#44403C;
+  --accent:#A16207; --accent-soft:#F4E9D3; --gold:#C9A25E;
+  --bg:#FAFAF9; --paper:#F6F2EC; --card:#fff; --fg:#0C0A09;
+  --muted:#E8E4DE; --muted-fg:#57534E; --border:#E2DDD6;
+  --danger:#DC2626; --ok:#15803D; --ok-soft:#DCFCE7;
+  --serif:"Cormorant","Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;
+  /* Apple-like spring (approximates SwiftUI .spring(response:0.5,dampingFraction:0.72)) */
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  --soft:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:
+  radial-gradient(1200px 600px at 10% -10%,#efe6d6 0,transparent 60%),
+  radial-gradient(900px 500px at 100% 0,#e7e1d8 0,transparent 55%),var(--bg);
+  color:var(--fg);-webkit-font-smoothing:antialiased}
+.page-head{max-width:1600px;margin:0 auto;padding:56px 32px 8px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.page-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 12px;letter-spacing:-.01em}
+.page-head p{max-width:760px;color:var(--muted-fg);font-size:16px;line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.legend span{font-size:12px;padding:6px 10px;border-radius:99px;background:#fff;border:1px solid var(--border);color:var(--secondary)}
+.grid{max-width:1600px;margin:0 auto;padding:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:48px 24px;justify-items:center}
+.frame{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cap{width:360px}
+.cap .n{font-family:var(--serif);font-size:15px;color:var(--accent);font-weight:700}
+.cap h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:2px 0 4px}
+.cap p{font-size:13px;color:var(--muted-fg);line-height:1.5}
+.cap .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cap .tags b{font-size:11px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:#6b4307}
+.replay{margin-top:10px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--border);background:#fff;font:600 13px var(--sans);color:var(--primary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .2s var(--soft),background .2s}
+.replay:hover{background:var(--paper)} .replay:active{transform:scale(.96)}
+.replay:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ===== iPhone frame ===== */
+.phone{width:360px;height:760px;border-radius:56px;background:#0b0b0b;padding:11px;position:relative;
+  box-shadow:0 0 0 2px #2a2a2a inset,0 0 0 1px #000,0 40px 80px -30px rgba(28,25,23,.45),0 18px 36px -18px rgba(28,25,23,.35)}
+.screen{position:absolute;inset:11px;border-radius:45px;overflow:hidden;background:var(--paper);isolation:isolate}
+.island{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:112px;height:33px;background:#000;border-radius:20px;z-index:80}
+.status{position:absolute;top:11px;left:11px;right:11px;height:54px;padding:18px 34px 0 40px;display:flex;justify-content:space-between;font:600 15px var(--sans);z-index:70;color:var(--fg);pointer-events:none}
+.status .ic{display:flex;gap:6px;align-items:center}
+.dark .status{color:#fff}
+.homebar{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:#111;z-index:90}
+.dark .homebar{background:#fff}
+.body{position:absolute;inset:0;overflow-y:auto;padding:64px 18px 110px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== shared components ===== */
+.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -12px rgba(28,25,23,.25)}
+.glass-dark{background:rgba(28,25,23,.45);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.14)}
+.card{background:var(--card);border-radius:22px;border:1px solid rgba(28,25,23,.05);box-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px -14px rgba(28,25,23,.18)}
+.lt{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.02;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--muted-fg)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:99px;background:var(--muted);color:var(--secondary);white-space:nowrap}
+.chip.gold{background:var(--accent-soft);color:#6b4307}
+.chip.ok{background:var(--ok-soft);color:#14532d}
+.chip.red{background:#FEE2E2;color:#991B1B}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;border:0;font:600 16px var(--sans);cursor:pointer;width:100%;transition:transform .25s var(--spring)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.gold{background:linear-gradient(180deg,#d8b46e,#b58a3f);color:#1C1917;box-shadow:0 8px 20px -8px rgba(161,98,7,.6),0 1px 0 rgba(255,255,255,.5) inset}
+.row{display:flex;align-items:center;gap:12px}
+.sec-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);font-weight:700;margin:22px 4px 10px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.tabbar{position:absolute;left:14px;right:14px;bottom:30px;height:64px;border-radius:32px;display:flex;justify-content:space-around;align-items:center;z-index:60}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#78716C;min-width:56px}
+.tabbar div.on{color:var(--primary)}
+.tabbar div.on svg{stroke:var(--accent)}
+
+/* ===== motion primitives (only run while .play) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.play .rise{animation:rise .9s var(--spring) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+.play .pop{animation:pop .8s var(--spring) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+
+/* ===== S1 Welcome ===== */
+#s1 .screen{background:radial-gradient(120% 70% at 50% 0,#3a2f22 0,#1C1917 55%,#0f0d0c 100%)}
+#s1 .aur{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55}
+#s1 .a1{width:260px;height:260px;background:#a16207;top:40px;left:-60px}
+#s1 .a2{width:220px;height:220px;background:#6b4f2a;top:200px;right:-70px}
+.play#s1 .a1{animation:drift1 9s ease-in-out infinite alternate}
+.play#s1 .a2{animation:drift2 11s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(80px,60px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-60px,-40px) scale(.9)}}
+#s1 .hero{position:absolute;top:92px;left:0;right:0;display:flex;flex-direction:column;align-items:center}
+#s1 .medal{width:176px;height:176px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e 100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 8px rgba(201,162,94,.18),0 0 0 9px rgba(201,162,94,.35)}
+#s1 .medal svg{width:142px}
+.play#s1 .medal{animation:pop 1.2s var(--spring) both .1s,float 5s ease-in-out 1.4s infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#s1 .ring{position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(201,162,94,.35)}
+.play#s1 .ring{animation:ripple 3s var(--soft) infinite}
+.play#s1 .ring.r2{animation-delay:1.5s}
+@keyframes ripple{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
+#s1 .dg{margin-top:22px;color:var(--gold);font:600 12px var(--sans);letter-spacing:.3em}
+#s1 h2{font-family:var(--serif);color:#fff;font-size:40px;font-weight:600;line-height:1;text-align:center;margin-top:10px}
+#s1 h2 span{display:inline-block}
+.play#s1 h2 span{animation:rise 1s var(--spring) both;animation-delay:calc(var(--i)*90ms + 500ms)}
+#s1 h2 em{font-style:italic;color:var(--gold)}
+#s1 .lede{color:rgba(255,255,255,.72);font-size:14px;text-align:center;margin:12px 34px 0;line-height:1.45}
+#s1 .cta{position:absolute;left:22px;right:22px;bottom:44px;display:flex;flex-direction:column;gap:10px}
+#s1 .btn.ghost{color:#fff}
+#s1 .dots{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+#s1 .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:width .5s var(--spring)}
+#s1 .dots i.on{width:22px;background:var(--gold)}
+
+/* ===== S2 Home ===== */
+#s2 .hello{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 4px 16px}
+#s2 .hero{border-radius:28px;padding:18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#2b241d 0%,#1C1917 60%),#1C1917;box-shadow:0 20px 40px -18px rgba(28,25,23,.6)}
+#s2 .hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-90px;background:radial-gradient(circle,#a16207aa,transparent 70%)}
+#s2 .pet{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center}
+#s2 .pet svg{width:56px}
+#s2 .ringwrap{position:relative;width:86px;height:86px;margin-left:auto;flex:none}
+#s2 .ringwrap svg{transform:rotate(-90deg)}
+#s2 .ringwrap circle{fill:none;stroke-width:8;stroke-linecap:round}
+#s2 .ringwrap .trk{stroke:rgba(255,255,255,.12)}
+#s2 .ringwrap .val{stroke:url(#goldGrad);stroke-dasharray:226;stroke-dashoffset:40.7}
+.play#s2 .ringwrap .val{animation:ring 1.8s var(--spring) both .5s}
+@keyframes ring{from{stroke-dashoffset:226}}
+#s2 .ringwrap b{position:absolute;inset:0;display:grid;place-items:center;font:700 20px var(--sans)}
+#s2 .ringwrap b small{display:block;font-size:9px;font-weight:600;opacity:.7;letter-spacing:.06em;text-align:center;margin-top:-2px}
+#s2 .qa{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#s2 .qa .card{padding:14px;display:flex;flex-direction:column;gap:12px;min-height:104px;cursor:pointer;transition:transform .35s var(--spring)}
+#s2 .qa .card:active{transform:scale(.96)}
+#s2 .qa .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+#s2 .qa b{font-size:15px} #s2 .qa span{font-size:12px;color:var(--muted-fg)}
+#s2 .feed .card{padding:12px 14px}
+#s2 .feed .row+.row{border-top:1px solid var(--muted);padding-top:10px;margin-top:10px}
+#s2 .dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+
+/* ===== S3 Life File ===== */
+#s3 .nav{position:absolute;top:0;left:0;right:0;height:100px;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;opacity:0;transition:opacity .25s;border-bottom:1px solid rgba(28,25,23,.06)}
+#s3 .nav b{font-size:17px}
+#s3 .nav.show{opacity:1}
+#s3 .big{transform-origin:left bottom;transition:transform .1s linear,opacity .1s linear}
+#s3 .search{display:flex;align-items:center;gap:8px;height:40px;border-radius:12px;background:rgba(118,118,128,.12);padding:0 12px;color:#78716C;font-size:15px;margin:14px 0 4px}
+#s3 .sects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#s3 .sec{padding:14px;border-radius:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+#s3 .sec .num{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--accent);line-height:1}
+#s3 .sec b{font-size:15px;display:block;margin-top:4px}
+#s3 .sec span{font-size:11.5px;color:var(--muted-fg)}
+#s3 .bar{height:5px;border-radius:5px;background:var(--muted);overflow:hidden;margin-top:10px}
+#s3 .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c9a25e,#a16207);transform-origin:left;transform:scaleX(var(--p))}
+.play#s3 .bar i{animation:grow 1.4s var(--spring) both;animation-delay:calc(var(--i)*90ms + 500ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+#s3 .sec.dark{background:var(--primary);color:#fff}
+#s3 .sec.dark span{color:rgba(255,255,255,.65)} #s3 .sec.dark .bar{background:rgba(255,255,255,.15)}
+#s3 .review{margin-top:14px;padding:14px;display:flex;gap:12px;align-items:center}
+
+/* ===== S4 Story & evidence ===== */
+#s4 .seg{display:flex;background:rgba(118,118,128,.12);border-radius:10px;padding:2px;margin:14px 0 18px;position:relative}
+#s4 .seg div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:7px 0;position:relative;z-index:1}
+#s4 .seg .pill{position:absolute;top:2px;bottom:2px;left:2px;width:calc(33.33% - 1.3px);background:#fff;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+#s4 .tl{position:relative;padding-left:28px}
+#s4 .tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--border));transform-origin:top}
+.play#s4 .tl::before{animation:growY 1.6s var(--soft) both .3s}
+@keyframes growY{from{transform:scaleY(0)}}
+#s4 .ev{position:relative;margin-bottom:14px}
+#s4 .ev::before{content:"";position:absolute;left:-24px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px var(--paper)}
+#s4 .ev .card{padding:13px 14px}
+#s4 .date{font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+#s4 .ev b{display:block;font-size:15px;margin:3px 0 8px}
+#s4 .doc{display:flex;align-items:center;gap:10px;padding:9px;border-radius:12px;background:var(--paper)}
+#s4 .doc .th{width:34px;height:42px;border-radius:6px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+#s4 .doc small{display:block;font-size:11px;color:var(--muted-fg)}
+#s4 .src{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#s4 .fab{position:absolute;right:20px;bottom:40px;width:58px;height:58px;border-radius:20px;background:var(--primary);color:#fff;display:grid;place-items:center;z-index:60;box-shadow:0 14px 30px -10px rgba(28,25,23,.6)}
+.play#s4 .fab{animation:pop .9s var(--spring) both 1.4s}
+
+/* ===== S5 Share sheet ===== */
+#s5 .under{position:absolute;inset:0;padding:64px 18px;filter:saturate(.9)}
+#s5 .scrim{position:absolute;inset:0;background:rgba(12,10,9,.38);z-index:40}
+.play#s5 .scrim{animation:fade .5s ease both .3s}
+.play#s5 .under{animation:shrink .7s var(--spring) both .3s}
+@keyframes shrink{to{transform:scale(.93) translateY(10px);border-radius:30px;filter:brightness(.92)}}
+#s5 .sheet{position:absolute;left:0;right:0;bottom:0;height:640px;background:var(--bg);border-radius:34px 34px 0 0;z-index:50;padding:10px 18px 0;box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
+.play#s5 .sheet{animation:sheetUp .9s var(--spring) both .35s}
+@keyframes sheetUp{from{transform:translateY(105%)}}
+#s5 .grab{width:38px;height:5px;border-radius:3px;background:#D6D3D1;margin:0 auto 14px}
+#s5 .who{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--border)}
+#s5 .list{background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden}
+#s5 .opt{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:52px}
+#s5 .opt+.opt{border-top:1px solid var(--muted)}
+#s5 .opt .t{flex:1;font-size:14.5px;font-weight:500} #s5 .opt .t small{display:block;font-size:11.5px;color:var(--muted-fg);font-weight:400}
+.sw{width:51px;height:31px;border-radius:31px;background:#E7E5E4;position:relative;transition:background .3s ease;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.1);transition:transform .45s var(--spring)}
+.sw.on{background:#34C759} .sw.on::after{transform:translateX(20px)}
+#s5 .dur{display:flex;background:rgba(118,118,128,.12);border-radius:12px;padding:3px;position:relative}
+#s5 .dur div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:9px 0;position:relative;z-index:1;color:var(--secondary)}
+#s5 .dur .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(25% - 1.5px);background:#fff;border-radius:9px;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .6s var(--spring)}
+#s5 .send{margin-top:16px;position:relative;overflow:hidden;transition:background .4s,transform .3s var(--spring)}
+#s5 .send .lbl,#s5 .send .done{transition:transform .5s var(--spring),opacity .3s}
+#s5 .send .done{position:absolute;opacity:0;transform:translateY(20px)}
+#s5 .send.ok{background:var(--ok)} #s5 .send.ok .lbl{opacity:0;transform:translateY(-20px)} #s5 .send.ok .done{opacity:1;transform:none}
+
+/* ===== S6 Care Circle ===== */
+#s6 .person{position:relative;overflow:hidden;border-radius:20px;margin-bottom:10px;transition:max-height .5s var(--soft),margin .5s var(--soft),opacity .4s;max-height:120px}
+#s6 .person .act{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:stretch}
+#s6 .person .act div{width:92px;background:var(--danger);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+#s6 .person .front{position:relative;background:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center;transition:transform .6s var(--spring);border:1px solid rgba(28,25,23,.05)}
+#s6 .person.swiped .front{transform:translateX(-92px)}
+#s6 .person.gone{max-height:0;margin-bottom:0;opacity:0}
+#s6 .person .t{flex:1;min-width:0} #s6 .person b{font-size:15px} #s6 .person small{display:block;font-size:12px;color:var(--muted-fg);margin:2px 0 6px}
+#s6 .perm{display:flex;gap:4px;flex-wrap:wrap}
+#s6 .perm i{font-style:normal;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;background:var(--paper);color:var(--secondary)}
+#s6 .expiry{font-size:11px;color:var(--muted-fg);text-align:right;white-space:nowrap}
+#s6 .expiry b{display:block;font-size:13px;color:var(--fg)}
+#s6 .meter{height:4px;border-radius:4px;background:var(--muted);margin-top:6px;width:64px;margin-left:auto;overflow:hidden}
+#s6 .meter i{display:block;height:100%;background:var(--accent);width:var(--w)}
+#s6 .toast{position:absolute;left:18px;right:18px;top:58px;z-index:75;border-radius:20px;padding:12px 14px;display:flex;gap:10px;align-items:center;color:#fff;transform:translateY(-140%);transition:transform .7s var(--spring)}
+#s6 .toast.show{transform:none}
+#s6 .audit{padding:12px 14px;font-size:12.5px;color:var(--muted-fg)}
+#s6 .audit .row+.row{margin-top:8px}
+
+/* ===== S7 Carer view ===== */
+#s7 .screen{background:#F3EFE9}
+#s7 .banner{border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#1C1917,#3b2f22);position:relative;overflow:hidden}
+#s7 .banner .pet{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center}
+#s7 .banner .pet svg{width:46px}
+#s7 .alert{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(220,38,38,.18);border:1px solid rgba(252,165,165,.35);font-size:12.5px;display:flex;gap:8px;align-items:center}
+#s7 .seg{display:flex;background:rgba(118,118,128,.12);border-radius:12px;padding:3px;margin:16px 0 12px;position:relative}
+#s7 .seg div{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 0;position:relative;z-index:1;color:var(--secondary);transition:color .3s}
+#s7 .seg div.on{color:var(--fg)}
+#s7 .seg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(25% - 1.5px);background:#fff;border-radius:9px;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .55s var(--spring)}
+#s7 .task{display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:60px}
+#s7 .task+.task{border-top:1px solid var(--muted)}
+#s7 .task .tm{font-size:12px;font-weight:700;color:var(--muted-fg);width:42px}
+#s7 .task .t{flex:1} #s7 .task b{font-size:14.5px;display:block;transition:color .3s} #s7 .task small{font-size:12px;color:var(--muted-fg)}
+#s7 .cb{width:28px;height:28px;border-radius:50%;border:2px solid #D6D3D1;display:grid;place-items:center;transition:all .45s var(--spring);flex:none}
+#s7 .cb svg{width:16px;height:16px;stroke:#fff;stroke-width:3;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s ease .1s}
+#s7 .task.done .cb{background:var(--ok);border-color:var(--ok);transform:scale(1.08)}
+#s7 .task.done .cb svg{stroke-dashoffset:0}
+#s7 .task.done b{color:var(--muted-fg);text-decoration:line-through;text-decoration-color:#a8a29e}
+#s7 .f24{margin-top:12px;padding:14px;display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fff,#fbf6ee);border:1px solid #efe1c6}
+#s7 .sos{position:absolute;left:18px;right:18px;bottom:40px;z-index:60;display:flex;gap:10px}
+#s7 .sos .btn{min-height:54px;font-size:15px}
+#s7 .sos .call{background:var(--danger);color:#fff;flex:1.3}
+#s7 .sos .vet{flex:1;color:var(--fg)}
+
+/* ===== S8 QR finder ===== */
+#s8 .screen{background:#111}
+#s8 .top{position:absolute;inset:0 0 auto 0;height:400px;background:radial-gradient(120% 90% at 50% 10%,#4a3a26 0,#1C1917 60%,#111 100%)}
+#s8 .body{padding-top:70px}
+#s8 .found{text-align:center;color:#fff}
+#s8 .found .pet{width:140px;height:140px;border-radius:50%;margin:8px auto 0;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(201,162,94,.2),0 24px 50px -16px rgba(0,0,0,.8);position:relative}
+#s8 .found .pet svg{width:116px}
+#s8 .found .pet::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(201,162,94,.6)}
+.play#s8 .found .pet::after{animation:ripple 2.4s var(--soft) infinite}
+#s8 .found h2{font-family:var(--serif);font-size:38px;font-weight:600;margin-top:18px;line-height:1}
+#s8 .found p{color:rgba(255,255,255,.7);font-size:14px;margin:8px 20px 0;line-height:1.45}
+#s8 .panel{margin-top:22px;background:var(--bg);border-radius:28px;padding:16px}
+#s8 .callbtn{position:relative;overflow:hidden}
+#s8 .callbtn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.play#s8 .callbtn::after{animation:shine 2.8s ease-in-out infinite 1.2s}
+@keyframes shine{to{left:120%}}
+#s8 .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#s8 .facts div{padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+#s8 .facts small{display:block;font-size:11px;color:var(--muted-fg)} #s8 .facts b{font-size:13.5px}
+#s8 .priv{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:14px;background:var(--paper);font-size:12px;color:var(--muted-fg);line-height:1.45}
+#s8 .url{position:absolute;left:14px;right:14px;bottom:34px;height:50px;border-radius:25px;z-index:60;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;color:var(--fg)}
+#s8 .url svg{width:14px;height:14px}
+
+
+/* ===== Shared utilities for screens 09–30 ===== */
+.group-h{grid-column:1/-1;justify-self:stretch;border-top:1px solid var(--border);padding:34px 4px 0;margin-top:8px}
+.group-h h2{font-family:var(--serif);font-size:36px;font-weight:600;line-height:1}
+.group-h p{color:var(--muted-fg);font-size:14px;margin-top:6px;max-width:720px;line-height:1.5}
+.navbar{display:flex;align-items:center;justify-content:space-between;height:44px;margin:0 -2px 6px}
+.navbar .back{color:var(--accent);display:flex;align-items:center;gap:2px;font-size:16px;font-weight:500;min-width:64px}
+.navbar .back svg{transform:scaleX(-1)}
+.navbar b{font-size:16px} .navbar .r{min-width:64px;text-align:right;color:var(--accent);font-weight:600;font-size:16px}
+.glist{background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:52px}
+.li+.li{border-top:1px solid var(--muted)}
+.li .t{flex:1;font-size:14.5px;font-weight:500;min-width:0}
+.li .t small{display:block;font-size:12px;color:var(--muted-fg);font-weight:400;margin-top:1px}
+.li .v{font-size:13px;color:var(--muted-fg);white-space:nowrap}
+.li .chev{color:#c4bdb5;width:16px;height:16px}
+.icb{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.icb svg{width:17px;height:17px}
+.icb.grey{background:var(--paper);color:var(--secondary)} .icb.red{background:#FEE2E2;color:var(--danger)} .icb.green{background:var(--ok-soft);color:var(--ok)} .icb.dark{background:var(--primary);color:#fff}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--secondary);margin:0 4px 6px}
+.field .in{min-height:48px;border-radius:14px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;padding:0 14px;font-size:15px;gap:8px}
+.field .in.focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.14)}
+.field .hint{font-size:11.5px;color:var(--muted-fg);margin:6px 4px 0}
+.ph{color:#a8a29e}
+.caret{display:inline-block;width:2px;height:18px;background:var(--accent);margin-left:-6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.steps{display:flex;gap:6px;margin:2px 0 16px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--muted);overflow:hidden;position:relative}
+.steps i.on{background:var(--accent)}
+.steps i.cur::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left}
+.play .steps i.cur::after{animation:grow 1.1s var(--spring) both .5s}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{min-height:36px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:13px;font-weight:500;transition:all .4s var(--spring)}
+.pills span.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.bottom-cta{position:absolute;left:18px;right:18px;bottom:40px;z-index:60}
+.bar{height:5px;border-radius:5px;background:var(--muted);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#c9a25e,#a16207);transform-origin:left;transform:scaleX(var(--p))}
+.play .bar.anim i{animation:grow 1.4s var(--spring) both .6s}
+.task{display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:56px}
+.task+.task{border-top:1px solid var(--muted)}
+.task .t{flex:1} .task b{font-size:14.5px;display:block;transition:color .3s} .task small{font-size:12px;color:var(--muted-fg)}
+.cb{width:26px;height:26px;border-radius:50%;border:2px solid #D6D3D1;display:grid;place-items:center;transition:all .45s var(--spring);flex:none}
+.cb svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s ease .1s}
+.task.done .cb{background:var(--ok);border-color:var(--ok)} .task.done .cb svg{stroke-dashoffset:0}
+.medal-s{width:96px;height:96px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);box-shadow:0 0 0 6px rgba(201,162,94,.18),0 18px 36px -14px rgba(28,25,23,.45)}
+.medal-s svg{width:78px}
+.center{text-align:center}
+.lt.sm{font-size:30px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--paper);font-size:12px;color:var(--muted-fg);line-height:1.45}
+.note svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.btn.light{background:#fff;color:var(--fg);border:1px solid var(--border)}
+.btn.danger{background:#fff;color:var(--danger);border:1px solid #FECACA}
+.btn.black{background:#000;color:#fff}
+.or{display:flex;align-items:center;gap:10px;color:#a8a29e;font-size:12px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+.handle{color:#c4bdb5;display:flex;flex-direction:column;gap:3px}
+.handle i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+@keyframes scan{0%{top:24%}50%{top:84%}100%{top:24%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmerBg{to{background-position:200% 0}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes bookIn{from{transform:rotateY(-55deg) rotateX(8deg) translateY(20px);opacity:0}to{transform:rotateY(-22deg) rotateX(6deg);opacity:1}}
+@keyframes passUp{from{transform:translateY(120%) scale(.9)}to{transform:none}}
+
+/* screen-specific */
+#s14 .viewfinder{position:absolute;inset:0 0 auto 0;height:330px;background:linear-gradient(180deg,#2a2622,#141210);overflow:hidden}
+#s14 .paper{position:absolute;left:70px;right:70px;top:82px;height:196px;background:#f7f3ea;border-radius:6px;transform:rotate(-3deg);box-shadow:0 20px 40px rgba(0,0,0,.5);padding:20px}
+#s14 .paper i{display:block;height:7px;border-radius:4px;background:#ddd5c6;margin-bottom:10px}
+#s14 .corners{position:absolute;left:54px;right:54px;top:68px;height:226px}
+#s14 .corners b{position:absolute;width:28px;height:28px;border:3px solid var(--gold)}
+#s14 .corners b:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+#s14 .corners b:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+#s14 .corners b:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
+#s14 .corners b:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
+#s14 .scanline{position:absolute;left:44px;right:44px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px var(--gold);top:12%}
+.play#s14 .scanline{animation:scan 2.6s ease-in-out infinite}
+#s14 .sheet2{position:absolute;left:0;right:0;bottom:0;top:292px;background:var(--bg);border-radius:30px 30px 0 0;padding:12px 18px 0}
+.play#s14 .sheet2{animation:sheetUp .9s var(--spring) both .3s}
+#s17 .lost{border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,#7f1d1d,#b91c1c);position:relative;overflow:hidden}
+#s17 .lost::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+#s20 .member{border-radius:24px;padding:18px;color:#1C1917;position:relative;overflow:hidden;
+  background:linear-gradient(110deg,#d9b56f 0%,#f3dfae 25%,#c9a25e 50%,#f3dfae 75%,#d9b56f 100%);background-size:200% 100%;box-shadow:0 20px 40px -18px rgba(161,98,7,.7)}
+.play#s20 .member{animation:shimmerBg 6s linear infinite}
+#s22 .photo{height:170px;border-radius:16px;background:linear-gradient(160deg,#cfe0c3,#9fb88f 60%,#7a9a6b);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+#s22 .photo svg{width:180px;margin-bottom:6px}
+#s24 .stage{height:236px;display:grid;place-items:center;perspective:900px;margin:4px 0 8px}
+#s24 .book{width:160px;height:214px;border-radius:4px 10px 10px 4px;background:linear-gradient(135deg,#2b4237,#1d2f27);position:relative;transform:rotateY(-22deg) rotateX(6deg);transform-style:preserve-3d;box-shadow:24px 28px 40px -12px rgba(0,0,0,.45);color:#e9d7b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#s24 .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent);border-radius:4px 0 0 4px}
+#s24 .book::after{content:"";position:absolute;right:-9px;top:5px;bottom:5px;width:10px;background:repeating-linear-gradient(180deg,#f3ede2 0 2px,#e2d9c9 2px 3px);transform:rotateY(70deg);transform-origin:left}
+.play#s24 .book{animation:bookIn 1.4s var(--spring) both .3s}
+#s24 .thumbs{display:flex;gap:8px;overflow:hidden}
+#s24 .thumbs div{flex:none;width:74px;height:96px;border-radius:8px;background:#fff;border:1px solid var(--border);padding:8px}
+#s24 .thumbs i{display:block;height:5px;border-radius:3px;background:var(--muted);margin-bottom:5px}
+#s25 .screen{background:#000}
+#s25 .pass{border-radius:20px;padding:16px;color:#fff;background:linear-gradient(160deg,#2b241d,#1C1917);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.9)}
+.play#s25 .pass.main{animation:passUp 1.1s var(--spring) both .4s}
+#s25 .stack{position:relative;height:120px;margin-top:6px}
+#s25 .stack div{position:absolute;left:10px;right:10px;height:110px;border-radius:18px}
+#s25 .qr{width:118px;height:118px;background:#fff;border-radius:12px;padding:8px;margin:14px auto 0;display:grid;grid-template-columns:repeat(21,1fr)}
+#s25 .qr i{background:#111}
+#s27 .chart path.line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:var(--len);--len:400}
+.play#s27 .chart path.line{animation:draw 1.8s var(--soft) both .5s}
+#s27 .chart circle{fill:#fff;stroke:var(--accent);stroke-width:2.5}
+.play#s27 .chart circle{animation:pop .6s var(--spring) both 2.1s}
+#s28 .paper{background:#fffdf8;border-radius:18px;border:1px solid #efe6d6;padding:18px 18px 22px;font-family:var(--serif);font-size:19px;line-height:1.45;color:#2a2420;box-shadow:0 10px 30px -18px rgba(28,25,23,.3);min-height:380px}
+#s28 .kb{position:absolute;left:0;right:0;bottom:0;height:250px;background:#d1d3d9;z-index:55;padding:42px 4px 0}
+#s28 .kb .k{display:flex;gap:5px;justify-content:center;margin-bottom:10px}
+#s28 .kb .k i{width:30px;height:40px;border-radius:6px;background:#fff;box-shadow:0 1px 0 #8e8e93}
+#s28 .tool{position:absolute;left:10px;right:10px;bottom:256px;height:46px;border-radius:23px;z-index:56;display:flex;align-items:center;justify-content:space-around;font-weight:700;font-size:15px}
+.play#s28 .kb{animation:sheetUp .7s var(--spring) both .2s}
+.play#s28 .tool{animation:rise .8s var(--spring) both .5s}
+#s29 .a4{background:#fff;border-radius:6px;box-shadow:0 20px 40px -18px rgba(28,25,23,.45);padding:18px;font-size:10.5px;line-height:1.45;color:#292524}
+#s29 .a4 h4{font-family:var(--serif);font-size:20px;margin-bottom:2px}
+#s29 .a4 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#s29 .a4 .g div{border:1px solid #eee7dc;border-radius:6px;padding:7px}
+#s29 .a4 b{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+#s30 .screen{background:#0c0a09}
+#s30 .vf{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,#3b2a1c,#0c0a09 75%)}
+#s30 .nose{position:absolute;left:50%;top:300px;transform:translate(-50%,-50%);width:150px;height:110px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 40%,#3a2a22,#1a1210 70%)}
+#s30 .nose::before,#s30 .nose::after{content:"";position:absolute;top:44px;width:30px;height:22px;border-radius:50%;background:#050403}
+#s30 .nose::before{left:30px} #s30 .nose::after{right:30px}
+#s30 .ringscan{position:absolute;left:50%;top:300px;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;border:3px solid rgba(201,162,94,.25);border-top-color:var(--gold);border-right-color:var(--gold)}
+.play#s30 .ringscan{animation:spin 1.6s linear infinite}
+#s30 .ringprog{position:absolute;left:50%;top:300px;width:260px;height:260px;margin:-130px 0 0 -130px}
+#s30 .ringprog circle{fill:none;stroke-width:4;stroke-linecap:round}
+#s21 .status{color:#fff}
+.play#s21 .scrim{animation:fade .5s ease both .3s}
+.play#s21 .under{animation:shrink .7s var(--spring) both .3s}
+.play#s21 .sheet{animation:sheetUp .9s var(--spring) both .35s}
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(250,250,249,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.top-nav div{max-width:1600px;margin:0 auto;padding:12px 32px;display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+.top-nav a{color:var(--secondary);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top-nav a.on{color:var(--fg)} .top-nav a:hover{color:var(--accent)}
+.top-nav .brand{font-family:var(--serif);font-size:22px;color:var(--fg);margin-right:auto}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 30 screens</a><a href="web.html">Web · 10 screens</a></div></nav>
+
+<!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D59A"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
+  </defs>
+  <symbol id="dog" viewBox="0 0 230 130">
+    <path d="M44 64 Q22 52 16 30" stroke="#6e3519" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="52" y="84" width="13" height="32" rx="6.5" fill="#7d3f1f"/><rect x="72" y="84" width="13" height="32" rx="6.5" fill="#8a4826"/>
+    <rect x="140" y="84" width="13" height="32" rx="6.5" fill="#7d3f1f"/><rect x="160" y="84" width="13" height="32" rx="6.5" fill="#8a4826"/>
+    <rect x="36" y="50" width="146" height="46" rx="23" fill="#9a5530"/>
+    <ellipse cx="108" cy="88" rx="62" ry="7" fill="#b36a3e" opacity=".55"/>
+    <ellipse cx="182" cy="48" rx="25" ry="22" fill="#9a5530"/>
+    <ellipse cx="205" cy="58" rx="17" ry="10.5" fill="#a85d35"/>
+    <circle cx="219" cy="54.5" r="5" fill="#2a1a12"/>
+    <circle cx="190" cy="41" r="3.4" fill="#1a120c"/><circle cx="191.2" cy="39.8" r="1" fill="#fff"/>
+    <path d="M169 36 Q157 44 160 72 Q171 77 177 61 Q180 46 169 36Z" fill="#6e3519"/>
+    <rect x="160" y="62" width="26" height="7" rx="3.5" fill="#1C1917"/>
+    <circle cx="172" cy="75" r="5.5" fill="#C9A25E" stroke="#8a6a2c" stroke-width="1"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3 2.4c1-.2 2-.6 3-.6s2 .4 3 .6a2.5 2.5 0 0 0 3-2.4c0-2.5-3-7-6-7z"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M2 20h2v-3H2zM7 20h2v-6H7zM12 20h2v-9h-2zM17 20h2V8h-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="page-head">
+  <div class="eyebrow">Dogument · Product concept · Responsive web app (PWA)</div>
+  <h1>Thirty screens, one Life File.</h1>
+  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, and 10 good-to-have screens. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
+  <div class="legend"><span>Spring physics (SwiftUI-like)</span><span>Blur-on-enter stagger</span><span>Sheet + card-stack depth</span><span>Swipe-to-revoke</span><span>Respects reduced motion</span><span>44px touch targets</span></div>
+</header>
+
+<main class="grid">
+<div class="group-h" style="border-top:0;padding-top:0;margin-top:0"><h2>Core journeys</h2><p>The original eight concept screens.</p></div>
+
+<!-- ============ 1. WELCOME ============ -->
+<section class="frame">
+  <div class="phone dark" id="s1"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen">
+      <div class="aur a1"></div><div class="aur a2"></div>
+      <div class="hero">
+        <div class="medal"><div class="ring"></div><div class="ring r2"></div><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+        <div class="dg rise" style="--i:4">DG 0001 · FREDDIE</div>
+        <h2><span style="--i:0">Her whole</span><br><span style="--i:1">life,</span> <span style="--i:2"><em>in one</em></span><br><span style="--i:3">place.</span></h2>
+        <p class="lede rise" style="--i:8">A private record of who your dog is, how to care for them, and who to trust if life changes.</p>
+      </div>
+      <div class="cta">
+        <div class="dots rise" style="--i:9"><i class="on"></i><i></i><i></i></div>
+        <button class="btn gold rise" style="--i:10">Start a Life File</button>
+        <button class="btn ghost glass-dark rise" style="--i:11"><svg class="i"><use href="#i-link"/></svg>I've been invited to care</button>
+      </div>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">01</div><h3>Welcome</h3><p>Brand moment for first launch. The medallion springs in and floats, gold rings ripple outwards, and the headline arrives word by word with a blur-to-sharp stagger. Carers get their own entry point.</p><div class="tags"><b>Owner + carer</b><b>Spring pop · ripple</b></div><button class="replay" data-t="s1">↻ Replay</button></div>
+</section>
+
+<!-- ============ 2. HOME ============ -->
+<section class="frame">
+  <div class="phone" id="s2"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen"><div class="body">
+      <div class="hello rise" style="--i:0"><div><div class="sub">Tuesday 2 December</div><div class="lt" style="font-size:32px">Good morning, Sam</div></div>
+        <div class="avatar" style="background:#44403C">S</div></div>
+      <div class="hero rise" style="--i:1">
+        <div class="row" style="position:relative;z-index:1">
+          <div class="pet"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+          <div><div style="font-family:var(--serif);font-size:28px;font-weight:600;line-height:1">Freddie</div>
+            <div style="font-size:12.5px;opacity:.7;margin-top:3px">Mini Dachshund · 6 yrs</div>
+            <div class="chip gold" style="margin-top:8px">DG 0001</div></div>
+          <div class="ringwrap"><svg width="86" height="86"><circle class="trk" cx="43" cy="43" r="36"/><circle class="val" cx="43" cy="43" r="36"/></svg><b><span><span id="pct">82</span>%<small>COMPLETE</small></span></b></div>
+        </div>
+        <div class="row" style="margin-top:16px;position:relative;z-index:1;gap:8px">
+          <div class="chip" style="background:rgba(255,255,255,.12);color:#fff"><svg class="i" style="width:13px;height:13px"><use href="#i-bell"/></svg>Review due in 12 days</div>
+          <div class="chip" style="background:rgba(255,255,255,.12);color:#fff"><svg class="i" style="width:13px;height:13px"><use href="#i-users"/></svg>3 in Care Circle</div>
+        </div>
+      </div>
+      <div class="sec-h rise" style="--i:2">Quick actions</div>
+      <div class="qa">
+        <div class="card pop" style="--i:3"><div class="ico"><svg class="i"><use href="#i-link"/></svg></div><div><b>Share care</b><br><span>Invite a sitter</span></div></div>
+        <div class="card pop" style="--i:4"><div class="ico"><svg class="i"><use href="#i-clock"/></svg></div><div><b>First 24</b><br><span>If you're unavailable</span></div></div>
+        <div class="card pop" style="--i:5"><div class="ico"><svg class="i"><use href="#i-qr"/></svg></div><div><b>Tag &amp; card</b><br><span>Finder page settings</span></div></div>
+        <div class="card pop" style="--i:6"><div class="ico"><svg class="i"><use href="#i-file"/></svg></div><div><b>Add evidence</b><br><span>Vet, chip, papers</span></div></div>
+      </div>
+      <div class="sec-h rise" style="--i:7">Recent</div>
+      <div class="feed rise" style="--i:8"><div class="card">
+        <div class="row"><div class="dot" style="background:var(--ok-soft);color:var(--ok)"><svg class="i" style="width:16px"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:14px">Jordan fed Freddie</b><div class="sub" style="font-size:12px">Breakfast · 7:34am</div></div></div>
+        <div class="row"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" style="width:16px"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Booster record added</b><div class="sub" style="font-size:12px">Vet-issued · Yesterday</div></div></div>
+      </div></div>
+    </div>
+    <nav class="tabbar glass"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><button class="replay" data-t="s2">↻ Replay</button></div>
+</section>
+
+<!-- ============ 3. LIFE FILE ============ -->
+<section class="frame">
+  <div class="phone" id="s3"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen">
+      <div class="nav glass" id="s3nav"><b>Freddie's Life File</b></div>
+      <div class="body" id="s3body">
+        <div class="big" id="s3big"><div class="sub rise" style="--i:0">Freddie · DG 0001</div><div class="lt rise" style="--i:1">Life File</div></div>
+        <div class="search rise" style="--i:2"><svg class="i" style="width:17px"><use href="#i-search"/></svg>Search allergies, vet, routines…</div>
+        <div class="sec-h rise" style="--i:3">Six parts</div>
+        <div class="sects">
+          <div class="sec card dark pop" style="--i:3"><div><div class="num">I</div><b>Who she is</b><span>Identity, chip, markings</span></div><div class="bar"><i style="--p:1;--i:0"></i></div></div>
+          <div class="sec card pop" style="--i:4"><div><div class="num">II</div><b>Story &amp; evidence</b><span>9 dated records</span></div><div class="bar"><i style="--p:.85;--i:1"></i></div></div>
+          <div class="sec card pop" style="--i:5"><div><div class="num">III</div><b>Everyday life</b><span>Food, walks, meds</span></div><div class="bar"><i style="--p:.95;--i:2"></i></div></div>
+          <div class="sec card pop" style="--i:6"><div><div class="num">IV</div><b>Her people</b><span>Care Circle · vet</span></div><div class="bar"><i style="--p:.8;--i:3"></i></div></div>
+          <div class="sec card pop" style="--i:7"><div><div class="num">V</div><b>When life changes</b><span>First 24 · wishes</span></div><div class="bar"><i style="--p:.45;--i:4"></i></div></div>
+          <div class="sec card pop" style="--i:8"><div><div class="num">VI</div><b>Keep it current</b><span>Reviews · history</span></div><div class="bar"><i style="--p:.7;--i:5"></i></div></div>
+        </div>
+        <div class="review card rise" style="--i:9"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center"><svg class="i"><use href="#i-cal"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Annual review</b><div class="sub" style="font-size:12px">Confirm weight, meds and contacts</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
+        <div class="review card rise" style="--i:10"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--paper);color:var(--secondary);display:grid;place-items:center"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Personal letter</b><div class="sub" style="font-size:12px">A note for whoever cares for her</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
+      </div>
+      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><button class="replay" data-t="s3">↻ Replay</button></div>
+</section>
+
+<!-- ============ 4. STORY & EVIDENCE ============ -->
+<section class="frame">
+  <div class="phone" id="s4"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen"><div class="body">
+      <div class="sub rise" style="--i:0">Part II</div><div class="lt rise" style="--i:1">Story &amp; evidence</div>
+      <div class="seg rise" style="--i:2"><span class="pill"></span><div>Timeline</div><div>Documents</div><div>Health</div></div>
+      <div class="tl">
+        <div class="ev rise" style="--i:3"><div class="card"><div class="date">14 Mar 2020</div><b>Collected from breeder, Surrey</b>
+          <div class="doc"><div class="th"><svg class="i" style="width:16px"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:13px;margin:0">Puppy contract.pdf</b><small>2 pages · uploaded 16 Mar 2020</small></div></div>
+          <div class="src"><span class="chip">Source: supplied by owner</span><span class="chip"><svg class="i" style="width:12px;height:12px"><use href="#i-lock"/></svg>Dated</span></div></div></div>
+        <div class="ev rise" style="--i:4"><div class="card"><div class="date">2 Apr 2020</div><b>Microchip registered</b>
+          <div class="src" style="margin-top:0"><span class="chip gold">Source: database certificate</span><span class="chip">Chip ending ··· 4471</span></div></div></div>
+        <div class="ev rise" style="--i:5"><div class="card"><div class="date">1 Dec 2026</div><b>Annual booster</b>
+          <div class="doc"><div class="th"><svg class="i" style="width:16px"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:13px;margin:0">Vaccination card.jpg</b><small>Photo · 1.2 MB</small></div></div>
+          <div class="src"><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Source: vet-issued</span></div></div></div>
+        <div class="ev rise" style="--i:6"><div class="card"><div class="date">Next</div><b style="margin-bottom:0;color:var(--muted-fg)">Insurance renewal · Feb 2027</b></div></div>
+      </div>
+    </div>
+    <div class="fab"><svg class="i" style="width:26px;height:26px"><use href="#i-plus"/></svg></div>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">04</div><h3>Story &amp; evidence</h3><p>A dated, append-only history. Every document is labelled by where it came from (owner, vet, chip database), which supports the "evidence" promise without claiming to prove ownership. The gold timeline line draws down as entries settle in.</p><div class="tags"><b>Owner</b><b>Line draw · stagger</b></div><button class="replay" data-t="s4">↻ Replay</button></div>
+</section>
+
+<!-- ============ 5. SHARE SHEET ============ -->
+<section class="frame">
+  <div class="phone" id="s5"><div class="island"></div>
+    <div class="status" style="color:#fff"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen" style="background:#000">
+      <div class="under" style="background:var(--paper)"><div class="lt">Care Circle</div><div class="card" style="height:80px;margin-top:16px"></div><div class="card" style="height:80px;margin-top:10px"></div></div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><span style="color:var(--accent);font-weight:600;font-size:15px">Cancel</span><b style="font-size:16px">Share care</b><span style="width:46px"></span></div>
+        <div class="who"><div class="avatar" style="background:#A16207">JR</div><div style="flex:1"><b style="font-size:15px">Jordan Reed</b><div class="sub" style="font-size:12px">Dog sitter · jordan@example.com</div></div><span class="chip">Carer</span></div>
+        <div class="sec-h" style="margin-top:16px">What Jordan can see</div>
+        <div class="list">
+          <div class="opt"><svg class="i" style="color:var(--accent)"><use href="#i-sun"/></svg><div class="t">Everyday guide<small>Feeding, walks, quirks</small></div><div class="sw" data-on="1"></div></div>
+          <div class="opt"><svg class="i" style="color:var(--accent)"><use href="#i-pill"/></svg><div class="t">Medication &amp; allergies</div><div class="sw" data-on="1"></div></div>
+          <div class="opt"><svg class="i" style="color:var(--accent)"><use href="#i-phone"/></svg><div class="t">Vet &amp; emergency contacts</div><div class="sw" data-on="1"></div></div>
+          <div class="opt"><svg class="i" style="color:#a8a29e"><use href="#i-file"/></svg><div class="t">Story &amp; documents<small>Private by default</small></div><div class="sw"></div></div>
+          <div class="opt"><svg class="i" style="color:#a8a29e"><use href="#i-heart"/></svg><div class="t">Future care wishes</div><div class="sw"></div></div>
+        </div>
+        <div class="sec-h" style="margin-top:16px">Access ends</div>
+        <div class="dur"><span class="pill" id="s5pill"></span><div>Weekend</div><div>1 week</div><div>2 weeks</div><div>Custom</div></div>
+        <div class="sub" style="font-size:12px;margin:8px 4px 0" id="s5until">Until Sunday 7 Dec, 8pm · revoke any time</div>
+        <button class="btn primary send" id="s5send"><span class="lbl row" style="gap:8px"><svg class="i"><use href="#i-lock"/></svg>Send secure invite</span><span class="done row" style="gap:8px"><svg class="i"><use href="#i-check"/></svg>Invite sent</span></button>
+      </div>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">05</div><h3>Share with a carer</h3><p>The owner picks exactly what to share and for how long. The background card-stacks back (iOS sheet depth), switches flip on one by one with springy knobs, the duration pill glides, and the button morphs into a confirmation.</p><div class="tags"><b>Owner</b><b>Sheet · toggles · morph</b></div><button class="replay" data-t="s5">↻ Replay</button></div>
+</section>
+
+<!-- ============ 6. CARE CIRCLE & ACCESS ============ -->
+<section class="frame">
+  <div class="phone" id="s6"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen">
+      <div class="toast glass-dark" id="s6toast" style="background:rgba(28,25,23,.82)"><div style="width:34px;height:34px;border-radius:50%;background:var(--ok);display:grid;place-items:center"><svg class="i" style="width:18px"><use href="#i-shield"/></svg></div><div><b style="font-size:14px">Access revoked</b><div style="font-size:12px;opacity:.75">Alex was signed out on every device</div></div></div>
+      <div class="body">
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="sub rise" style="--i:0">Who can see Freddie</div><div class="lt rise" style="--i:1">Care Circle</div></div>
+          <div class="rise" style="--i:1;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center"><svg class="i"><use href="#i-plus"/></svg></div></div>
+        <div class="sec-h rise" style="--i:2">Active · 3</div>
+        <div class="person rise" style="--i:3"><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#A16207">JR</div><div class="t"><b>Jordan Reed</b><small>Dog sitter</small><div class="perm"><i>Everyday</i><i>Meds</i><i>Vet</i></div></div><div class="expiry">Ends<b>Sun 8pm</b><div class="meter"><i style="--w:70%"></i></div></div></div></div>
+        <div class="person rise" style="--i:4"><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#44403C">MK</div><div class="t"><b>Morgan Kaye</b><small>Sister · First 24 contact</small><div class="perm"><i>Everything</i><i>First 24</i></div></div><div class="expiry">Ongoing<b style="color:var(--ok)">Trusted</b></div></div></div>
+        <div class="person rise" style="--i:5" id="s6row"><div class="act"><div><svg class="i"><use href="#i-trash"/></svg>Revoke</div></div><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#78716C">AT</div><div class="t"><b>Alex Turner</b><small>Dog walker</small><div class="perm"><i>Everyday</i><i>Walks</i></div></div><div class="expiry">Ends<b>31 Dec</b><div class="meter"><i style="--w:20%"></i></div></div></div></div>
+        <div class="sec-h rise" style="--i:6">Expired</div>
+        <div class="card rise" style="--i:7;padding:12px 14px;opacity:.7"><div class="row"><div class="avatar" style="background:#D6D3D1;color:#57534E">PL</div><div style="flex:1"><b style="font-size:15px">Priya Lal</b><div class="sub" style="font-size:12px">Weekend stay · ended 23 Nov</div></div><span class="chip">Expired</span></div></div>
+        <div class="sec-h rise" style="--i:8">Audit log</div>
+        <div class="card audit rise" style="--i:9">
+          <div class="row"><svg class="i" style="width:15px"><use href="#i-link"/></svg><span style="flex:1">Invite sent to Jordan</span><span>2m</span></div>
+          <div class="row"><svg class="i" style="width:15px"><use href="#i-file"/></svg><span style="flex:1">Morgan viewed First 24</span><span>3d</span></div>
+        </div>
+      </div>
+      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">06</div><h3>Care Circle &amp; access</h3><p>Who can see what, and for how long, with an expiry meter on each person. Swipe left to revoke: the row springs open, collapses, and a glass toast drops in confirming the server ended every session. An audit log sits underneath.</p><div class="tags"><b>Owner</b><b>Swipe · collapse · toast</b></div><button class="replay" data-t="s6">↻ Replay</button></div>
+</section>
+
+<!-- ============ 7. CARER VIEW ============ -->
+<section class="frame">
+  <div class="phone" id="s7"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen"><div class="body">
+      <div class="banner rise" style="--i:0">
+        <div class="row"><div class="pet"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div><div style="flex:1"><div style="font-size:12px;opacity:.7">Caring for, until Sun 8pm</div><div style="font-family:var(--serif);font-size:28px;font-weight:600;line-height:1">Freddie</div></div><span class="chip" style="background:rgba(255,255,255,.12);color:#fff">Shared by Sam</span></div>
+        <div class="alert"><svg class="i" style="width:16px;color:#fca5a5"><use href="#i-alert"/></svg><span><b>Allergic to chicken.</b> No treats from strangers.</span></div>
+      </div>
+      <div class="seg rise" style="--i:1"><span class="pill" id="s7pill"></span><div class="on">Today</div><div>Food</div><div>Meds</div><div>Quirks</div></div>
+      <div class="card rise" style="--i:2;overflow:hidden">
+        <div class="task"><span class="tm">7:30</span><div class="t"><b>Breakfast</b><small>40g kibble + warm water</small></div><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="task"><span class="tm">8:00</span><div class="t"><b>Morning walk</b><small>25 min · avoid the canal path</small></div><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="task"><span class="tm">18:00</span><div class="t"><b>Dinner + Apoquel</b><small>One tablet hidden in food</small></div><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="task"><span class="tm">22:00</span><div class="t"><b>Last wee, then crate</b><small>Leave radio on low</small></div><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <div class="card f24 rise" style="--i:3"><div style="width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center"><svg class="i"><use href="#i-clock"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Can't reach Sam?</b><div class="sub" style="font-size:12px">Open the First 24 plan</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
+    </div>
+    <div class="sos rise" style="--i:4"><button class="btn call"><svg class="i"><use href="#i-phone"/></svg>Emergency vet</button><button class="btn vet glass"><svg class="i"><use href="#i-users"/></svg>Call Sam</button></div>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">07</div><h3>Carer view</h3><p>What a sitter sees from the invite link, on any phone and without menus. Critical allergies are pinned at the top, today's tasks tick off with a stroke-drawn check, and the segmented control glides between tabs. One-tap emergency actions stay within thumb reach.</p><div class="tags"><b>Carer · no install</b><b>Check draw · segment glide</b></div><button class="replay" data-t="s7">↻ Replay</button></div>
+</section>
+
+<!-- ============ 8. QR FINDER ============ -->
+<section class="frame">
+  <div class="phone dark" id="s8"><div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>
+    <div class="screen"><div class="top"></div><div class="body">
+      <div class="found">
+        <div class="pet pop" style="--i:0"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+        <div class="chip gold rise" style="--i:2;margin-top:16px">DG 0001</div>
+        <h2 class="rise" style="--i:3">You've found Freddie</h2>
+        <p class="rise" style="--i:4">Thank you for stopping. She's friendly but nervous. Please keep her on a lead and contact her owner.</p>
+      </div>
+      <div class="panel rise" style="--i:5">
+        <button class="btn gold callbtn"><svg class="i"><use href="#i-phone"/></svg>Contact owner</button>
+        <button class="btn" style="margin-top:8px;background:#fff;border:1px solid var(--border);color:var(--fg)"><svg class="i"><use href="#i-pin"/></svg>Share where she is</button>
+        <div class="facts">
+          <div><small>Health</small><b>Allergic to chicken</b></div>
+          <div><small>Temperament</small><b>Shy with bikes</b></div>
+        </div>
+        <div class="priv"><svg class="i" style="width:16px;flex:none;color:var(--accent)"><use href="#i-shield"/></svg><span>The owner chose what appears here. Their address and documents are never shown. Calls are relayed without revealing their number.</span></div>
+      </div>
+    </div>
+    <div class="url glass"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/f/DG0001</div>
+    </div><div class="homebar"></div></div>
+  <div class="cap"><div class="n">08</div><h3>Found-dog page (QR tag)</h3><p>A public web page anyone opens by scanning the tag, with no app or account. It shows only what the owner approved, never their address, and uses a relayed call. A gold ring pulses and the button shimmers to draw the eye.</p><div class="tags"><b>Public · web</b><b>Pulse · shimmer</b></div><button class="replay" data-t="s8">↻ Replay</button></div>
+</section>
+
+
+<div class="group-h"><h2>Required for the MVP</h2><p>Screens 09–20 complete the owner, carer and finder journeys: getting in, setting up a dog, care continuity, the tag, and account and trust. The admin dashboard is desktop only (see the web version).</p></div>
+
+<!-- 09 SIGN IN -->
+<section class="frame"><div class="phone" id="s9"><div class="screen"><div class="body" style="padding-top:96px">
+  <div class="medal-s pop"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+  <div class="center rise" style="--i:1;margin-top:18px"><div class="lt sm">Welcome back</div><div class="sub" style="margin-top:6px">Sign in to Freddie's Life File</div></div>
+  <div style="margin-top:26px">
+    <button class="btn black rise" style="--i:2"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#fff"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Continue with Apple</button>
+    <button class="btn light rise" style="--i:3;margin-top:10px"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
+  </div>
+  <div class="or rise" style="--i:4">or</div>
+  <div class="field rise" style="--i:5"><label>Email</label><div class="in focus">sam@example.com<span class="caret"></span></div></div>
+  <button class="btn primary rise" style="--i:6">Email me a sign-in link</button>
+  <div class="center rise" style="--i:7;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)">Use a passkey instead</div>
+  <div class="note rise" style="--i:8;margin-top:22px"><svg class="i"><use href="#i-shield"/></svg><span>No passwords to remember. Two-step verification is optional in Settings.</span></div>
+</div></div></div>
+<div class="cap"><div class="n">09</div><h3>Sign in</h3><p>Passwordless by default: Apple, Google, an email magic link or a passkey. Fewer passwords means fewer account takeovers and fewer support tickets.</p><div class="tags"><b>Owner + carer</b><b>Focus ring · stagger</b></div><button class="replay" data-t="s9">↻ Replay</button></div></section>
+
+<!-- 10 ACCEPT INVITE -->
+<section class="frame"><div class="phone" id="s10"><div class="screen"><div class="body" style="padding-top:84px">
+  <div class="medal-s pop"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+  <div class="center rise" style="--i:1;margin-top:16px"><div class="sub">Sam invited you to help care for</div><div class="lt">Freddie</div></div>
+  <div class="center rise" style="--i:2;margin-top:10px"><span class="chip gold"><svg class="i" style="width:13px;height:13px"><use href="#i-cal"/></svg>Fri 5 Dec – Sun 7 Dec, 8pm</span></div>
+  <div class="sec-h rise" style="--i:3">You'll be able to see</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Everyday guide<small>Feeding, walks, quirks</small></div></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Medication &amp; allergies</div></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Vet &amp; emergency contacts</div></div>
+    <div class="li" style="opacity:.55"><div class="icb grey"><svg class="i"><use href="#i-lock"/></svg></div><div class="t">Story, documents &amp; wishes<small>Kept private by Sam</small></div></div>
+  </div>
+  <div class="note rise" style="--i:5;margin-top:12px"><svg class="i"><use href="#i-phone"/></svg><span>No app needed. Add it to your home screen if you like.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn gold rise" style="--i:6">Accept and continue</button><button class="btn rise" style="--i:7;background:transparent;color:var(--muted-fg);min-height:44px;margin-top:4px">Decline</button></div>
+</div></div>
+<div class="cap"><div class="n">10</div><h3>Accept an invite</h3><p>The first thing a carer sees from the link: who invited them, exactly what they'll see, and when access ends. Builds trust on both sides before any data is shown.</p><div class="tags"><b>Carer</b><b>Spring pop · stagger</b></div><button class="replay" data-t="s10">↻ Replay</button></div></section>
+
+<!-- 11 ACCESS ENDED -->
+<section class="frame"><div class="phone" id="s11"><div class="screen"><div class="body" style="padding-top:170px">
+  <div class="pop" style="width:96px;height:96px;border-radius:50%;margin:0 auto;background:#fff;display:grid;place-items:center;box-shadow:0 18px 36px -16px rgba(28,25,23,.35)"><svg class="i" style="width:40px;height:40px;color:var(--secondary)"><use href="#i-lock"/></svg></div>
+  <div class="center rise" style="--i:1;margin-top:22px"><div class="lt sm">Your access has ended</div>
+  <p class="sub" style="font-size:14.5px;line-height:1.5;margin:10px 10px 0">Sam's sharing for Freddie ended on Sunday 7 December at 8pm. Thank you for looking after her.</p></div>
+  <div class="note rise" style="--i:2;margin-top:24px"><svg class="i"><use href="#i-alert"/></svg><span>If Freddie is still with you, contact Sam directly. Any copies you saved stay your responsibility.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:3">Ask Sam for access</button><button class="btn light rise" style="--i:4;margin-top:10px">Done</button></div>
+</div></div>
+<div class="cap"><div class="n">11</div><h3>Access ended</h3><p>The calm dead end after expiry or revocation. It visibly proves that the server enforces access, and offers a polite way to ask again.</p><div class="tags"><b>Carer</b><b>Pop · fade</b></div><button class="replay" data-t="s11">↻ Replay</button></div></section>
+
+<!-- 12 ADD A DOG -->
+<section class="frame"><div class="phone" id="s12"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Add a dog</b><span class="r" style="color:var(--muted-fg);font-weight:500;font-size:14px">2 of 5</span></div>
+  <div class="steps"><i class="on"></i><i class="cur"></i><i></i><i></i><i></i></div>
+  <div class="lt sm rise">Tell us about her</div>
+  <div class="row rise" style="--i:1;margin:16px 0 18px"><div style="width:84px;height:84px;border-radius:26px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center;position:relative"><svg viewBox="0 0 230 130" style="width:70px"><use href="#dog"/></svg><span style="position:absolute;right:-6px;bottom:-6px;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;border:3px solid var(--paper)"><svg class="i" style="width:14px;height:14px"><use href="#i-plus"/></svg></span></div><div class="sub" style="font-size:13px">Add a clear face photo.<br>It appears on the tag page.</div></div>
+  <div class="field rise" style="--i:2"><label>Name</label><div class="in">Freddie</div></div>
+  <div class="field rise" style="--i:3"><label>Breed</label><div class="in focus"><svg class="i" style="width:16px;color:#a8a29e"><use href="#i-search"/></svg>Miniature Dachs<span class="caret" style="margin-left:-8px"></span></div>
+    <div class="glist" style="margin-top:6px"><div class="li" style="min-height:44px"><div class="t">Miniature Dachshund (smooth)</div></div><div class="li" style="min-height:44px"><div class="t">Miniature Dachshund (long-haired)</div></div></div></div>
+  <div class="field rise" style="--i:4"><label>Sex</label><div class="pills"><span class="on">Female</span><span>Male</span><span>Neutered</span></div></div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:5">Continue</button><div class="center sub" style="font-size:12px;margin-top:8px">Saved as you go</div></div>
+</div></div>
+<div class="cap"><div class="n">12</div><h3>Add a dog</h3><p>Short onboarding in five steps: basics, photo, chip and vet, routine, people. It autosaves, so an owner can stop halfway and pick up later. Breed search autocompletes.</p><div class="tags"><b>Owner</b><b>Step progress · autocomplete</b></div><button class="replay" data-t="s12">↻ Replay</button></div></section>
+
+<!-- 13 EDIT MEDICATION -->
+<section class="frame"><div class="phone" id="s13"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back" style="color:var(--accent)">Cancel</span><b>Medication</b><span class="r">Save</span></div>
+  <div class="field rise"><label>Medicine</label><div class="in">Apoquel 5.4mg</div></div>
+  <div class="row rise" style="--i:1;gap:10px"><div class="field" style="flex:1"><label>Dose</label><div class="in">1 tablet</div></div><div class="field" style="flex:1"><label>Starts</label><div class="in">1 Nov 2026</div></div></div>
+  <div class="field rise" style="--i:2"><label>When</label><div class="pills"><span>Morning</span><span class="on">Evening</span><span>Twice daily</span><span>As needed</span></div></div>
+  <div class="glist rise" style="--i:3;margin-top:6px">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-sun"/></svg></div><div class="t">Give with food</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><div class="t">Show to carers<small>Appears in their Today list</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-bell"/></svg></div><div class="t">Remind me to reorder</div><div class="sw"></div></div>
+  </div>
+  <div class="field rise" style="--i:4;margin-top:12px"><label>Prescribed by</label><div class="in">Riverside Vets · Dr Patel</div></div>
+  <div class="field rise" style="--i:5"><label>Notes for carers</label><div class="in" style="min-height:70px;align-items:flex-start;padding-top:12px;font-size:14px">Hide in a small piece of cheese. She'll spit it out otherwise.</div></div>
+  <div class="center rise" style="--i:6;color:var(--danger);font-weight:600;font-size:15px;margin-top:8px">Delete medication</div>
+</div></div></div>
+<div class="cap"><div class="n">13</div><h3>Edit a section</h3><p>A typical Life File form, here medication. Big fields, visible labels, and a "Show to carers" toggle so owners decide what flows into the carer's Today list.</p><div class="tags"><b>Owner</b><b>Toggle springs</b></div><button class="replay" data-t="s13">↻ Replay</button></div></section>
+
+<!-- 14 UPLOAD DOCUMENT -->
+<section class="frame"><div class="phone dark" id="s14"><div class="screen">
+  <div class="viewfinder"><div class="paper"><i style="width:50%;height:10px;background:#c9b998"></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:70%"></i></div><div class="corners"><b></b><b></b><b></b><b></b></div><div class="scanline"></div></div>
+  <div class="sheet2"><div style="width:38px;height:5px;border-radius:3px;background:#D6D3D1;margin:0 auto 12px"></div>
+    <div class="row" style="justify-content:space-between"><b style="font-size:17px">Label this document</b><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Edges found</span></div>
+    <div class="field" style="margin-top:12px"><label>Type</label><div class="pills"><span class="on">Vaccination</span><span>Insurance</span><span>Chip</span><span>Other</span></div></div>
+    <div class="field"><label>Where it came from</label><div class="pills"><span class="on">Vet-issued</span><span>Owner's own</span><span>Breeder</span></div></div>
+    <div class="row" style="gap:10px"><div class="field" style="flex:1;margin:0"><label>Date on document</label><div class="in">1 Dec 2026</div></div></div>
+    <div class="bar anim" style="margin-top:14px"><i style="--p:1"></i></div>
+    <button class="btn primary" style="margin-top:12px">Save to timeline</button>
+  </div>
+</div></div>
+<div class="cap"><div class="n">14</div><h3>Upload a document</h3><p>Scan with the camera or pick a file. Gold corners lock onto the page edges, then the owner labels the type and source, which feeds the "evidence" timeline. The date stamp is fixed once saved.</p><div class="tags"><b>Owner</b><b>Scan line · sheet</b></div><button class="replay" data-t="s14">↻ Replay</button></div></section>
+
+<!-- 15 FIRST 24 -->
+<section class="frame"><div class="phone" id="s15"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Life File</span><b></b><span class="r">Edit</span></div>
+  <div class="sub rise">If Sam can't be reached</div><div class="lt rise" style="--i:1">First 24</div>
+  <div class="rise" style="--i:2;margin-top:8px"><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Reviewed 1 Nov 2026</span></div>
+  <div class="tl" style="position:relative;padding-left:28px;margin-top:16px">
+    <div style="position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--danger),var(--gold),var(--border))"></div>
+    <div class="card rise" style="--i:3;padding:12px 14px;margin-bottom:10px;position:relative"><span style="position:absolute;left:-26px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 4px var(--paper)"></span><div class="date" style="font-size:11px;font-weight:700;color:var(--danger);letter-spacing:.05em">HOUR 0</div><b style="font-size:14.5px">Call Morgan (sister)</b><div class="sub" style="font-size:12px">07700 900123 · has a spare key</div></div>
+    <div class="card rise" style="--i:4;padding:12px 14px;margin-bottom:10px;position:relative"><span style="position:absolute;left:-26px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)"></span><div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.05em">HOUR 1</div><b style="font-size:14.5px">If no answer: neighbour at No. 12</b><div class="sub" style="font-size:12px">Second key in the blue pot</div></div>
+    <div class="card rise" style="--i:5;padding:12px 14px;margin-bottom:10px;position:relative"><span style="position:absolute;left:-26px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)"></span><div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.05em">HOUR 2</div><b style="font-size:14.5px">Feed and medicate as per guide</b><div class="sub" style="font-size:12px">Apoquel with dinner. No chicken.</div></div>
+    <div class="card rise" style="--i:6;padding:12px 14px;position:relative"><span style="position:absolute;left:-26px;top:14px;width:14px;height:14px;border-radius:50%;background:#a8a29e;box-shadow:0 0 0 4px var(--paper)"></span><div style="font-size:11px;font-weight:700;color:var(--muted-fg);letter-spacing:.05em">BY HOUR 24</div><b style="font-size:14.5px">Morgan takes Freddie home</b><div class="sub" style="font-size:12px">Crate, food and lead in the hall cupboard</div></div>
+  </div>
+</div>
+<div class="bottom-cta"><button class="btn gold rise" style="--i:7"><svg class="i"><use href="#i-users"/></svg>Share with Care Circle</button></div>
+</div></div>
+<div class="cap"><div class="n">15</div><h3>First 24 plan</h3><p>Dogument's headline continuity feature: a simple, ordered plan for the first day if the owner is suddenly unavailable. The red-to-gold timeline shows urgency at a glance.</p><div class="tags"><b>Owner + Care Circle</b><b>Stagger</b></div><button class="replay" data-t="s15">↻ Replay</button></div></section>
+
+<!-- 16 CONTACTS & VET -->
+<section class="frame"><div class="phone" id="s16"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b></b><span class="r">Done</span></div>
+  <div class="lt rise">Her people</div>
+  <div class="sec-h rise" style="--i:1">Call order in an emergency</div>
+  <div class="glist rise" style="--i:2">
+    <div class="li"><span style="font-weight:700;color:var(--accent);width:14px">1</span><div class="avatar" style="width:36px;height:36px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Sister · spare key</small></div><div class="handle"><i></i><i></i><i></i></div></div>
+    <div class="li"><span style="font-weight:700;color:var(--accent);width:14px">2</span><div class="avatar" style="width:36px;height:36px;background:#78716C">RN</div><div class="t">Ruth (No. 12)<small>Neighbour · second key</small></div><div class="handle"><i></i><i></i><i></i></div></div>
+    <div class="li"><span style="font-weight:700;color:var(--accent);width:14px">3</span><div class="avatar" style="width:36px;height:36px;background:#A16207">JR</div><div class="t">Jordan Reed<small>Dog sitter</small></div><div class="handle"><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:3">Vet</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div class="t">Riverside Vets<small>Dr Patel · 020 7946 0000</small></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="icb red"><svg class="i"><use href="#i-clock"/></svg></div><div class="t">Out-of-hours emergency<small>24h emergency clinic · 020 7946 0999</small></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Insurance<small>Policy ending ··· 882</small></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+  <div class="rise" style="--i:5;margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:15px;padding:0 4px;min-height:44px"><svg class="i"><use href="#i-plus"/></svg>Add a contact</div>
+</div></div></div>
+<div class="cap"><div class="n">16</div><h3>Emergency contacts &amp; vet</h3><p>Drag to set the call order the First 24 plan and the carer view follow. The vet, out-of-hours clinic and insurance sit together so nobody searches in a panic.</p><div class="tags"><b>Owner</b><b>Reorderable list</b></div><button class="replay" data-t="s16">↻ Replay</button></div></section>
+
+<!-- 17 TAG & FINDER SETTINGS -->
+<section class="frame"><div class="phone" id="s17"><div class="screen"><div class="body">
+  <div class="lt rise">Tag &amp; finder</div>
+  <div class="lost rise" style="--i:1;margin-top:14px"><div class="row" style="position:relative;z-index:1"><div style="flex:1"><b style="font-size:17px">Lost mode</b><div style="font-size:12.5px;opacity:.85;margin-top:2px">Adds a "Freddie is missing" banner<br>and alerts you on every scan</div></div><div class="sw" data-on="1"></div></div></div>
+  <div class="sec-h rise" style="--i:2">Shown when someone scans her tag</div>
+  <div class="glist rise" style="--i:3">
+    <div class="li"><div class="t">Name &amp; photo</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Health notes<small>"Allergic to chicken"</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Temperament</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">My first name</div><div class="sw"></div></div>
+    <div class="li"><div class="t">Approximate area</div><div class="sw"></div></div>
+  </div>
+  <div class="field rise" style="--i:4;margin-top:14px"><label>How finders contact you</label><div class="pills"><span class="on">Relayed call</span><span class="on">Message</span><span>Show my number</span></div></div>
+  <div class="glist rise" style="--i:5">
+    <div class="li"><div class="icb dark"><svg class="i"><use href="#i-qr"/></svg></div><div class="t">Tag DG 0001<small>Active · last scanned 3 Oct</small></div><span class="v" style="color:var(--accent);font-weight:600">Preview</span></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-tag"/></svg></div><div class="t">Order a replacement tag</div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">17</div><h3>Tag &amp; finder settings</h3><p>The owner controls every field on the public page. Lost mode adds a banner and a scan alert to the owner, without claiming to alert police or rescues (which Dogument says it doesn't do).</p><div class="tags"><b>Owner</b><b>Toggle cascade</b></div><button class="replay" data-t="s17">↻ Replay</button></div></section>
+
+<!-- 18 SETTINGS -->
+<section class="frame"><div class="phone" id="s18"><div class="screen"><div class="body">
+  <div class="lt rise">Settings</div>
+  <div class="card rise" style="--i:1;margin-top:14px;padding:14px;display:flex;gap:12px;align-items:center"><div class="avatar" style="width:52px;height:52px;background:#44403C;font-size:18px">S</div><div style="flex:1"><b style="font-size:16px">Sam Carter</b><div class="sub" style="font-size:12.5px">sam@example.com · Owner</div></div><svg class="i chev" style="color:#c4bdb5"><use href="#i-chev"/></svg></div>
+  <div class="sec-h rise" style="--i:2">Security</div>
+  <div class="glist rise" style="--i:3">
+    <div class="li"><div class="icb dark"><svg class="i"><use href="#i-lock"/></svg></div><div class="t">Passkey</div><span class="v">On this iPhone</span></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Two-step verification</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-phone"/></svg></div><div class="t">Signed-in devices</div><span class="v">3</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="t" style="color:var(--danger)">Sign out everywhere</div></div>
+  </div>
+  <div class="sec-h rise" style="--i:4">Notifications</div>
+  <div class="glist rise" style="--i:5">
+    <div class="li"><div class="t">Care updates from carers</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Access about to expire</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Review reminders</div><div class="sw" data-on="1"></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:6">Privacy</div>
+  <div class="glist rise" style="--i:7">
+    <div class="li"><div class="t">Export or delete my data</div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="t">Privacy policy</div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">18</div><h3>Settings, privacy &amp; security</h3><p>Standard iOS grouped settings. Signed-in devices plus "Sign out everywhere" back up the revocation story, and notifications are opt-in by type.</p><div class="tags"><b>Owner + carer</b><b>Grouped list</b></div><button class="replay" data-t="s18">↻ Replay</button></div></section>
+
+<!-- 19 EXPORT & DELETE -->
+<section class="frame"><div class="phone" id="s19"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Settings</span><b>Your data</b><span class="r"></span></div>
+  <div class="card rise" style="padding:16px"><div class="row"><div class="icb" style="width:42px;height:42px;border-radius:12px"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:15.5px">Export everything</b><div class="sub" style="font-size:12.5px">Life File, documents and photos as a ZIP</div></div></div>
+    <div class="bar anim" style="margin-top:14px"><i style="--p:.72"></i></div><div class="row" style="justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted-fg)"><span>Preparing… 72%</span><span>We'll email a link</span></div></div>
+  <div class="card rise" style="--i:1;padding:16px;margin-top:14px;border:1px solid #FECACA"><div class="row"><div class="icb red" style="width:42px;height:42px;border-radius:12px"><svg class="i"><use href="#i-trash"/></svg></div><div style="flex:1"><b style="font-size:15.5px;color:var(--danger)">Delete my account</b><div class="sub" style="font-size:12.5px">This can't be undone</div></div></div>
+    <div style="margin-top:12px;font-size:13px;line-height:1.55;color:var(--secondary)">
+      <div class="row" style="gap:8px;align-items:flex-start"><svg class="i" style="width:16px;color:var(--danger)"><use href="#i-check"/></svg>Ends all Care Circle access immediately</div>
+      <div class="row" style="gap:8px;align-items:flex-start;margin-top:6px"><svg class="i" style="width:16px;color:var(--danger)"><use href="#i-check"/></svg>Deletes photos, documents and tag pages</div>
+      <div class="row" style="gap:8px;align-items:flex-start;margin-top:6px"><svg class="i" style="width:16px;color:var(--danger)"><use href="#i-check"/></svg>Backups expire within 35 days</div>
+      <div class="row" style="gap:8px;align-items:flex-start;margin-top:6px"><svg class="i" style="width:16px;color:var(--muted-fg)"><use href="#i-file"/></svg>Billing records kept as required by law</div>
+    </div>
+    <div class="field" style="margin:14px 0 0"><label>Type DELETE to confirm</label><div class="in focus">DEL<span class="caret"></span></div></div>
+    <button class="btn danger" style="margin-top:12px;opacity:.5">Delete account</button>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">19</div><h3>Export &amp; delete my data</h3><p>GDPR rights done honestly: a full export, and deletion that spells out what happens (access ended, files deleted, backup expiry, legal retention). Typing a confirmation prevents accidental deletion.</p><div class="tags"><b>Owner</b><b>Progress · guarded action</b></div><button class="replay" data-t="s19">↻ Replay</button></div></section>
+
+<!-- 20 MEMBERSHIP -->
+<section class="frame"><div class="phone" id="s20"><div class="screen"><div class="body">
+  <div class="lt rise">Membership</div>
+  <div class="member rise" style="--i:1;margin-top:14px"><div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:26px">Dogument Live</b><svg class="i" style="width:26px;height:26px"><use href="#i-paw"/></svg></div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:.12em;margin-top:2px">FOUNDING MEMBER</div>
+    <div class="row" style="justify-content:space-between;margin-top:30px;font-size:13px"><span>Renews 2 Dec 2027</span><b>£— / year</b></div></div>
+  <div class="sub rise" style="--i:2;font-size:11.5px;margin:6px 4px 0">Pilot pricing still being tested. Shown as a placeholder.</div>
+  <div class="sec-h rise" style="--i:3">Included</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-cal"/></svg></div><div class="t">Dated updates &amp; review prompts</div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-tag"/></svg></div><div class="t">Tag &amp; card re-issues</div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><div class="t">Owner-controlled care sharing</div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-book"/></svg></div><div class="t">Printed Life Book<small>In development</small></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:5">Billing</div>
+  <div class="glist rise" style="--i:6">
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Payment method<small>Visa ending 4242 · managed by Stripe</small></div><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Invoices</div><span class="v">1</span><svg class="i chev"><use href="#i-chev"/></svg></div>
+    <div class="li"><div class="t" style="color:var(--danger)">Cancel membership</div></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">20</div><h3>Membership &amp; billing</h3><p>The "Dogument Live" card with a slow gold shimmer, what's included, and billing handled by Stripe's hosted pages. Cancelling is one tap away, as UK consumer rules expect.</p><div class="tags"><b>Owner</b><b>Gold shimmer</b></div><button class="replay" data-t="s20">↻ Replay</button></div></section>
+
+<div class="group-h"><h2>Good to have</h2><p>Screens 21–30 come after the pilot: features that bring owners back to the app, physical products, and the experimental nose-scan.</p></div>
+
+<!-- 21 DOGS & HOUSEHOLD -->
+<section class="frame"><div class="phone" id="s21"><div class="screen" style="background:#000">
+  <div class="under" style="position:absolute;inset:0;background:var(--paper);padding:64px 18px"><div class="lt">Good morning, Sam</div><div class="card" style="height:150px;margin-top:16px;background:var(--primary)"></div></div>
+  <div class="scrim" style="position:absolute;inset:0;background:rgba(12,10,9,.38);z-index:40"></div>
+  <div class="sheet" style="position:absolute;left:0;right:0;bottom:0;height:560px;background:var(--bg);border-radius:34px 34px 0 0;z-index:50;padding:10px 18px 0">
+    <div style="width:38px;height:5px;border-radius:3px;background:#D6D3D1;margin:0 auto 14px"></div>
+    <b style="font-size:18px">Your dogs</b>
+    <div class="glist" style="margin-top:12px">
+      <div class="li"><div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center"><svg viewBox="0 0 230 130" style="width:38px"><use href="#dog"/></svg></div><div class="t">Freddie<small>Mini Dachshund · DG 0001</small></div><div class="cb" style="background:var(--ok);border-color:var(--ok)"><svg viewBox="0 0 24 24" style="stroke-dashoffset:0"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+      <div class="li"><div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#efe2c4,#c8a46a);display:grid;place-items:center;filter:hue-rotate(-15deg) saturate(.6) brightness(1.2)"><svg viewBox="0 0 230 130" style="width:38px"><use href="#dog"/></svg></div><div class="t">Bramble<small>Labrador · DG 0214</small></div></div>
+      <div class="li" style="color:var(--accent);font-weight:600"><div class="icb" style="width:44px;height:44px;border-radius:14px"><svg class="i"><use href="#i-plus"/></svg></div><div class="t" style="color:var(--accent)">Add another dog</div></div>
+    </div>
+    <div class="sec-h">Household</div>
+    <div class="glist">
+      <div class="li"><div class="avatar" style="width:36px;height:36px;background:#44403C">S</div><div class="t">Sam Carter<small>Owner · billing</small></div></div>
+      <div class="li"><div class="avatar" style="width:36px;height:36px;background:#57534E">C</div><div class="t">Chris Carter<small>Co-owner · full access</small></div><span class="chip">Partner</span></div>
+    </div>
+  </div>
+</div></div>
+<div class="cap"><div class="n">21</div><h3>Dogs &amp; household</h3><p>Switch between dogs from a sheet, and add a co-owner with full access. A co-owner differs from a carer: permanent, can edit, and shares the membership.</p><div class="tags"><b>Owner</b><b>Sheet depth</b></div><button class="replay" data-t="s21">↻ Replay</button></div></section>
+
+<!-- 22 CARE LOG -->
+<section class="frame"><div class="phone" id="s22"><div class="screen"><div class="body">
+  <div class="sub rise">While you're away</div><div class="lt rise" style="--i:1">Care log</div>
+  <div class="card rise" style="--i:2;margin-top:14px;padding:12px">
+    <div class="row" style="margin-bottom:10px"><div class="avatar" style="width:34px;height:34px;background:#A16207;font-size:12px">JR</div><div style="flex:1"><b style="font-size:14px">Jordan</b><div class="sub" style="font-size:11.5px">Walk done · 25 min · 8:14am</div></div><span class="chip ok">On track</span></div>
+    <div class="photo"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+    <div style="font-size:14px;margin-top:10px">Lovely walk in the park. Met a spaniel and was very brave!</div>
+    <div class="row" style="margin-top:10px;gap:16px;color:var(--muted-fg);font-size:13px"><span class="row" style="gap:5px;color:var(--danger)"><svg class="i" style="width:17px;fill:var(--danger);stroke:var(--danger)"><use href="#i-heart"/></svg>Loved</span><span>Reply</span></div>
+  </div>
+  <div class="card rise" style="--i:3;margin-top:12px;padding:12px 14px">
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Breakfast</b><small>7:34am · ate it all</small></div></div>
+    <div class="task" style="padding-left:14px"><div class="cb" style="border-color:var(--gold);background:var(--accent-soft)"><svg class="i" style="width:13px;height:13px;stroke:var(--accent);stroke-dasharray:none;stroke-dashoffset:0"><use href="#i-alert"/></svg></div><div class="t"><b>Dinner</b><small>Yesterday · ate about half</small></div><span class="chip gold">Flagged</span></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">22</div><h3>Care log</h3><p>Carers post quick updates and photos; owners get peace of mind and a reason to open the app daily. Anything unusual (half a dinner) is flagged gently, not alarmingly.</p><div class="tags"><b>Owner ← carer</b><b>Feed · stagger</b></div><button class="replay" data-t="s22">↻ Replay</button></div></section>
+
+<!-- 23 ANNUAL REVIEW -->
+<section class="frame"><div class="phone" id="s23"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back">Later</span><b>Annual review</b><span class="r" style="color:var(--muted-fg);font-weight:500;font-size:14px">3 of 6</span></div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i><i></i></div>
+  <div class="center pop" style="margin-top:20px"><div style="width:120px;height:120px;border-radius:50%;margin:0 auto;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)"><div><div style="font-family:var(--serif);font-size:40px;font-weight:600;line-height:1">6.2</div><div style="font-size:12px;font-weight:700">KG</div></div></div></div>
+  <div class="center rise" style="--i:1;margin-top:20px"><div class="lt sm">Is Freddie still about 6.2kg?</div><div class="sub" style="margin-top:6px;font-size:14px">Last updated 14 months ago</div></div>
+  <div class="glist rise" style="--i:2;margin-top:22px">
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Medication still correct</b></div></div>
+    <div class="task done"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Vet details current</b></div></div>
+    <div class="task" style="background:var(--accent-soft)"><div class="cb" style="border-color:var(--accent)"></div><div class="t"><b>Weight</b></div></div>
+    <div class="task" style="opacity:.5"><div class="cb"></div><div class="t"><b>Care Circle &amp; First 24</b></div></div>
+  </div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3">Update</button><button class="btn primary rise" style="--i:4">Yes, still right</button></div>
+</div></div>
+<div class="cap"><div class="n">23</div><h3>Annual review</h3><p>The membership's "review prompt" as a guided flow: one question at a time, most answered with a single tap. It keeps the Life File trustworthy and justifies the annual fee.</p><div class="tags"><b>Owner</b><b>Step progress · pop</b></div><button class="replay" data-t="s23">↻ Replay</button></div></section>
+
+<!-- 24 LIFE BOOK -->
+<section class="frame"><div class="phone" id="s24"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Life Book</b><span class="r"></span></div>
+  <div class="stage"><div class="book"><svg viewBox="0 0 230 130" style="width:96px;filter:sepia(1) saturate(.6) brightness(1.4)"><use href="#dog"/></svg><div style="font-family:var(--serif);font-size:24px;font-weight:600">Freddie</div><div style="font-size:9px;letter-spacing:.3em">A LIFE BOOK · DG 0001</div></div></div>
+  <div class="thumbs rise" style="--i:2"><div><i style="width:60%;background:#e9d7b5"></i><i></i><i></i><i style="width:70%"></i></div><div><i style="height:40px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f)"></i><i></i><i style="width:60%"></i></div><div><i style="width:50%;background:#e9d7b5"></i><i></i><i></i><i></i><i style="width:40%"></i></div><div><i style="height:40px;background:#cfe0c3"></i><i></i></div></div>
+  <div class="field rise" style="--i:3;margin-top:16px"><label>Cover</label><div class="pills"><span class="on">Forest linen</span><span>Tan leather</span><span>Stone cloth</span></div></div>
+  <div class="note rise" style="--i:4"><svg class="i"><use href="#i-book"/></svg><span>32 pages, printed from your Life File. Personal letter and portrait included.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn gold rise" style="--i:5">Order · £— (pricing TBC)</button></div>
+</div></div>
+<div class="cap"><div class="n">24</div><h3>Life Book preview &amp; order</h3><p>The printed keepsake mentioned on Dogument's site. The book swings in with 3D perspective, page thumbnails preview the layout, and covers suit the heritage brand.</p><div class="tags"><b>Owner</b><b>3D perspective</b></div><button class="replay" data-t="s24">↻ Replay</button></div></section>
+
+<!-- 25 WALLET -->
+<section class="frame"><div class="phone dark" id="s25"><div class="screen"><div class="body">
+  <div class="lt rise" style="color:#fff">Wallet</div>
+  <div class="stack"><div style="top:0;background:#1d4ed8"></div><div style="top:26px;background:#047857"></div><div style="top:52px;background:#b45309"></div></div>
+  <div class="pass main" style="margin-top:-40px;position:relative;z-index:2">
+    <div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:18px;color:var(--gold)">Dogument</b><span style="font-size:11px;opacity:.7;letter-spacing:.1em">DOG ID</span></div>
+    <div class="row" style="margin-top:14px"><div style="width:62px;height:62px;border-radius:16px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center"><svg viewBox="0 0 230 130" style="width:52px"><use href="#dog"/></svg></div><div><div style="font-size:11px;opacity:.6">NAME</div><div style="font-family:var(--serif);font-size:26px;font-weight:600;line-height:1">Freddie</div><div style="font-size:12px;opacity:.7;margin-top:2px">DG 0001</div></div></div>
+    <div class="row" style="justify-content:space-between;margin-top:14px;font-size:12px"><div><div style="opacity:.6;font-size:10px">ALLERGY</div>Chicken</div><div><div style="opacity:.6;font-size:10px">CHIP</div>··· 4471</div><div><div style="opacity:.6;font-size:10px">VET</div>Riverside</div></div>
+    <div class="qr" id="wqr"></div>
+  </div>
+</div>
+<div class="bottom-cta"><button class="btn black rise" style="--i:6;border:1px solid rgba(255,255,255,.25)"><svg class="i"><use href="#i-file"/></svg>Add to Apple Wallet</button></div>
+</div></div>
+<div class="cap"><div class="n">25</div><h3>Wallet ID card</h3><p>A digital version of the physical ID card, in Apple or Google Wallet. The pass springs up out of the card stack, with key facts and the finder QR always one swipe away.</p><div class="tags"><b>Owner</b><b>Pass spring</b></div><button class="replay" data-t="s25">↻ Replay</button></div></section>
+
+<!-- 26 NOTIFICATIONS -->
+<section class="frame"><div class="phone" id="s26"><div class="screen"><div class="body">
+  <div class="lt rise">Activity</div>
+  <div class="sec-h rise" style="--i:1">Today</div>
+  <div class="glist rise" style="--i:2">
+    <div class="li" style="background:#FEF2F2"><div class="icb red"><svg class="i"><use href="#i-qr"/></svg></div><div class="t">Freddie's tag was scanned<small>Near Hyde Park · 2 min ago</small></div><span class="chip red">View</span></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Jordan accepted your invite<small>9:02am</small></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-clock"/></svg></div><div class="t">Jordan's access ends in 2 hours<small>Extend or let it expire</small></div><span class="v" style="color:var(--accent);font-weight:600">Extend</span></div>
+  </div>
+  <div class="sec-h rise" style="--i:3">Earlier</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Booster record added<small>Yesterday</small></div></div>
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-cal"/></svg></div><div class="t">Annual review due in 12 days<small>Mon</small></div></div>
+    <div class="li"><div class="icb grey"><svg class="i"><use href="#i-users"/></svg></div><div class="t">Morgan viewed First 24<small>28 Nov</small></div></div>
+  </div>
+</div>
+<nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+</div></div>
+<div class="cap"><div class="n">26</div><h3>Notifications</h3><p>One feed for everything: tag scans (highlighted), invites, expiring access with a one-tap extend, and reminders. It works as in-app activity on day one, with push notifications later.</p><div class="tags"><b>Owner</b><b>Stagger</b></div><button class="replay" data-t="s26">↻ Replay</button></div></section>
+
+<!-- 27 HEALTH & WEIGHT -->
+<section class="frame"><div class="phone" id="s27"><div class="screen"><div class="body">
+  <div class="sub rise">Health</div><div class="lt rise" style="--i:1">Weight</div>
+  <div class="card rise" style="--i:2;margin-top:14px;padding:16px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div style="font-family:var(--serif);font-size:38px;font-weight:600;line-height:1">6.2<span style="font-size:18px"> kg</span></div><div class="sub" style="font-size:12px">Healthy range 5.5–6.8 kg</div></div><span class="chip ok">Stable</span></div>
+    <svg class="chart" viewBox="0 0 300 130" style="width:100%;margin-top:12px">
+      <rect x="0" y="34" width="300" height="56" fill="#DCFCE7" opacity=".55" rx="6"/>
+      <line x1="0" y1="120" x2="300" y2="120" stroke="#E7E5E4"/>
+      <path class="line" d="M6 96 C40 90 60 70 90 66 S140 58 170 62 S230 48 260 54 L294 56"/>
+      <circle cx="294" cy="56" r="5"/>
+      <g font-size="9" fill="#78716C"><text x="4" y="130">2022</text><text x="98" y="130">2023</text><text x="194" y="130">2024</text><text x="262" y="130">Now</text></g>
+    </svg>
+  </div>
+  <div class="sec-h rise" style="--i:3">Vaccinations</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Annual booster<small>1 Dec 2026 · vet-issued</small></div></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Kennel cough<small>Sep 2026</small></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-clock"/></svg></div><div class="t">Flea &amp; worm<small>Due in 9 days</small></div></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">27</div><h3>Health &amp; weight</h3><p>A simple chart with a healthy-range band, drawn on as you arrive, plus the vaccination record. Purely informational: Dogument doesn't give medical advice.</p><div class="tags"><b>Owner</b><b>Line draw</b></div><button class="replay" data-t="s27">↻ Replay</button></div></section>
+
+<!-- 28 PERSONAL LETTER -->
+<section class="frame"><div class="phone" id="s28"><div class="screen"><div class="body" style="padding-bottom:300px">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Personal letter</b><span class="r">Done</span></div>
+  <div class="paper rise" style="--i:1">
+    <div style="font-size:13px;font-family:var(--sans);color:var(--muted-fg);margin-bottom:10px">To whoever is caring for Freddie</div>
+    Dear friend,<br><br>Thank you for looking after my girl. She'll pretend to be brave, but she's shy at first. Sit on the floor and let her come to you.<br><br>She loves the squeaky fox more than anything<span class="caret" style="height:20px;margin-left:1px"></span>
+  </div>
+</div>
+<div class="tool glass"><span>B</span><span style="font-style:italic;font-family:var(--serif)">I</span><span style="font-family:var(--serif)">Aa</span><svg class="i"><use href="#i-file"/></svg><svg class="i"><use href="#i-heart"/></svg></div>
+<div class="kb"><div class="k"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="k"><i style="width:44px"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:44px"></i></div><div class="k"><i style="width:80px"></i><i style="width:160px"></i><i style="width:80px"></i></div></div>
+</div></div>
+<div class="cap"><div class="n">28</div><h3>Personal letter</h3><p>A warm writing space in the brand's serif, with a glass formatting bar riding above the keyboard. This is the emotional heart of the Life File and a big part of the brand story.</p><div class="tags"><b>Owner</b><b>Keyboard + toolbar spring</b></div><button class="replay" data-t="s28">↻ Replay</button></div></section>
+
+<!-- 29 HANDOVER SUMMARY -->
+<section class="frame"><div class="phone" id="s29"><div class="screen" style="background:#E7E3DC"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Handover sheet</b><span class="r"></span></div>
+  <div class="a4 rise" style="--i:1">
+    <div class="row" style="justify-content:space-between"><div><h4>Freddie</h4><div style="color:#78716C">Mini Dachshund · 6 yrs · DG 0001</div></div><div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center"><svg viewBox="0 0 230 130" style="width:38px"><use href="#dog"/></svg></div></div>
+    <div style="margin-top:10px;padding:7px;border-radius:6px;background:#FEE2E2;color:#991B1B;font-weight:600">Allergic to chicken. No treats from strangers.</div>
+    <div class="g">
+      <div><b>Feeding</b>7:30 &amp; 18:00 · 40g kibble + warm water</div>
+      <div><b>Medication</b>Apoquel 5.4mg with dinner, in cheese</div>
+      <div><b>Walks</b>2 × 25 min · avoid canal path, bikes</div>
+      <div><b>Bedtime</b>22:00 crate · radio on low</div>
+      <div><b>Vet</b>Riverside · 020 7946 0000</div>
+      <div><b>Emergency</b>Morgan 07700 900123</div>
+    </div>
+    <div style="margin-top:10px;color:#a8a29e;font-size:9px">Generated 2 Dec 2026 · Valid until Sun 7 Dec · Scan the tag for updates</div>
+  </div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:2"><svg class="i"><use href="#i-file"/></svg>Print</button><button class="btn primary rise" style="--i:3"><svg class="i"><use href="#i-link"/></svg>Share PDF</button></div>
+</div></div>
+<div class="cap"><div class="n">29</div><h3>Handover summary</h3><p>A one-page printable sheet for carers who won't use a phone (grandparents, kennels). It's generated from the same sharing choices and carries an expiry date.</p><div class="tags"><b>Owner → carer</b><b>Rise</b></div><button class="replay" data-t="s29">↻ Replay</button></div></section>
+
+<!-- 30 NOSE SCAN -->
+<section class="frame"><div class="phone dark" id="s30"><div class="screen">
+  <div class="vf"></div><div class="nose"></div><div class="ringscan"></div>
+  <svg class="ringprog" viewBox="0 0 260 260"><circle cx="130" cy="130" r="124" stroke="rgba(255,255,255,.08)"/><circle id="noseArc" cx="130" cy="130" r="124" stroke="url(#goldGrad)" stroke-dasharray="779" stroke-dashoffset="779" transform="rotate(-90 130 130)" style="transition:stroke-dashoffset 3s var(--soft)"/></svg>
+  <div style="position:absolute;top:72px;left:0;right:0;text-align:center;z-index:5"><span class="chip gold">Experimental · supplier testing</span></div>
+  <div style="position:absolute;left:18px;right:18px;bottom:44px;z-index:5;text-align:center;color:#fff">
+    <div style="font-family:var(--serif);font-size:30px;font-weight:600">Hold steady…</div>
+    <div style="font-size:14px;opacity:.7;margin-top:6px">Keep Freddie's nose inside the ring</div>
+    <div style="font:700 15px var(--sans);margin-top:14px;color:var(--gold)"><span data-count="72">0</span>% captured</div>
+    <div class="note" style="margin-top:16px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);text-align:left"><svg class="i"><use href="#i-shield"/></svg><span>Optional extra identity layer. Not a replacement for a microchip.</span></div>
+  </div>
+</div></div>
+<div class="cap"><div class="n">30</div><h3>Nose-scan identity</h3><p>Only if the supplier trial works out. A camera capture with a spinning guide ring and a gold progress arc. Clearly labelled experimental and "not a microchip replacement", matching Dogument's own wording.</p><div class="tags"><b>Owner · later</b><b>Spin · arc fill</b></div><button class="replay" data-t="s30">↻ Replay</button></div></section>
+
+</main>
+
+<footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Concept by the prospective technical co-founder. Placeholder people and data. Motion uses CSS spring curves that map to SwiftUI <code>.spring()</code> or Framer Motion in production. All motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const timers = {};
+const later = (id, fn, ms) => (timers[id] ||= []).push(setTimeout(fn, RM ? 0 : ms));
+const clear = id => { (timers[id]||[]).forEach(clearTimeout); timers[id] = []; };
+
+const seq = {
+  s2(){ const el = document.getElementById('pct'); if (RM){el.textContent=82;return}
+        const t0 = performance.now()+500, d=1600;
+        const step = t => { const p=Math.min(1,Math.max(0,(t-t0)/d)); el.textContent=Math.round(82*(1-Math.pow(1-p,3))); if(p<1) timers.s2raf=requestAnimationFrame(step) };
+        cancelAnimationFrame(timers.s2raf); el.textContent=0; timers.s2raf=requestAnimationFrame(step); },
+  s3(){ const b = document.getElementById('s3body'); b.scrollTop = 0;
+        later('s3', () => b.scrollTo({top: 280, behavior: 'smooth'}), 2200);
+        later('s3', () => b.scrollTo({top: 0, behavior: 'smooth'}), 4600); },
+  s5(){ const p = document.getElementById('s5pill'), send = document.getElementById('s5send'), u = document.getElementById('s5until');
+        const sws = [...document.querySelectorAll('#s5 .sw')];
+        sws.forEach(s => s.classList.remove('on')); send.classList.remove('ok'); p.style.transform = 'translateX(0)';
+        u.textContent = 'Until Sunday 7 Dec, 8pm · revoke any time';
+        sws.filter(s => s.dataset.on).forEach((s,i) => later('s5', () => s.classList.add('on'), 1300 + i*380));
+        later('s5', () => { p.style.transform = 'translateX(100%)'; u.textContent = 'Until Tuesday 9 Dec, 8pm · revoke any time'; }, 2700);
+        later('s5', () => send.classList.add('ok'), 3700); },
+  s6(){ const r = document.getElementById('s6row'), t = document.getElementById('s6toast');
+        r.classList.remove('swiped','gone'); t.classList.remove('show');
+        later('s6', () => r.classList.add('swiped'), 1600);
+        later('s6', () => r.classList.add('gone'), 2700);
+        later('s6', () => t.classList.add('show'), 2900);
+        later('s6', () => t.classList.remove('show'), 5600); },
+  s7(){ const tasks = [...document.querySelectorAll('#s7 .task')], p = document.getElementById('s7pill'), tabs=[...document.querySelectorAll('#s7 .seg div')];
+        tasks.forEach(t => t.classList.remove('done')); p.style.transform='translateX(0)'; tabs.forEach((t,i)=>t.classList.toggle('on',i===0));
+        later('s7', () => tasks[0].classList.add('done'), 1300);
+        later('s7', () => tasks[1].classList.add('done'), 2000);
+        [1,2,3,0].forEach((k,i) => later('s7', () => { p.style.transform = `translateX(${k*100}%)`; tabs.forEach((t,j)=>t.classList.toggle('on',j===k)); }, 3200 + i*900)); }
+};
+
+// s3: iOS large-title collapse driven by scroll position
+const b3 = document.getElementById('s3body'), big = document.getElementById('s3big'), nav3 = document.getElementById('s3nav');
+b3.addEventListener('scroll', () => { const y = b3.scrollTop, k = Math.min(1, y/60);
+  big.style.transform = `scale(${1 - k*0.15})`; big.style.opacity = 1 - k; nav3.classList.toggle('show', y > 46); }, {passive:true});
+
+// Inject phone chrome (island, status bar, home indicator) for screens 09+
+document.querySelectorAll('.phone').forEach(ph => {
+  if (ph.querySelector('.status')) return;
+  ph.insertAdjacentHTML('afterbegin', '<div class="island"></div><div class="status"><span>9:41</span><span class="ic"><svg class="i" style="width:17px"><use href="#i-sig"/></svg><svg class="i" style="width:25px;height:13px"><use href="#i-bat"/></svg></span></div>');
+  ph.insertAdjacentHTML('beforeend', '<div class="homebar"></div>');
+});
+// Decorative QR pattern for the Wallet pass
+(() => { const q = document.getElementById('wqr'); if (!q) return; let s = 7, h = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const finder = (r, c) => [[0,0],[0,14],[14,0]].some(([a,b]) => { const y=r-a, x=c-b; if (y<0||x<0||y>6||x>6) return false; return y==0||y==6||x==0||x==6||(y>1&&y<5&&x>1&&x<5); });
+  const inF = (r,c) => [[0,0],[0,14],[14,0]].some(([a,b]) => r>=a&&r<a+8&&c>=b&&c<b+8);
+  for (let r=0;r<21;r++) for (let c=0;c<21;c++) h += (inF(r,c) ? finder(r,c) : rnd() > .52) ? '<i></i>' : '<i style="background:none"></i>';
+  q.innerHTML = h; })();
+// Generic choreography for screens without a bespoke sequence
+function generic(id){
+  const ph = document.getElementById(id);
+  const sws = [...ph.querySelectorAll('.sw[data-on]')];
+  sws.forEach(s => s.classList.remove('on'));
+  sws.forEach((s,i) => later(id, () => s.classList.add('on'), 900 + i*260));
+  ph.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count; el.textContent = 0;
+    for (let k=1;k<=20;k++) later(id, () => el.textContent = Math.round(n*k/20), 600 + k*140); });
+  const arc = ph.querySelector('#noseArc');
+  if (arc){ arc.style.transition='none'; arc.style.strokeDashoffset=779; void arc.getBoundingClientRect(); arc.style.transition='';
+    later(id, () => arc.style.strokeDashoffset = 779*(1-.72), 500); }
+}
+
+function play(id){
+  const ph = document.getElementById(id); clear(id);
+  ph.classList.remove('play'); void ph.offsetWidth; ph.classList.add('play');
+  seq[id] ? seq[id]() : generic(id);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !e.target.dataset.seen){ e.target.dataset.seen = 1; play(e.target.id); }
+}), {threshold: .35});
+document.querySelectorAll('.phone').forEach(p => io.observe(p));
+document.querySelectorAll('.replay').forEach(b => b.addEventListener('click', () => play(b.dataset.t)));
+</script>
+</body>
+</html>

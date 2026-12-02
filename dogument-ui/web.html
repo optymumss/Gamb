@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dogument — Web UI concept (10 screens)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1C1917; --secondary:#44403C; --accent:#A16207; --accent-soft:#F4E9D3; --gold:#C9A25E;
+  --bg:#FAFAF9; --paper:#F6F2EC; --card:#fff; --fg:#0C0A09; --muted:#EEEAE4; --muted-fg:#57534E; --border:#E2DDD6;
+  --danger:#DC2626; --ok:#15803D; --ok-soft:#DCFCE7;
+  --serif:"Cormorant","Iowan Old Style","Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;
+  --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  --soft:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--fg);-webkit-font-smoothing:antialiased;background:
+  radial-gradient(1200px 600px at 10% -10%,#efe6d6 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e7e1d8 0,transparent 55%),var(--bg)}
+.top-nav{position:sticky;top:0;z-index:100;background:rgba(250,250,249,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.top-nav div{max-width:1400px;margin:0 auto;padding:12px 32px;display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+.top-nav a{color:var(--secondary);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top-nav a.on{color:var(--fg)} .top-nav a:hover{color:var(--accent)}
+.top-nav .brand{font-family:var(--serif);font-size:22px;color:var(--fg);margin-right:auto}
+.page-head{max-width:1400px;margin:0 auto;padding:48px 32px 8px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.page-head h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;margin:10px 0 12px}
+.page-head p{max-width:820px;color:var(--muted-fg);font-size:16px;line-height:1.55}
+.list{max-width:1400px;margin:0 auto;padding:24px 32px 80px;display:flex;flex-direction:column;gap:64px}
+.shot .cap{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}
+.shot .n{font-family:var(--serif);font-size:15px;color:var(--accent);font-weight:700}
+.shot h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.05}
+.shot p{font-size:14px;color:var(--muted-fg);line-height:1.5;max-width:760px;margin-top:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap} .tags b{font-size:11px;font-weight:600;padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:#6b4307}
+.replay{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--border);background:#fff;font:600 13px var(--sans);cursor:pointer}
+.replay:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Browser window, rendered at 1280×800 and scaled to fit */
+.bw{width:100%;aspect-ratio:1280/852;position:relative}
+.browser{width:1280px;height:852px;transform-origin:top left;position:absolute;top:0;left:0;border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 1px rgba(28,25,23,.12),0 40px 80px -30px rgba(28,25,23,.45),0 18px 36px -18px rgba(28,25,23,.3)}
+.chrome{height:52px;background:#ECE8E2;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #DDD7CF}
+.lights{display:flex;gap:8px} .lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57} .lights i:nth-child(2){background:#febc2e} .lights i:nth-child(3){background:#28c840}
+.url{flex:1;max-width:520px;margin:0 auto;height:32px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#57534E}
+.url svg{width:13px;height:13px}
+.vp{position:relative;height:800px;overflow:hidden;background:var(--paper)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* App shell */
+.app{display:grid;grid-template-columns:240px 1fr;height:100%}
+.side{background:rgba(255,255,255,.7);border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;gap:2px}
+.logo{font-family:var(--serif);font-size:26px;font-weight:600;padding:0 10px 18px;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);display:grid;place-items:center}
+.logo i svg{width:24px}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--secondary)}
+.nav.on{background:var(--primary);color:#fff} .nav.on svg{color:var(--gold)}
+.nav .count{margin-left:auto;font-size:11px;font-weight:700;background:var(--accent-soft);color:#6b4307;padding:2px 7px;border-radius:99px}
+.side .sep{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a8a29e;padding:18px 12px 6px}
+.side .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--border)}
+.main{padding:28px 36px;overflow:hidden;position:relative}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.lt{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1}
+.sub{font-size:13px;color:var(--muted-fg)}
+.search{height:40px;width:280px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 12px;color:#a8a29e;font-size:14px}
+.card{background:#fff;border-radius:18px;border:1px solid rgba(28,25,23,.06);box-shadow:0 1px 2px rgba(28,25,23,.04),0 8px 24px -16px rgba(28,25,23,.18)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--muted);color:var(--secondary);white-space:nowrap}
+.chip.gold{background:var(--accent-soft);color:#6b4307} .chip.ok{background:var(--ok-soft);color:#14532d} .chip.red{background:#FEE2E2;color:#991B1B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;border:0;font:600 14px var(--sans);cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--primary);color:#fff} .btn.light{background:#fff;color:var(--fg);border:1px solid var(--border)}
+.btn.gold{background:linear-gradient(180deg,#d8b46e,#b58a3f);color:#1C1917;box-shadow:0 8px 20px -10px rgba(161,98,7,.6)}
+.btn.danger{background:#fff;color:var(--danger);border:1px solid #FECACA}
+.row{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none}
+.icb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.icb.grey{background:var(--paper);color:var(--secondary)} .icb.red{background:#FEE2E2;color:var(--danger)} .icb.green{background:var(--ok-soft);color:var(--ok)}
+.h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:10px}
+.pet{border-radius:16px;background:linear-gradient(145deg,#f3e6cf,#d9bf8f);display:grid;place-items:center;flex:none}
+.bar{height:6px;border-radius:6px;background:var(--muted);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#c9a25e,#a16207);transform-origin:left;transform:scaleX(var(--p))}
+.sw{width:44px;height:26px;border-radius:26px;background:#E7E5E4;position:relative;flex:none;transition:background .3s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .45s var(--spring)}
+.sw.on{background:#34C759} .sw.on::after{transform:translateX(18px)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-fg);padding:10px 14px;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--muted)}
+tr:last-child td{border-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--secondary);margin-bottom:6px}
+.field .in{height:44px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;padding:0 12px;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px} .pills span{height:34px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:13px;font-weight:500}
+.pills span.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes drawer{from{transform:translateX(105%)}}
+@keyframes modal{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes dash{to{background-position:40px 0}}
+.play .rise{animation:rise .9s var(--spring) both;animation-delay:calc(var(--i,0)*60ms + 100ms)}
+.play .pop{animation:pop .8s var(--spring) both;animation-delay:calc(var(--i,0)*60ms + 100ms)}
+.play .bar.anim i{animation:grow 1.4s var(--spring) both;animation-delay:calc(var(--i,0)*90ms + 400ms)}
+.scrim{position:absolute;inset:0;background:rgba(12,10,9,.32);z-index:20}
+.play .scrim{animation:fade .5s ease both .5s}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:440px;background:var(--bg);z-index:30;box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);padding:24px}
+.play .drawer{animation:drawer .9s var(--spring) both .55s}
+.modal{position:absolute;left:50%;top:50%;width:560px;margin-left:-280px;margin-top:-250px;background:var(--bg);border-radius:22px;z-index:30;padding:24px;box-shadow:0 40px 80px -20px rgba(0,0,0,.45)}
+.play .modal{animation:modal .8s var(--spring) both .55s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D59A"/><stop offset="1" stop-color="#B8862F"/></linearGradient>
+  </defs>
+  <symbol id="dog" viewBox="0 0 230 130">
+    <path d="M44 64 Q22 52 16 30" stroke="#6e3519" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="52" y="84" width="13" height="32" rx="6.5" fill="#7d3f1f"/><rect x="72" y="84" width="13" height="32" rx="6.5" fill="#8a4826"/>
+    <rect x="140" y="84" width="13" height="32" rx="6.5" fill="#7d3f1f"/><rect x="160" y="84" width="13" height="32" rx="6.5" fill="#8a4826"/>
+    <rect x="36" y="50" width="146" height="46" rx="23" fill="#9a5530"/>
+    <ellipse cx="108" cy="88" rx="62" ry="7" fill="#b36a3e" opacity=".55"/>
+    <ellipse cx="182" cy="48" rx="25" ry="22" fill="#9a5530"/>
+    <ellipse cx="205" cy="58" rx="17" ry="10.5" fill="#a85d35"/>
+    <circle cx="219" cy="54.5" r="5" fill="#2a1a12"/>
+    <circle cx="190" cy="41" r="3.4" fill="#1a120c"/><circle cx="191.2" cy="39.8" r="1" fill="#fff"/>
+    <path d="M169 36 Q157 44 160 72 Q171 77 177 61 Q180 46 169 36Z" fill="#6e3519"/>
+    <rect x="160" y="62" width="26" height="7" rx="3.5" fill="#1C1917"/>
+    <circle cx="172" cy="75" r="5.5" fill="#C9A25E" stroke="#8a6a2c" stroke-width="1"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3M14 21h1"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3 2.4c1-.2 2-.6 3-.6s2 .4 3 .6a2.5 2.5 0 0 0 3-2.4c0-2.5-3-7-6-7z"/></symbol>
+  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M2 20h2v-3H2zM7 20h2v-6H7zM12 20h2v-9h-2zM17 20h2V8h-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
+</svg>
+
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 30 screens</a><a class="on" href="web.html">Web · 10 screens</a></div></nav>
+<header class="page-head">
+  <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
+  <h1>The Life File, on a bigger screen.</h1>
+  <p>The same web app at desktop width. The phone's bottom tab bar becomes a sidebar, bottom sheets become side drawers and centred dialogs, and lists become tables. Desktop suits the heavier owner tasks (uploading documents, writing the letter, billing) and the internal admin dashboard. Placeholder people and data.</p>
+</header>
+
+<main class="list">
+
+<!-- W1 SIGN IN -->
+<section class="shot"><div class="cap"><div><div class="n">W1</div><h3>Sign in</h3><p>Split layout: a brand panel on the left, a passwordless form on the right. The same options as mobile (Apple, Google, magic link, passkey).</p></div><div class="row"><div class="tags"><b>Owner + carer</b></div><button class="replay" data-t="w1">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w1"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/sign-in</div></div>
+<div class="vp" style="display:grid;grid-template-columns:1fr 1fr">
+  <div style="background:radial-gradient(120% 80% at 30% 20%,#3a2f22 0,#1C1917 60%,#0f0d0c);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+    <div class="logo" style="padding:0;color:#fff"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div>
+    <div class="pop" style="width:240px;height:240px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);box-shadow:0 0 0 10px rgba(201,162,94,.18),0 40px 80px -20px rgba(0,0,0,.8)"><svg viewBox="0 0 230 130" style="width:196px"><use href="#dog"/></svg></div>
+    <div><div class="rise" style="--i:2;font-family:var(--serif);font-size:54px;font-weight:600;line-height:1">Her whole life,<br><em style="color:var(--gold)">in one place.</em></div><div class="rise" style="--i:3;opacity:.7;margin-top:12px;font-size:15px">DG 0001 · Freddie</div></div>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:center;background:var(--bg)">
+    <div style="width:380px">
+      <div class="lt rise" style="--i:1">Welcome back</div><div class="sub rise" style="--i:2;margin:8px 0 26px;font-size:14px">Sign in to your Life Files</div>
+      <button class="btn rise" style="--i:3;width:100%;height:48px;background:#000;color:#fff"><svg viewBox="0 0 24 24" style="width:17px;fill:#fff"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Continue with Apple</button>
+      <button class="btn light rise" style="--i:4;width:100%;height:48px;margin-top:10px">Continue with Google</button>
+      <div class="rise" style="--i:5;display:flex;align-items:center;gap:10px;color:#a8a29e;font-size:12px;margin:18px 0"><span style="flex:1;height:1px;background:var(--border)"></span>or<span style="flex:1;height:1px;background:var(--border)"></span></div>
+      <div class="field rise" style="--i:6"><label>Email</label><div class="in" style="border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.14);height:48px">sam@example.com</div></div>
+      <button class="btn primary rise" style="--i:7;width:100%;height:48px;margin-top:14px">Email me a sign-in link</button>
+      <div class="rise" style="--i:8;text-align:center;margin-top:16px;font-size:14px;font-weight:600;color:var(--accent)">Use a passkey instead</div>
+    </div>
+  </div>
+</div></div></div></section>
+
+<!-- W2 DASHBOARD -->
+<section class="shot"><div class="cap"><div><div class="n">W2</div><h3>Owner dashboard</h3><p>The mobile home screen with more room: dog hero and completeness, what needs attention, Care Circle status and recent activity side by side.</p></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w2">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w2"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/home</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav on"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Tuesday 2 December</div><div class="lt rise" style="--i:1">Good morning, Sam</div></div><div class="row rise" style="--i:1"><div class="search"><svg class="i"><use href="#i-search"/></svg>Search Freddie's Life File</div><button class="btn gold"><svg class="i"><use href="#i-link"/></svg>Share care</button></div></div>
+  <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:18px">
+    <div class="rise" style="--i:2;border-radius:22px;padding:24px;color:#fff;background:linear-gradient(140deg,#2b241d,#1C1917);position:relative;overflow:hidden;display:flex;gap:22px;align-items:center">
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;right:-100px;top:-140px;background:radial-gradient(circle,#a16207aa,transparent 70%)"></div>
+      <div class="pet" style="width:110px;height:110px;border-radius:28px"><svg viewBox="0 0 230 130" style="width:94px"><use href="#dog"/></svg></div>
+      <div style="flex:1;position:relative"><div style="font-family:var(--serif);font-size:42px;font-weight:600;line-height:1">Freddie</div><div style="opacity:.7;font-size:14px;margin-top:4px">Miniature Dachshund · 6 years · Female</div>
+        <div class="row" style="margin-top:14px;gap:8px"><span class="chip gold">DG 0001</span><span class="chip" style="background:rgba(255,255,255,.12);color:#fff">Review due in 12 days</span><span class="chip" style="background:rgba(255,255,255,.12);color:#fff">Tag active</span></div></div>
+      <div style="position:relative;width:120px;height:120px"><svg width="120" height="120" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="50" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="56.5" style="--len:314"/></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><b style="font-size:26px">82%</b><div style="font-size:10px;opacity:.7;letter-spacing:.06em">COMPLETE</div></div></div></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:18px"><div class="h4">Needs attention</div>
+      <div class="row" style="padding:8px 0"><div class="icb"><svg class="i"><use href="#i-clock"/></svg></div><div style="flex:1"><b style="font-size:14px">First 24 is 45% complete</b><div class="sub">Add a second key holder</div></div></div>
+      <div class="row" style="padding:8px 0;border-top:1px solid var(--muted)"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Insurance renews in Feb</b><div class="sub">Upload the new policy</div></div></div>
+      <div class="row" style="padding:8px 0;border-top:1px solid var(--muted)"><div class="icb red"><svg class="i"><use href="#i-users"/></svg></div><div style="flex:1"><b style="font-size:14px">Jordan's access ends Sunday</b><div class="sub">Extend or let it expire</div></div></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
+    <div class="card pop" style="--i:4;padding:16px"><div class="icb"><svg class="i"><use href="#i-book"/></svg></div><b style="display:block;margin-top:12px">Life File</b><div class="sub">6 parts · 82% complete</div></div>
+    <div class="card pop" style="--i:5;padding:16px"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><b style="display:block;margin-top:12px">Evidence</b><div class="sub">9 dated records</div></div>
+    <div class="card pop" style="--i:6;padding:16px"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><b style="display:block;margin-top:12px">Care Circle</b><div class="sub">3 active · 1 expired</div></div>
+    <div class="card pop" style="--i:7;padding:16px"><div class="icb"><svg class="i"><use href="#i-qr"/></svg></div><b style="display:block;margin-top:12px">Tag &amp; finder</b><div class="sub">Last scanned 3 Oct</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+    <div class="card rise" style="--i:8;padding:18px"><div class="h4">Care Circle</div>
+      <div class="row" style="padding:7px 0"><div class="avatar" style="background:#A16207">JR</div><div style="flex:1"><b style="font-size:14px">Jordan Reed</b><div class="sub">Dog sitter · ends Sun 8pm</div></div><div class="bar" style="width:80px"><i style="--p:.7"></i></div></div>
+      <div class="row" style="padding:7px 0"><div class="avatar" style="background:#44403C">MK</div><div style="flex:1"><b style="font-size:14px">Morgan Kaye</b><div class="sub">Sister · First 24 contact</div></div><span class="chip ok">Trusted</span></div>
+    </div>
+    <div class="card rise" style="--i:9;padding:18px"><div class="h4">Recent activity</div>
+      <div class="row" style="padding:7px 0"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:14px">Jordan fed Freddie</b><div class="sub">Breakfast · 7:34am</div></div></div>
+      <div class="row" style="padding:7px 0"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Booster record added</b><div class="sub">Vet-issued · yesterday</div></div></div>
+    </div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W3 LIFE FILE -->
+<section class="shot"><div class="cap"><div><div class="n">W3</div><h3>Life File</h3><p>Master–detail layout: the six parts on the left with progress, the selected part (Everyday life) editable on the right. On a phone these are two separate screens.</p></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w3">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w3"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/life-file/everyday</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main" style="display:grid;grid-template-columns:300px 1fr;gap:22px;padding-right:28px">
+  <div><div class="sub rise">Freddie · DG 0001</div><div class="lt rise" style="--i:1;margin-bottom:18px">Life File</div>
+    <div class="card rise" style="--i:2;padding:6px">
+      <div style="padding:12px;border-radius:12px"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--accent);width:26px">I</b><b style="flex:1;font-size:14px">Who she is</b><span class="sub">100%</span></div><div class="bar anim" style="--i:0;margin:8px 0 0 38px"><i style="--p:1"></i></div></div>
+      <div style="padding:12px;border-radius:12px"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--accent);width:26px">II</b><b style="flex:1;font-size:14px">Story &amp; evidence</b><span class="sub">85%</span></div><div class="bar anim" style="--i:1;margin:8px 0 0 38px"><i style="--p:.85"></i></div></div>
+      <div style="padding:12px;border-radius:12px;background:var(--primary);color:#fff"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--gold);width:26px">III</b><b style="flex:1;font-size:14px">Everyday life</b><span style="font-size:13px;opacity:.7">95%</span></div><div class="bar anim" style="--i:2;margin:8px 0 0 38px;background:rgba(255,255,255,.15)"><i style="--p:.95"></i></div></div>
+      <div style="padding:12px;border-radius:12px"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--accent);width:26px">IV</b><b style="flex:1;font-size:14px">Her people</b><span class="sub">80%</span></div><div class="bar anim" style="--i:3;margin:8px 0 0 38px"><i style="--p:.8"></i></div></div>
+      <div style="padding:12px;border-radius:12px"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--accent);width:26px">V</b><b style="flex:1;font-size:14px">When life changes</b><span class="sub">45%</span></div><div class="bar anim" style="--i:4;margin:8px 0 0 38px"><i style="--p:.45"></i></div></div>
+      <div style="padding:12px;border-radius:12px"><div class="row"><b style="font-family:var(--serif);font-size:20px;color:var(--accent);width:26px">VI</b><b style="flex:1;font-size:14px">Keep it current</b><span class="sub">70%</span></div><div class="bar anim" style="--i:5;margin:8px 0 0 38px"><i style="--p:.7"></i></div></div>
+    </div>
+  </div>
+  <div class="card rise" style="--i:3;padding:24px;overflow:hidden">
+    <div class="row" style="justify-content:space-between;margin-bottom:18px"><div><div class="sub">Part III</div><div style="font-family:var(--serif);font-size:32px;font-weight:600">Everyday life</div></div><div class="row"><span class="sub">Saved 2 min ago</span><button class="btn light">Preview as carer</button></div></div>
+    <div style="display:flex;gap:6px;border-bottom:1px solid var(--border);margin-bottom:18px">
+      <span style="padding:10px 14px;font-weight:600;font-size:14px;border-bottom:2px solid var(--accent)">Feeding</span><span style="padding:10px 14px;font-size:14px;color:var(--muted-fg)">Walks</span><span style="padding:10px 14px;font-size:14px;color:var(--muted-fg)">Medication</span><span style="padding:10px 14px;font-size:14px;color:var(--muted-fg)">Allergies</span><span style="padding:10px 14px;font-size:14px;color:var(--muted-fg)">Behaviour</span><span style="padding:10px 14px;font-size:14px;color:var(--muted-fg)">Bedtime</span>
+    </div>
+    <table><thead><tr><th>Time</th><th>Meal</th><th>Amount</th><th>Notes</th><th>Shown to carers</th></tr></thead><tbody>
+      <tr><td><b>07:30</b></td><td>Breakfast</td><td>40g kibble</td><td class="sub">Add a splash of warm water</td><td><div class="sw on"></div></td></tr>
+      <tr><td><b>13:00</b></td><td>Chew</td><td>1 dental stick</td><td class="sub">Chicken-free only</td><td><div class="sw on"></div></td></tr>
+      <tr><td><b>18:00</b></td><td>Dinner</td><td>40g kibble</td><td class="sub">Apoquel hidden in cheese</td><td><div class="sw on"></div></td></tr>
+    </tbody></table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
+      <div class="field"><label>Food brand</label><div class="in">Small-breed adult, salmon &amp; rice</div></div>
+      <div class="field"><label>Where it's kept</label><div class="in">Kitchen, left cupboard</div></div>
+    </div>
+    <div style="margin-top:16px;padding:14px;border-radius:14px;background:#FEF2F2;color:#991B1B;font-size:14px;display:flex;gap:10px;align-items:center"><svg class="i"><use href="#i-alert"/></svg><b>Allergic to chicken.</b> This warning is pinned to the top of every carer view.</div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W4 STORY & EVIDENCE + UPLOAD -->
+<section class="shot"><div class="cap"><div><div class="n">W4</div><h3>Story &amp; evidence with upload</h3><p>Timeline on the left and a document library on the right. Dragging files onto the page opens a centred upload dialog where the owner labels type and source.</p></div><div class="row"><div class="tags"><b>Owner</b><b>Drag &amp; drop · dialog</b></div><button class="replay" data-t="w4">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w4"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/evidence</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav on"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub">Part II</div><div class="lt">Story &amp; evidence</div></div><button class="btn primary"><svg class="i"><use href="#i-plus"/></svg>Add record</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card" style="padding:20px"><div class="h4">Timeline</div>
+      <div style="position:relative;padding-left:26px"><div style="position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--border))"></div>
+        <div style="margin-bottom:16px;position:relative"><span style="position:absolute;left:-24px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)"></span><div style="font-size:11.5px;font-weight:700;color:var(--accent)">1 DEC 2026</div><b style="font-size:14px">Annual booster</b> <span class="chip ok">Vet-issued</span></div>
+        <div style="margin-bottom:16px;position:relative"><span style="position:absolute;left:-24px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)"></span><div style="font-size:11.5px;font-weight:700;color:var(--accent)">3 FEB 2026</div><b style="font-size:14px">Insurance renewed</b> <span class="chip">Owner upload</span></div>
+        <div style="margin-bottom:16px;position:relative"><span style="position:absolute;left:-24px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)"></span><div style="font-size:11.5px;font-weight:700;color:var(--accent)">2 APR 2020</div><b style="font-size:14px">Microchip registered</b> <span class="chip gold">Database certificate</span></div>
+        <div style="position:relative"><span style="position:absolute;left:-24px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent)"></span><div style="font-size:11.5px;font-weight:700;color:var(--accent)">14 MAR 2020</div><b style="font-size:14px">Collected from breeder, Surrey</b> <span class="chip">Owner upload</span></div>
+      </div></div>
+    <div class="card" style="padding:20px"><div class="h4">Documents · 9</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="height:80px;border-radius:8px;background:var(--paper);display:grid;place-items:center;color:var(--accent)"><svg class="i" style="width:28px;height:28px"><use href="#i-file"/></svg></div><b style="font-size:12.5px;display:block;margin-top:8px">Vaccination card</b><span class="sub" style="font-size:11px">Vet · 1 Dec 2026</span></div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="height:80px;border-radius:8px;background:var(--paper);display:grid;place-items:center;color:var(--accent)"><svg class="i" style="width:28px;height:28px"><use href="#i-file"/></svg></div><b style="font-size:12.5px;display:block;margin-top:8px">Insurance policy</b><span class="sub" style="font-size:11px">Owner · Feb 2026</span></div>
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div style="height:80px;border-radius:8px;background:var(--paper);display:grid;place-items:center;color:var(--accent)"><svg class="i" style="width:28px;height:28px"><use href="#i-file"/></svg></div><b style="font-size:12.5px;display:block;margin-top:8px">Chip certificate</b><span class="sub" style="font-size:11px">Database · 2020</span></div>
+      </div></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="modal">
+    <div class="row" style="justify-content:space-between"><b style="font-size:18px">Upload documents</b><span class="sub">2 files</span></div>
+    <div style="margin-top:16px;height:120px;border-radius:16px;border:2px dashed #d6b77c;background:repeating-linear-gradient(90deg,#fbf6ee 0 20px,#f8f0e2 20px 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--accent)" class="dz"><svg class="i" style="width:28px;height:28px"><use href="#i-file"/></svg><b style="font-size:14px">Drop files here</b><span class="sub">PDF, JPG or PNG · up to 20 MB</span></div>
+    <div class="row" style="margin-top:16px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">vaccination-card-2026.jpg</b><div class="bar anim" style="margin-top:6px"><i style="--p:1"></i></div></div><span class="chip ok">Done</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+      <div class="field"><label>Type</label><div class="pills"><span class="on">Vaccination</span><span>Insurance</span><span>Other</span></div></div>
+      <div class="field"><label>Where it came from</label><div class="pills"><span class="on">Vet-issued</span><span>Owner</span></div></div>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn light">Cancel</button><button class="btn primary">Save to timeline</button></div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W5 CARE CIRCLE + DRAWER -->
+<section class="shot"><div class="cap"><div><div class="n">W5</div><h3>Care Circle &amp; share drawer</h3><p>Everyone with access in one table (what they see, expiry, last seen), plus an audit log. "Share care" opens a side drawer, the desktop equivalent of the mobile bottom sheet.</p></div><div class="row"><div class="tags"><b>Owner</b><b>Drawer · toggles</b></div><button class="replay" data-t="w5">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w5"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/care-circle</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav on"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub">Who can see Freddie</div><div class="lt">Care Circle</div></div><button class="btn gold"><svg class="i"><use href="#i-plus"/></svg>Share care</button></div>
+  <div class="card" style="overflow:hidden"><table><thead><tr><th>Person</th><th>Can see</th><th>Access ends</th><th>Last seen</th><th></th></tr></thead><tbody>
+    <tr><td><div class="row"><div class="avatar" style="background:#A16207">JR</div><div><b>Jordan Reed</b><div class="sub">Dog sitter</div></div></div></td><td><span class="chip">Everyday</span> <span class="chip">Meds</span> <span class="chip">Vet</span></td><td><b>Sun 7 Dec, 8pm</b><div class="bar" style="width:100px;margin-top:6px"><i style="--p:.7"></i></div></td><td class="sub">Today, 9:02am</td><td><button class="btn danger" style="height:34px">Revoke</button></td></tr>
+    <tr><td><div class="row"><div class="avatar" style="background:#44403C">MK</div><div><b>Morgan Kaye</b><div class="sub">Sister · First 24</div></div></div></td><td><span class="chip">Everything</span></td><td><span class="chip ok">Ongoing</span></td><td class="sub">28 Nov</td><td><button class="btn light" style="height:34px">Edit</button></td></tr>
+    <tr><td><div class="row"><div class="avatar" style="background:#78716C">AT</div><div><b>Alex Turner</b><div class="sub">Dog walker</div></div></div></td><td><span class="chip">Everyday</span> <span class="chip">Walks</span></td><td><b>31 Dec</b></td><td class="sub">2 Dec</td><td><button class="btn danger" style="height:34px">Revoke</button></td></tr>
+    <tr style="opacity:.55"><td><div class="row"><div class="avatar" style="background:#D6D3D1;color:#57534E">PL</div><div><b>Priya Lal</b><div class="sub">Weekend stay</div></div></div></td><td><span class="chip">Everyday</span></td><td><span class="chip">Expired 23 Nov</span></td><td class="sub">23 Nov</td><td></td></tr>
+  </tbody></table></div>
+  <div class="card" style="padding:18px;margin-top:18px;width:58%"><div class="h4">Audit log</div><div class="sub" style="line-height:2">Invite sent to Jordan · 2 min ago<br>Morgan viewed First 24 · 28 Nov<br>Priya's access expired automatically · 23 Nov</div></div>
+  <div class="scrim"></div>
+  <div class="drawer">
+    <div class="row" style="justify-content:space-between"><b style="font-size:18px">Share care</b><span class="sub">Esc to close</span></div>
+    <div class="field" style="margin-top:18px"><label>Carer's email</label><div class="in">jordan@example.com</div></div>
+    <div class="h4" style="margin-top:20px">What they can see</div>
+    <div class="card" style="padding:4px 14px">
+      <div class="row" style="height:52px"><span style="flex:1;font-size:14px">Everyday guide</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Medication &amp; allergies</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Vet &amp; emergency contacts</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Story &amp; documents</span><div class="sw"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Future care wishes</span><div class="sw"></div></div>
+    </div>
+    <div class="h4" style="margin-top:20px">Access ends</div>
+    <div class="pills"><span>Weekend</span><span class="on">1 week</span><span>2 weeks</span><span>Custom date</span></div>
+    <div class="sub" style="margin-top:8px">Until Tuesday 9 Dec, 8pm · revoke any time</div>
+    <button class="btn primary" style="width:100%;height:48px;margin-top:22px"><svg class="i"><use href="#i-lock"/></svg>Send secure invite</button>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W6 CARER VIEW (WEB) -->
+<section class="shot"><div class="cap"><div><div class="n">W6</div><h3>Carer view on desktop</h3><p>No sidebar and no menus: carers get a focused, read-only page. Today's tasks on the left; allergies, emergency actions and the First 24 plan always visible on the right.</p></div><div class="row"><div class="tags"><b>Carer</b></div><button class="replay" data-t="w6">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w6"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/care/freddie</div></div>
+<div class="vp" style="background:#F3EFE9;padding:28px 48px">
+  <div class="row rise" style="justify-content:space-between"><div class="logo" style="padding:0"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row"><span class="sub">Shared with Jordan by Sam · until Sun 7 Dec, 8pm</span><div class="avatar" style="background:#A16207">JR</div></div></div>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:22px;margin-top:24px">
+    <div>
+      <div class="rise" style="--i:1;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(135deg,#1C1917,#3b2f22);display:flex;gap:18px;align-items:center"><div class="pet" style="width:84px;height:84px;border-radius:22px"><svg viewBox="0 0 230 130" style="width:72px"><use href="#dog"/></svg></div><div><div style="opacity:.7;font-size:13px">You're caring for</div><div style="font-family:var(--serif);font-size:40px;font-weight:600;line-height:1">Freddie</div><div style="opacity:.7;font-size:13px;margin-top:4px">Mini Dachshund · 6 yrs · nervous of bikes</div></div></div>
+      <div class="card rise" style="--i:2;margin-top:18px;padding:6px 20px">
+        <div class="row" style="height:64px"><b style="width:56px;color:var(--muted-fg);font-size:13px">07:30</b><div style="flex:1"><b style="font-size:15px">Breakfast</b><div class="sub">40g kibble + warm water</div></div><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Done 7:34</span></div>
+        <div class="row" style="height:64px;border-top:1px solid var(--muted)"><b style="width:56px;color:var(--muted-fg);font-size:13px">08:00</b><div style="flex:1"><b style="font-size:15px">Morning walk</b><div class="sub">25 min · avoid the canal path</div></div><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-check"/></svg>Done 8:14</span></div>
+        <div class="row" style="height:64px;border-top:1px solid var(--muted)"><b style="width:56px;color:var(--muted-fg);font-size:13px">18:00</b><div style="flex:1"><b style="font-size:15px">Dinner + Apoquel</b><div class="sub">One tablet hidden in cheese</div></div><button class="btn light" style="height:36px">Mark done</button></div>
+        <div class="row" style="height:64px;border-top:1px solid var(--muted)"><b style="width:56px;color:var(--muted-fg);font-size:13px">22:00</b><div style="flex:1"><b style="font-size:15px">Last wee, then crate</b><div class="sub">Leave the radio on low</div></div><button class="btn light" style="height:36px">Mark done</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="rise" style="--i:3;padding:18px;border-radius:18px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B"><div class="row"><svg class="i"><use href="#i-alert"/></svg><b style="font-size:16px">Allergic to chicken</b></div><div style="font-size:13.5px;margin-top:6px">No treats from strangers. Check labels on any chew.</div></div>
+      <div class="card rise" style="--i:4;margin-top:14px;padding:18px"><div class="h4">In an emergency</div>
+        <button class="btn" style="width:100%;height:48px;background:var(--danger);color:#fff"><svg class="i"><use href="#i-phone"/></svg>Emergency vet · 020 7946 0999</button>
+        <button class="btn light" style="width:100%;height:44px;margin-top:8px">Call Sam · 07700 900456</button>
+        <button class="btn light" style="width:100%;height:44px;margin-top:8px">Call Morgan (backup)</button>
+      </div>
+      <div class="card rise" style="--i:5;margin-top:14px;padding:16px;display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#fff,#fbf6ee)"><div class="icb"><svg class="i"><use href="#i-clock"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Can't reach Sam?</b><div class="sub">Open the First 24 plan</div></div></div>
+    </div>
+  </div>
+</div></div></div></section>
+
+<!-- W7 LETTER / FUTURE WISHES EDITOR -->
+<section class="shot"><div class="cap"><div><div class="n">W7</div><h3>Personal letter &amp; future wishes</h3><p>Long-form writing is much easier at a desk. A calm document editor with an outline of the "When life changes" sections, and gentle prompts to help owners start.</p></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w7">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w7"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/when-life-changes/letter</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main" style="display:grid;grid-template-columns:220px 1fr 240px;gap:24px">
+  <div class="rise"><div class="sub">Part V</div><div style="font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.05;margin-bottom:18px">When life changes</div>
+    <div class="nav">First 24 plan<span class="count">45%</span></div><div class="nav on">Personal letter</div><div class="nav">Future care wishes</div><div class="nav">Who takes her</div><div class="nav">Costs &amp; funds</div></div>
+  <div class="rise" style="--i:1;background:#fffdf8;border:1px solid #efe6d6;border-radius:18px;padding:40px 56px;font-family:var(--serif);font-size:22px;line-height:1.55;color:#2a2420;box-shadow:0 20px 40px -24px rgba(28,25,23,.35);overflow:hidden">
+    <div style="font-family:var(--sans);font-size:13px;color:var(--muted-fg);margin-bottom:16px;display:flex;gap:16px;border-bottom:1px solid #f0e8da;padding-bottom:12px"><b>B</b><i>I</i><span>Heading</span><span>Quote</span><span style="margin-left:auto">Saved · 1 min ago</span></div>
+    <div style="font-family:var(--sans);font-size:13px;color:var(--muted-fg)">To whoever is caring for Freddie</div>
+    <p style="margin-top:14px">Dear friend,</p>
+    <p style="margin-top:14px">Thank you for looking after my girl. She'll pretend to be brave, but she's shy at first. Sit on the floor and let her come to you, and she'll be in your lap within the hour.</p>
+    <p style="margin-top:14px">She loves the squeaky fox more than anything, hates the hoover, and will tell you it's dinner time at four o'clock. It isn't.</p>
+  </div>
+  <div class="rise" style="--i:2"><div class="card" style="padding:16px"><div class="h4">Prompts</div><div class="sub" style="line-height:1.6">· What calms her when she's scared?<br>· Her favourite walk and why<br>· Little routines she'd miss<br>· What you hope her next home is like</div></div>
+    <div class="card" style="padding:16px;margin-top:14px"><div class="h4">Who can read this</div><div class="row" style="font-size:13.5px"><div class="avatar" style="width:28px;height:28px;font-size:11px;background:#44403C">MK</div>Morgan (First 24)</div><div class="sub" style="margin-top:8px">Not shared with sitters.</div></div></div>
+</div></div></div></div></div></section>
+
+<!-- W8 TAG & FINDER SETTINGS -->
+<section class="shot"><div class="cap"><div><div class="n">W8</div><h3>Tag &amp; finder settings with live preview</h3><p>Settings on the left, and a live phone preview of the public found-dog page on the right that updates as switches change. Owners see exactly what a stranger will see.</p></div><div class="row"><div class="tags"><b>Owner</b><b>Live preview</b></div><button class="replay" data-t="w8">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w8"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/tag</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav on"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main" style="display:grid;grid-template-columns:1fr 340px;gap:28px">
+  <div><div class="lt rise" style="margin-bottom:18px">Tag &amp; finder</div>
+    <div class="rise" style="--i:1;border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,#7f1d1d,#b91c1c);display:flex;align-items:center"><div style="flex:1"><b style="font-size:17px">Lost mode</b><div style="opacity:.85;font-size:13px">Adds a "Freddie is missing" banner and alerts you on every scan</div></div><div class="sw" id="w8lost"></div></div>
+    <div class="card rise" style="--i:2;margin-top:16px;padding:4px 18px">
+      <div class="row" style="height:52px"><span style="flex:1;font-size:14px">Name &amp; photo</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Health notes</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Temperament</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">My first name</span><div class="sw"></div></div>
+      <div class="row" style="height:52px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Approximate area</span><div class="sw"></div></div>
+    </div>
+    <div class="rise" style="--i:3;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div class="card" style="padding:16px"><div class="h4">Contact method</div><div class="pills"><span class="on">Relayed call</span><span class="on">Message</span><span>Show number</span></div></div>
+      <div class="card" style="padding:16px"><div class="h4">Physical tag</div><div class="row"><div class="icb"><svg class="i"><use href="#i-qr"/></svg></div><div style="flex:1"><b style="font-size:14px">DG 0001 · active</b><div class="sub">Last scanned 3 Oct</div></div><button class="btn light" style="height:34px">Replace</button></div></div>
+    </div>
+  </div>
+  <div class="rise" style="--i:2"><div class="sub" style="text-align:center;margin-bottom:10px">Live preview</div>
+    <div style="width:300px;height:620px;margin:0 auto;border-radius:44px;background:#0b0b0b;padding:9px;box-shadow:0 30px 60px -24px rgba(28,25,23,.5)">
+      <div style="height:100%;border-radius:36px;overflow:hidden;background:#111;position:relative">
+        <div id="w8banner" style="position:absolute;top:0;left:0;right:0;z-index:3;background:var(--danger);color:#fff;text-align:center;font-weight:700;font-size:12px;padding:34px 0 8px;transform:translateY(-100%);transition:transform .7s var(--spring)">FREDDIE IS MISSING · PLEASE HELP</div>
+        <div style="height:300px;background:radial-gradient(120% 90% at 50% 10%,#4a3a26,#1C1917 60%,#111);text-align:center;color:#fff;padding-top:56px">
+          <div style="width:100px;height:100px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);display:grid;place-items:center"><svg viewBox="0 0 230 130" style="width:82px"><use href="#dog"/></svg></div>
+          <div style="font-family:var(--serif);font-size:28px;font-weight:600;margin-top:12px">You've found Freddie</div><div style="font-size:12px;opacity:.7;margin:4px 20px 0">Friendly but nervous. Please keep her on a lead.</div></div>
+        <div style="background:var(--bg);border-radius:22px;margin:-20px 10px 0;padding:12px;position:relative">
+          <button class="btn gold" style="width:100%;height:42px">Contact owner</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:11px"><div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px"><span class="sub" style="font-size:10px">Health</span><br><b>Allergic to chicken</b></div><div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px"><span class="sub" style="font-size:10px">Temperament</span><br><b>Shy with bikes</b></div></div>
+        </div>
+      </div></div></div>
+</div></div></div></div></div></section>
+
+<!-- W9 ACCOUNT: BILLING, SECURITY, DATA -->
+<section class="shot"><div class="cap"><div><div class="n">W9</div><h3>Account: membership, security &amp; data</h3><p>Everything account-related on one page: the Dogument Live membership, Stripe-managed billing, signed-in devices, and the GDPR export and delete controls.</p></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w9">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w9"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/settings</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav on"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="lt rise" style="margin-bottom:20px">Account</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="rise" style="--i:1;border-radius:22px;padding:22px;background:linear-gradient(110deg,#d9b56f 0%,#f3dfae 25%,#c9a25e 50%,#f3dfae 75%,#d9b56f 100%);background-size:200% 100%;animation:shine 6s linear infinite;color:#1C1917">
+      <div class="row" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:30px">Dogument Live</b><svg class="i" style="width:28px;height:28px"><use href="#i-paw"/></svg></div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.12em">FOUNDING MEMBER</div>
+      <div class="row" style="justify-content:space-between;margin-top:34px;font-size:14px"><span>Renews 2 Dec 2027</span><b>£— / year (pilot TBC)</b></div>
+    </div>
+    <div class="card rise" style="--i:2;padding:18px"><div class="h4">Billing · managed by Stripe</div>
+      <div class="row" style="padding:8px 0"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Visa ending 4242</b><div class="sub">Expires 08/28</div></div><button class="btn light" style="height:34px">Update</button></div>
+      <div class="row" style="padding:8px 0;border-top:1px solid var(--muted)"><div class="icb grey"><svg class="i"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Invoice · 2 Dec 2026</b><div class="sub">Paid</div></div><button class="btn light" style="height:34px">PDF</button></div>
+      <div style="margin-top:10px;color:var(--danger);font-weight:600;font-size:14px">Cancel membership</div></div>
+    <div class="card rise" style="--i:3;padding:18px"><div class="h4">Security</div>
+      <div class="row" style="height:46px"><span style="flex:1;font-size:14px">Two-step verification</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:46px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">iPhone 16 · London</span><span class="chip ok">This device</span></div>
+      <div class="row" style="height:46px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">MacBook · Safari</span><span class="sub">2 hours ago</span></div>
+      <div class="row" style="height:46px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px;color:var(--danger);font-weight:600">Sign out everywhere</span></div></div>
+    <div class="card rise" style="--i:4;padding:18px"><div class="h4">Your data</div>
+      <div class="row"><div style="flex:1"><b style="font-size:14px">Export everything</b><div class="sub">Life File, documents and photos as a ZIP</div></div><button class="btn light">Export</button></div>
+      <div style="margin-top:16px;padding:14px;border-radius:14px;border:1px solid #FECACA;background:#FFFBFB"><div class="row"><div style="flex:1"><b style="font-size:14px;color:var(--danger)">Delete account</b><div class="sub">Ends all access, deletes files; backups expire within 35 days</div></div><button class="btn danger">Delete…</button></div></div></div>
+  </div>
+</div></div></div></div></div></section>
+
+<!-- W10 ADMIN -->
+<section class="shot"><div class="cap"><div><div class="n">W10</div><h3>Admin dashboard</h3><p>Internal, desktop only. Pilot health at a glance, tag and Life Book orders to fulfil, support lookup, and a security audit trail. Admins see metadata, not owners' private documents (least privilege).</p></div><div class="row"><div class="tags"><b>Internal team</b><b>Chart draw</b></div><button class="replay" data-t="w10">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w10"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>admin.dogument.co.uk</div></div>
+<div class="vp"><div class="app" style="grid-template-columns:220px 1fr">
+  <div class="side" style="background:var(--primary);border:0;color:#fff">
+    <div class="logo" style="color:#fff"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Admin</div>
+    <div class="nav on" style="background:rgba(255,255,255,.1)"><svg class="i"><use href="#i-home"/></svg>Overview</div>
+    <div class="nav" style="color:#d6d3d1"><svg class="i"><use href="#i-users"/></svg>Members</div>
+    <div class="nav" style="color:#d6d3d1"><svg class="i"><use href="#i-tag"/></svg>Orders<span class="count">7</span></div>
+    <div class="nav" style="color:#d6d3d1"><svg class="i"><use href="#i-alert"/></svg>Support<span class="count">2</span></div>
+    <div class="nav" style="color:#d6d3d1"><svg class="i"><use href="#i-shield"/></svg>Audit &amp; security</div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div><div class="sub">UK founding pilot</div><div class="lt">Overview</div></div><div class="search"><svg class="i"><use href="#i-search"/></svg>Find member or DG number</div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div class="card pop" style="--i:1;padding:16px"><div class="sub">Active owners</div><div style="font-family:var(--serif);font-size:38px;font-weight:600"><span data-count="18">0</span></div><span class="chip ok">+4 this week</span></div>
+      <div class="card pop" style="--i:2;padding:16px"><div class="sub">Dogs registered</div><div style="font-family:var(--serif);font-size:38px;font-weight:600"><span data-count="23">0</span></div><span class="chip">1.3 per owner</span></div>
+      <div class="card pop" style="--i:3;padding:16px"><div class="sub">Carer invites accepted</div><div style="font-family:var(--serif);font-size:38px;font-weight:600"><span data-count="31">0</span></div><span class="chip ok">86% accept rate</span></div>
+      <div class="card pop" style="--i:4;padding:16px"><div class="sub">Avg Life File complete</div><div style="font-family:var(--serif);font-size:38px;font-weight:600"><span data-count="64">0</span>%</div><span class="chip gold">Goal 75%</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:18px">
+      <div class="card rise" style="--i:5;padding:18px"><div class="h4">Weekly active owners</div>
+        <svg viewBox="0 0 520 170" style="width:100%"><g stroke="#EEEAE4"><line x1="0" y1="40" x2="520" y2="40"/><line x1="0" y1="90" x2="520" y2="90"/><line x1="0" y1="140" x2="520" y2="140"/></g>
+          <path d="M10 140 L90 128 L170 118 L250 100 L330 92 L410 70 L510 48 L510 150 L10 150Z" fill="#F4E9D3" opacity=".7"/>
+          <path class="line" d="M10 140 L90 128 L170 118 L250 100 L330 92 L410 70 L510 48" fill="none" stroke="#A16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="560" style="--len:560"/>
+          <g font-size="11" fill="#78716C"><text x="4" y="166">Wk 1</text><text x="166" y="166">Wk 3</text><text x="326" y="166">Wk 5</text><text x="486" y="166">Wk 7</text></g></svg></div>
+      <div class="card rise" style="--i:6;padding:18px"><div class="h4">Security events</div><div class="sub" style="line-height:2.05">
+        <div class="row" style="gap:8px"><span class="chip ok">OK</span>Access revoked by owner · DG 0001</div>
+        <div class="row" style="gap:8px"><span class="chip gold">Watch</span>5 failed sign-ins · rate limited</div>
+        <div class="row" style="gap:8px"><span class="chip ok">OK</span>Nightly backup verified · 02:00</div>
+        <div class="row" style="gap:8px"><span class="chip ok">OK</span>Finder page scans · 12 today</div></div></div>
+    </div>
+    <div class="card rise" style="--i:7;margin-top:18px;overflow:hidden"><table><thead><tr><th>Order</th><th>Owner</th><th>Item</th><th>Status</th><th>Placed</th></tr></thead><tbody>
+      <tr><td><b>#1042</b></td><td>S. Carter · DG 0001</td><td>Replacement tag</td><td><span class="chip gold">To print</span></td><td class="sub">Today</td></tr>
+      <tr><td><b>#1041</b></td><td>R. Okafor · DG 0019</td><td>Life Book · forest linen</td><td><span class="chip">With printer</span></td><td class="sub">Yesterday</td></tr>
+      <tr><td><b>#1040</b></td><td>L. Hughes · DG 0022</td><td>ID card + tag</td><td><span class="chip ok">Dispatched</span></td><td class="sub">29 Nov</td></tr>
+    </tbody></table></div>
+  </div>
+</div></div></div></div></section>
+
+</main>
+<footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Web layouts of the same responsive app. Placeholder people and data. Motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
+
+<style>
+@keyframes shine{to{background-position:200% 0}}
+.play .ring{animation:draw 1.8s var(--spring) both .6s}
+.play .line{animation:draw 1.8s var(--soft) both .7s}
+.play .dz{animation:dash 1.2s linear infinite}
+</style>
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const timers = {};
+const later = (id, fn, ms) => (timers[id] ||= []).push(setTimeout(fn, RM ? 0 : ms));
+// scale each 1280px browser to its container
+function fit(){ document.querySelectorAll('.bw').forEach(w => { w.firstElementChild.style.transform = `scale(${w.clientWidth/1280})`; }); }
+addEventListener('resize', fit); fit();
+function play(id){
+  const el = document.getElementById(id); (timers[id]||[]).forEach(clearTimeout); timers[id] = [];
+  el.classList.remove('play'); void el.offsetWidth; el.classList.add('play');
+  const sws = [...el.querySelectorAll('.sw[data-on]')]; sws.forEach(s => s.classList.remove('on'));
+  sws.forEach((s,i) => later(id, () => s.classList.add('on'), 1100 + i*240));
+  el.querySelectorAll('[data-count]').forEach(c => { const n=+c.dataset.count; c.textContent=0; for(let k=1;k<=20;k++) later(id, () => c.textContent = Math.round(n*k/20), 400 + k*60); });
+  if (id === 'w8'){ const l=document.getElementById('w8lost'), b=document.getElementById('w8banner'); l.classList.remove('on'); b.style.transform='translateY(-100%)';
+    later(id, () => { l.classList.add('on'); b.style.transform='none'; }, 2600); }
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.seen){ e.target.dataset.seen=1; play(e.target.id); } }), {threshold:.3});
+document.querySelectorAll('.browser').forEach(b => io.observe(b));
+document.querySelectorAll('.replay').forEach(b => b.addEventListener('click', () => play(b.dataset.t)));
+</script>
+</body>
+</html>
