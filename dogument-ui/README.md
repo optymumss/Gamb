@@ -5,8 +5,8 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `mobile.html` | 30 mobile screens (8 core, 12 required for MVP, 10 good to have) |
-| `web.html` | 10 desktop screens, including the admin dashboard |
+| `mobile.html` | 40 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner) |
+| `web.html` | 19 desktop screens: core product, admin, investor and partner views |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -28,6 +28,21 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, good to have:** Dogs & household · Care log · Annual review · Life Book preview & order · Wallet ID card · Notifications · Health & weight · Personal letter · Handover summary · Nose-scan identity
 
-**Web:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
+**Mobile, AI features:** Smart document import · Voice interview onboarding · Ask about Freddie (carer assistant) · Gap check · Care log summary · Drafting help · Translated carer view · Lost-mode poster · AI transparency & controls
 
-All people, numbers, prices and contact details are placeholders.
+**Mobile, partners:** Breeder handover (new owner accepts)
+
+**Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
+
+**Web, investor & VC:** Pilot metrics (funnel, cohorts) · Growth loop · Research insights · Unit economics model (interactive sliders) · Trust centre · Data room index
+
+**Web, partners & B2B:** Breeder & rescue portal · Dogument for Business · Partner insights (opt-in, aggregated)
+
+## AI principles
+
+- Answers come only from the owner's own Life File, limited to what the viewer is allowed to see, and always cite the section.
+- No medical advice. The assistant points carers to the vet or the owner instead.
+- Every AI feature is opt-in, with a no-training commitment from the provider and an activity log.
+- AI drafts are always reviewed and accepted by the owner. Nothing is published automatically.
+
+All people, numbers, prices and contact details are placeholders. Investor metrics are illustrative and should be replaced with real pilot data.

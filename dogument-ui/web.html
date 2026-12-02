@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Web UI concept (10 screens)</title>
+<title>Dogument — Web UI concept (19 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -110,6 +110,53 @@ tr:last-child td{border-bottom:0}
 .play .drawer{animation:drawer .9s var(--spring) both .55s}
 .modal{position:absolute;left:50%;top:50%;width:560px;margin-left:-280px;margin-top:-250px;background:var(--bg);border-radius:22px;z-index:30;padding:24px;box-shadow:0 40px 80px -20px rgba(0,0,0,.45)}
 .play .modal{animation:modal .8s var(--spring) both .55s}
+.grp{border-top:1px solid var(--border);padding-top:30px}
+.grp h2{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1}
+.grp p{color:var(--muted-fg);font-size:14.5px;margin-top:6px;max-width:820px;line-height:1.5}
+.big{font-family:var(--serif);font-size:38px;font-weight:600;line-height:1.05;margin:4px 0 6px}
+.fun{display:grid;grid-template-columns:140px 1fr 44px;align-items:center;gap:12px;font-size:13.5px;margin:9px 0}
+.fun b{text-align:right}
+.fun .bar{height:12px;border-radius:6px}
+.coh{display:grid;grid-template-columns:70px repeat(8,1fr);gap:4px;font-size:11px}
+.coh div{height:30px;border-radius:6px;display:grid;place-items:center;font-weight:600}
+.coh .h{background:none;color:var(--muted-fg);height:20px}
+.play .coh .c{animation:pop .6s var(--spring) both;animation-delay:calc(var(--d)*25ms + 500ms)}
+.theme{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;font-size:14px;box-shadow:0 8px 24px -16px rgba(28,25,23,.2)}
+.theme b{font-size:14.5px;line-height:1.25}
+.q{font-family:var(--serif);font-size:16px;line-height:1.35;color:#2a2420;padding:8px 10px;border-left:3px solid var(--gold);background:var(--paper);border-radius:0 8px 8px 0;margin-top:8px}
+.ai-w{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;color:#6b4307;background:var(--accent-soft);border:1px solid #ecd9b2}
+.ai-w svg{width:13px;height:13px}
+.sl{margin:16px 0 4px;font-size:14px}
+.sl input{width:100%;margin-top:10px;accent-color:var(--accent);height:28px;cursor:pointer}
+.stack{display:flex;height:46px;border-radius:12px;overflow:hidden}
+.stack div{display:flex;align-items:center;padding:0 12px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;transition:flex-grow .6s var(--spring)}
+.stack #segP{color:#1C1917}
+.sens{display:grid;grid-template-columns:90px repeat(5,1fr);gap:4px;font-size:12px}
+.sens div{height:30px;border-radius:6px;display:grid;place-items:center;font-weight:600}
+.sens .h{color:var(--muted-fg);background:none}
+.ck{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:7px 0}
+.ck .cb{width:20px;height:20px;border-radius:6px;border:2px solid #D6D3D1;flex:none;position:relative}
+.ck .cb.on{background:var(--ok);border-color:var(--ok)}
+.ck .cb.on::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dr{font-size:13px;color:var(--muted-fg);line-height:1.9;margin-top:10px}
+.pup{padding:10px;font-size:13px;display:flex;flex-direction:column}
+.pup .pet{margin-bottom:8px}
+.pup b{font-size:14.5px}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6)}
+.play .dot-live{animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.score2{position:relative;width:120px;height:120px;flex:none}
+.score2 b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:32px}
+.breeds{display:flex;height:48px;border-radius:12px;overflow:hidden;gap:2px}
+.breeds div{width:var(--w);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;transform-origin:left}
+.play .breeds div{animation:grow 1.2s var(--spring) both .6s}
+.note-w{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFFBEB;border:1px solid #fde68a;font-size:13px;color:#78350f}
+.flow{stroke-dasharray:10 8}
+.play .flow{animation:flowdash 1.2s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-36}}
+.node{transform-box:fill-box;transform-origin:center}
+.play .node{animation:pop .8s var(--spring) both;animation-delay:calc(var(--i)*120ms + 200ms)}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -132,6 +179,7 @@ tr:last-child td{border-bottom:0}
     <rect x="160" y="62" width="26" height="7" rx="3.5" fill="#1C1917"/>
     <circle cx="172" cy="75" r="5.5" fill="#C9A25E" stroke="#8a6a2c" stroke-width="1"/>
   </symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
@@ -160,14 +208,15 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
 </svg>
 
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 30 screens</a><a class="on" href="web.html">Web · 10 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 40 screens</a><a class="on" href="web.html">Web · 19 screens</a></div></nav>
 <header class="page-head">
   <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
   <h1>The Life File, on a bigger screen.</h1>
-  <p>The same web app at desktop width. The phone's bottom tab bar becomes a sidebar, bottom sheets become side drawers and centred dialogs, and lists become tables. Desktop suits the heavier owner tasks (uploading documents, writing the letter, billing) and the internal admin dashboard. Placeholder people and data.</p>
+  <p>The same web app at desktop width. The phone's bottom tab bar becomes a sidebar, bottom sheets become side drawers and centred dialogs, and lists become tables. Desktop suits the heavier owner tasks (uploading documents, writing the letter, billing), the internal admin dashboard, investor views and partner portals. Placeholder people and data.</p>
 </header>
 
 <main class="list">
+<div class="grp" style="border-top:0;padding-top:0"><h2>Owners, carers &amp; admin</h2><p>W1–W10: the core product at desktop width.</p></div>
 
 <!-- W1 SIGN IN -->
 <section class="shot"><div class="cap"><div><div class="n">W1</div><h3>Sign in</h3><p>Split layout: a brand panel on the left, a passwordless form on the right. The same options as mobile (Apple, Google, magic link, passkey).</p></div><div class="row"><div class="tags"><b>Owner + carer</b></div><button class="replay" data-t="w1">↻ Replay</button></div></div>
@@ -466,6 +515,244 @@ tr:last-child td{border-bottom:0}
   </div>
 </div></div></div></div></section>
 
+
+<div class="grp"><h2>Investor &amp; VC</h2><p>W11–W16 tell the story investors look for: people engage, stay and bring others, the economics can work, and the company is built to be diligence-ready. <b>All numbers are illustrative placeholders, to be replaced with real pilot data.</b></p></div>
+
+<!-- W11 PILOT METRICS -->
+<section class="shot"><div class="cap"><div><div class="n">W11</div><h3>Pilot metrics dashboard</h3><p>Activation funnel, weekly retention cohorts and the headline KPIs. This is the page to screen-share in an investor meeting, generated live from product analytics.</p></div><div class="row"><div class="tags"><b>Founders · investors</b><b>Funnel · heatmap</b></div><button class="replay" data-t="w11">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w11"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>insights.dogument.co.uk/pilot</div></div>
+<div class="vp" style="padding:28px 36px">
+  <div class="topbar"><div><div class="sub rise">UK founding pilot · weeks 1–8</div><div class="lt rise" style="--i:1">Pilot metrics</div></div><div class="row rise" style="--i:1"><span class="chip gold">Illustrative data</span><div class="pills"><span class="on">8 weeks</span><span>All time</span></div></div></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+    <div class="card pop" style="--i:1;padding:14px"><div class="sub">Owners</div><div class="big"><span data-count="48">0</span></div><span class="chip ok">+12 wk/wk</span></div>
+    <div class="card pop" style="--i:2;padding:14px"><div class="sub">Week-4 retention</div><div class="big"><span data-count="71">0</span>%</div><span class="chip ok">Target 60%</span></div>
+    <div class="card pop" style="--i:3;padding:14px"><div class="sub">Invites per owner</div><div class="big">2.<span data-count="4">0</span></div><span class="chip">Growth loop</span></div>
+    <div class="card pop" style="--i:4;padding:14px"><div class="sub">Avg completeness</div><div class="big"><span data-count="64">0</span>%</div><span class="chip gold">Goal 75%</span></div>
+    <div class="card pop" style="--i:5;padding:14px"><div class="sub">NPS</div><div class="big">+<span data-count="52">0</span></div><span class="chip ok">n = 31</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:18px">
+    <div class="card rise" style="--i:6;padding:18px"><div class="h4">Activation funnel</div>
+      <div class="fun"><span>Signed up</span><div class="bar anim" style="--i:0"><i style="--p:1"></i></div><b>100%</b></div>
+      <div class="fun"><span>Added a dog</span><div class="bar anim" style="--i:1"><i style="--p:.88"></i></div><b>88%</b></div>
+      <div class="fun"><span>Life File 50%+</span><div class="bar anim" style="--i:2"><i style="--p:.66"></i></div><b>66%</b></div>
+      <div class="fun"><span>Invited a carer</span><div class="bar anim" style="--i:3"><i style="--p:.54"></i></div><b>54%</b></div>
+      <div class="fun"><span>Carer opened link</span><div class="bar anim" style="--i:4"><i style="--p:.47"></i></div><b>47%</b></div>
+      <div class="fun"><span>Ordered a tag</span><div class="bar anim" style="--i:5"><i style="--p:.31"></i></div><b>31%</b></div>
+      <div class="sub" style="margin-top:10px">Biggest drop: dog added → 50% complete. Smart import (screen 31) targets this.</div>
+    </div>
+    <div class="card rise" style="--i:7;padding:18px"><div class="h4">Weekly retention cohorts</div>
+      <div class="coh" id="coh"></div>
+      <div class="row" style="justify-content:space-between;margin-top:10px"><span class="sub">Each row is a signup week; each column is weeks since signup</span><span class="row" style="gap:4px;font-size:11px;color:var(--muted-fg)">0%<i style="width:60px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f6f2ec,#a16207)"></i>100%</span></div>
+    </div>
+  </div>
+</div></div></div></section>
+
+<!-- W12 GROWTH LOOP -->
+<section class="shot"><div class="cap"><div><div class="n">W12</div><h3>Growth loop</h3><p>Dogument's strongest investor story: every owner invites carers, every carer sees the product, and every tag scan shows the brand to a stranger. If carers become owners, growth costs much less than paid ads.</p></div><div class="row"><div class="tags"><b>Investors</b><b>Flowing loop</b></div><button class="replay" data-t="w12">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w12"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>insights.dogument.co.uk/growth</div></div>
+<div class="vp" style="padding:28px 36px;display:grid;grid-template-columns:1.35fr 1fr;gap:24px">
+  <div class="card rise" style="padding:20px;position:relative">
+    <div class="h4">The Dogument loop</div>
+    <svg viewBox="0 0 640 560" style="width:100%;height:600px">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A16207"/></marker></defs>
+      <path class="flow" d="M320 120 C470 120 540 200 540 290" fill="none" stroke="#C9A25E" stroke-width="3" marker-end="url(#arr)"/>
+      <path class="flow" d="M520 360 C500 450 420 480 340 480" fill="none" stroke="#C9A25E" stroke-width="3" marker-end="url(#arr)"/>
+      <path class="flow" d="M290 480 C190 480 110 430 100 350" fill="none" stroke="#C9A25E" stroke-width="3" marker-end="url(#arr)"/>
+      <path class="flow" d="M110 280 C120 190 190 130 270 122" fill="none" stroke="#C9A25E" stroke-width="3" marker-end="url(#arr)"/>
+      <path class="flow" d="M560 300 C620 300 620 200 590 160" fill="none" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+      <g class="node" style="--i:0"><circle cx="320" cy="110" r="62" fill="#1C1917"/><text x="320" y="104" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Owner</text><text x="320" y="126" text-anchor="middle" fill="#C9A25E" font-size="12">creates Life File</text></g>
+      <g class="node" style="--i:1"><circle cx="540" cy="320" r="62" fill="#fff" stroke="#E2DDD6" stroke-width="2"/><text x="540" y="314" text-anchor="middle" font-size="17" font-weight="700">Invites carers</text><text x="540" y="336" text-anchor="middle" fill="#57534E" font-size="12">2.4 per owner</text></g>
+      <g class="node" style="--i:2"><circle cx="315" cy="480" r="62" fill="#fff" stroke="#E2DDD6" stroke-width="2"/><text x="315" y="474" text-anchor="middle" font-size="17" font-weight="700">Carer sees value</text><text x="315" y="496" text-anchor="middle" fill="#57534E" font-size="12">47% open the link</text></g>
+      <g class="node" style="--i:3"><circle cx="100" cy="315" r="62" fill="#F4E9D3" stroke="#e6cf9f" stroke-width="2"/><text x="100" y="309" text-anchor="middle" font-size="17" font-weight="700">Carer becomes</text><text x="100" y="331" text-anchor="middle" font-size="17" font-weight="700">an owner</text></g>
+      <g class="node" style="--i:4"><rect x="510" y="40" width="120" height="96" rx="18" fill="#fff" stroke="#E2DDD6" stroke-width="2"/><text x="570" y="80" text-anchor="middle" font-size="14" font-weight="700">Tag scans</text><text x="570" y="100" text-anchor="middle" fill="#57534E" font-size="11.5">brand seen by</text><text x="570" y="116" text-anchor="middle" fill="#57534E" font-size="11.5">strangers</text></g>
+      <g class="node" style="--i:5"><rect x="10" y="40" width="140" height="96" rx="18" fill="#fff" stroke="#E2DDD6" stroke-width="2"/><text x="80" y="80" text-anchor="middle" font-size="14" font-weight="700">Breeders &amp;</text><text x="80" y="98" text-anchor="middle" font-size="14" font-weight="700">rescues</text><text x="80" y="116" text-anchor="middle" fill="#57534E" font-size="11.5">seed new owners</text></g>
+      <path class="flow" d="M150 100 C200 100 230 108 256 110" fill="none" stroke="#d6d3d1" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+    </svg>
+  </div>
+  <div>
+    <div class="card rise" style="--i:2;padding:18px;background:var(--primary);color:#fff"><div class="h4" style="color:#d6d3d1">Viral coefficient (K)</div><div class="big" style="font-size:56px;color:var(--gold)">0.<span data-count="34">0</span></div><div style="font-size:13px;opacity:.75;line-height:1.5">2.4 invites × 47% open × 30% become owners.<br>Each new owner brings about a third of another, for free.</div></div>
+    <div class="card rise" style="--i:3;padding:18px;margin-top:14px"><div class="h4">Where new owners came from</div>
+      <div class="fun"><span>Carer → owner</span><div class="bar anim" style="--i:0"><i style="--p:.38"></i></div><b>38%</b></div>
+      <div class="fun"><span>Founder network</span><div class="bar anim" style="--i:1"><i style="--p:.34"></i></div><b>34%</b></div>
+      <div class="fun"><span>Breeder handover</span><div class="bar anim" style="--i:2"><i style="--p:.17"></i></div><b>17%</b></div>
+      <div class="fun"><span>Tag scan</span><div class="bar anim" style="--i:3"><i style="--p:.11"></i></div><b>11%</b></div></div>
+    <div class="card rise" style="--i:4;padding:18px;margin-top:14px"><div class="h4">Paid acquisition</div><div class="row"><div class="big" style="font-size:40px">£0</div><div class="sub" style="line-height:1.45">spent so far. Every owner came through the loop or the founders' network.</div></div></div>
+  </div>
+</div></div></div></section>
+
+<!-- W13 RESEARCH INSIGHTS -->
+<section class="shot"><div class="cap"><div><div class="n">W13</div><h3>Research insights board</h3><p>Discovery interviews synthesised: AI groups notes into themes, counts how often each problem came up, and links every theme to real quotes. It's evidence of the "First we listen" step, and it decides what gets built.</p></div><div class="row"><div class="tags"><b>Founders · investors</b><b>AI clustering</b></div><button class="replay" data-t="w13">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w13"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>insights.dogument.co.uk/research</div></div>
+<div class="vp" style="padding:28px 36px">
+  <div class="topbar"><div><div class="sub rise">14 owners · 8 carers interviewed</div><div class="lt rise" style="--i:1">What we heard</div></div><div class="row rise" style="--i:1"><span class="ai-w"><svg class="i"><use href="#i-spark"/></svg>Themes grouped by AI · reviewed by founders</span><span class="chip gold">Illustrative</span></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+    <div class="theme pop" style="--i:1"><div class="row" style="justify-content:space-between"><b>Info scattered everywhere</b><span class="chip red">19 / 22</span></div><div class="bar anim" style="--i:0;margin:10px 0"><i style="--p:.86;background:var(--danger)"></i></div><div class="q">"It's in WhatsApp, a notebook and my head."</div><div class="q">"I wrote three pages for the sitter and still forgot the meds."</div></div>
+    <div class="theme pop" style="--i:2"><div class="row" style="justify-content:space-between"><b>Fear: what if I'm not there?</b><span class="chip red">15 / 22</span></div><div class="bar anim" style="--i:1;margin:10px 0"><i style="--p:.68;background:var(--danger)"></i></div><div class="q">"If I was in hospital, nobody would know her routine."</div><div class="q">"I've thought about who'd take him. I've never written it down."</div></div>
+    <div class="theme pop" style="--i:3"><div class="row" style="justify-content:space-between"><b>Carers miss key details</b><span class="chip gold">12 / 22</span></div><div class="bar anim" style="--i:2;margin:10px 0"><i style="--p:.55"></i></div><div class="q">"I only found out about the allergy after I gave him a chew."</div><div class="q">"Owners text me ten things at the door."</div></div>
+    <div class="theme pop" style="--i:4"><div class="row" style="justify-content:space-between"><b>Privacy worries</b><span class="chip gold">9 / 22</span></div><div class="bar anim" style="--i:3;margin:10px 0"><i style="--p:.41"></i></div><div class="q">"I don't want my address on a tag."</div><div class="q">"I'd want to switch the walker off when they stop."</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px">
+    <div class="card rise" style="--i:5;padding:18px"><div class="h4">What it changed in the product</div>
+      <table><thead><tr><th>Insight</th><th>Decision</th><th>Screen</th></tr></thead><tbody>
+        <tr><td>Info scattered</td><td>One Life File, smart import</td><td><span class="chip">03 · 31</span></td></tr>
+        <tr><td>"What if I'm not there?"</td><td>First 24 as a headline feature</td><td><span class="chip">15</span></td></tr>
+        <tr><td>Carers miss details</td><td>Pinned allergies, Today list</td><td><span class="chip">07</span></td></tr>
+        <tr><td>Privacy worries</td><td>Per-field finder controls, expiry</td><td><span class="chip">05 · 17</span></td></tr>
+      </tbody></table></div>
+    <div class="card rise" style="--i:6;padding:18px"><div class="h4">Willingness to pay</div>
+      <div class="fun"><span>Would pay yearly</span><div class="bar anim" style="--i:0"><i style="--p:.64"></i></div><b>64%</b></div>
+      <div class="fun"><span>Want a physical tag</span><div class="bar anim" style="--i:1"><i style="--p:.72"></i></div><b>72%</b></div>
+      <div class="fun"><span>Want a Life Book</span><div class="bar anim" style="--i:2"><i style="--p:.45"></i></div><b>45%</b></div>
+      <div class="sub" style="margin-top:8px">Price testing in progress. No prices published.</div></div>
+  </div>
+</div></div></div></section>
+
+<!-- W14 UNIT ECONOMICS -->
+<section class="shot"><div class="cap"><div><div class="n">W14</div><h3>Unit economics model</h3><p>An interactive model: drag the sliders to see how price, churn and physical-product attach rate change lifetime value and revenue. It works in this mock-up too. Placeholder assumptions until the pilot gives real numbers.</p></div><div class="row"><div class="tags"><b>Investors</b><b>Live sliders</b></div><button class="replay" data-t="w14">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w14"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>insights.dogument.co.uk/model</div></div>
+<div class="vp" style="padding:28px 36px">
+  <div class="topbar"><div><div class="sub rise">Membership + physical products</div><div class="lt rise" style="--i:1">Unit economics</div></div><span class="chip gold rise" style="--i:1">Assumptions only · not a forecast</span></div>
+  <div style="display:grid;grid-template-columns:380px 1fr;gap:20px">
+    <div class="card rise" style="--i:2;padding:20px">
+      <div class="h4">Assumptions</div>
+      <div class="sl"><div class="row" style="justify-content:space-between"><span>Annual membership</span><b>£<span id="vPrice">60</span></b></div><input type="range" id="price" min="20" max="150" step="5" value="60" aria-label="Annual membership price"></div>
+      <div class="sl"><div class="row" style="justify-content:space-between"><span>Annual churn</span><b><span id="vChurn">25</span>%</b></div><input type="range" id="churn" min="5" max="60" step="1" value="25" aria-label="Annual churn"></div>
+      <div class="sl"><div class="row" style="justify-content:space-between"><span>Buy a tag, card or book each year</span><b><span id="vAttach">35</span>%</b></div><input type="range" id="attach" min="0" max="80" step="1" value="35" aria-label="Physical product attach rate"></div>
+      <div class="sl"><div class="row" style="justify-content:space-between"><span>Margin per physical order</span><b>£<span id="vMargin">18</span></b></div><input type="range" id="margin" min="0" max="60" step="1" value="18" aria-label="Margin per physical order"></div>
+      <div class="sl"><div class="row" style="justify-content:space-between"><span>Members</span><b><span id="vMembers">5,000</span></b></div><input type="range" id="members" min="500" max="50000" step="500" value="5000" aria-label="Number of members"></div>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div class="card pop" style="--i:3;padding:16px"><div class="sub">Average member lifetime</div><div class="big"><span id="oLife">4.0</span> yrs</div></div>
+        <div class="card pop" style="--i:4;padding:16px;background:var(--primary);color:#fff"><div class="sub" style="color:#d6d3d1">Lifetime value (LTV)</div><div class="big" style="color:var(--gold)">£<span id="oLtv">265</span></div></div>
+        <div class="card pop" style="--i:5;padding:16px"><div class="sub">Annual revenue</div><div class="big">£<span id="oRev">332k</span></div></div>
+      </div>
+      <div class="card rise" style="--i:6;padding:18px;margin-top:14px"><div class="h4">Revenue per member per year</div>
+        <div class="stack"><div id="segM" style="background:var(--primary)"><span>Membership £<b id="sM">60</b></span></div><div id="segP" style="background:var(--gold)"><span>Physical £<b id="sP">6</b></span></div></div>
+        <div class="sub" style="margin-top:12px;line-height:1.5">Max affordable acquisition cost at 3:1 LTV:CAC: <b style="color:var(--fg)">£<span id="oCac">88</span></b> per member. The growth loop (W12) aims to keep real acquisition cost well below this.</div>
+      </div>
+      <div class="card rise" style="--i:7;padding:18px;margin-top:14px"><div class="h4">Sensitivity: LTV by price and churn</div><div class="sens" id="sens"></div></div>
+    </div>
+  </div>
+</div></div></div></section>
+
+<!-- W15 TRUST CENTRE -->
+<section class="shot"><div class="cap"><div><div class="n">W15</div><h3>Trust centre</h3><p>A public page that answers security and privacy questions before anyone asks. It reassures owners, partners such as breeders and insurers, and investors doing due diligence.</p></div><div class="row"><div class="tags"><b>Public · investors</b><b>Status checks</b></div><button class="replay" data-t="w15">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w15"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/trust</div></div>
+<div class="vp" style="background:var(--bg)">
+  <div style="background:radial-gradient(120% 120% at 20% 0,#3a2f22,#1C1917 60%);color:#fff;padding:40px 56px 70px">
+    <div class="logo rise" style="padding:0;color:#fff"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument Trust</div>
+    <div class="rise" style="--i:1;font-family:var(--serif);font-size:48px;font-weight:600;margin-top:20px;line-height:1">Your dog's information,<br><em style="color:var(--gold)">treated with care.</em></div>
+    <div class="row rise" style="--i:2;margin-top:18px;gap:10px"><span class="chip ok"><span class="dot-live"></span>All systems operational</span><span class="chip" style="background:rgba(255,255,255,.12);color:#fff">Last reviewed 1 Dec 2026</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 56px;margin-top:-40px">
+    <div class="card pop" style="--i:3;padding:18px"><div class="icb green"><svg class="i"><use href="#i-lock"/></svg></div><b style="display:block;margin:12px 0 4px">Encrypted everywhere</b><div class="sub" style="line-height:1.5">TLS in transit, AES-256 at rest for the database, files and backups.</div></div>
+    <div class="card pop" style="--i:4;padding:18px"><div class="icb green"><svg class="i"><use href="#i-users"/></svg></div><b style="display:block;margin:12px 0 4px">You control access</b><div class="sub" style="line-height:1.5">Revoking access is enforced on our servers and ends every session immediately.</div></div>
+    <div class="card pop" style="--i:5;padding:18px"><div class="icb green"><svg class="i"><use href="#i-clock"/></svg></div><b style="display:block;margin:12px 0 4px">Tested backups</b><div class="sub" style="line-height:1.5">Daily backups with point-in-time recovery. Restores are tested monthly.</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:16px 56px">
+    <div class="card rise" style="--i:6;padding:18px"><div class="h4">Compliance &amp; assurance</div>
+      <div class="ck"><span class="cb on"></span>UK GDPR: privacy policy, lawful basis and DPIA completed</div>
+      <div class="ck"><span class="cb on"></span>Registered with the ICO (data protection fee paid)</div>
+      <div class="ck"><span class="cb on"></span>Data hosted in the UK/EU</div>
+      <div class="ck"><span class="cb on"></span>AI providers contractually barred from training on your data</div>
+      <div class="ck"><span class="cb"></span>Independent penetration test <span class="chip gold" style="margin-left:6px">Scheduled before public launch</span></div>
+    </div>
+    <div class="card rise" style="--i:7;padding:18px"><div class="h4">Your rights</div><div class="sub" style="line-height:2">Export all your data in one click<br>Delete your account and files<br>See who accessed your dog's file<br>Report a concern: <b style="color:var(--fg)">privacy@dogument.co.uk</b></div></div>
+  </div>
+</div></div></div></section>
+
+<!-- W16 DATA ROOM -->
+<section class="shot"><div class="cap"><div><div class="n">W16</div><h3>Data room index</h3><p>A structured, permissioned data room for fundraising, with readiness tracked per section. It reflects the pitch's point about company-owned accounts and IP from day one, which investors check early.</p></div><div class="row"><div class="tags"><b>Investors · founders</b><b>Progress</b></div><button class="replay" data-t="w16">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w16"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dataroom.dogument.co.uk</div></div>
+<div class="vp" style="padding:28px 36px">
+  <div class="topbar"><div><div class="sub rise">Pre-seed · invite only</div><div class="lt rise" style="--i:1">Data room</div></div><div class="row rise" style="--i:1"><div style="width:220px"><div class="row" style="justify-content:space-between;font-size:13px"><span class="sub">Ready for diligence</span><b>78%</b></div><div class="bar anim" style="margin-top:6px"><i style="--p:.78"></i></div></div><button class="btn primary"><svg class="i"><use href="#i-users"/></svg>Invite investor</button></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="card pop" style="--i:1;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><b style="flex:1">Company</b><span class="chip ok">4/4</span></div><div class="dr">Certificate of incorporation<br>Cap table (50/50 founders)<br>Shareholders' agreement<br>Board minutes</div></div>
+    <div class="card pop" style="--i:2;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><b style="flex:1">IP &amp; ownership</b><span class="chip ok">4/4</span></div><div class="dr">IP assignment from all founders<br>Trademark application<br>Domain &amp; code in company accounts<br>Open-source licence review</div></div>
+    <div class="card pop" style="--i:3;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-lock"/></svg></div><b style="flex:1">Security &amp; privacy</b><span class="chip gold">3/4</span></div><div class="dr">Architecture &amp; data flow<br>DPIA and privacy policy<br>Backup &amp; recovery tests<br><span style="color:#92400e">Pen test report (scheduled)</span></div></div>
+    <div class="card pop" style="--i:4;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-cal"/></svg></div><b style="flex:1">Traction</b><span class="chip ok">3/3</span></div><div class="dr">Pilot metrics export (W11)<br>Research synthesis (W13)<br>Customer references</div></div>
+    <div class="card pop" style="--i:5;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-paw"/></svg></div><b style="flex:1">Financials</b><span class="chip gold">2/3</span></div><div class="dr">Unit economics model (W14)<br>12-month budget<br><span style="color:#92400e">Use of funds (drafting)</span></div></div>
+    <div class="card pop" style="--i:6;padding:18px"><div class="row"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><b style="flex:1">Team</b><span class="chip gold">2/3</span></div><div class="dr">Founder bios<br>Hiring plan<br><span style="color:#92400e">Technical co-founder agreement + vesting</span></div></div>
+  </div>
+  <div class="card rise" style="--i:7;padding:16px;margin-top:16px"><div class="row"><div class="icb grey"><svg class="i"><use href="#i-clock"/></svg></div><div style="flex:1;font-size:13.5px"><b>Access log</b> <span class="sub">· every view and download is recorded and watermarked</span></div><span class="sub">Investor A viewed "Pilot metrics" · 2h ago</span></div></div>
+</div></div></div></section>
+
+<div class="grp"><h2>Partners &amp; B2B</h2><p>W17–W19 cover acquisition through breeders and rescues, a possible business tier for professional carers, and a cautious, consent-only look at aggregated insights.</p></div>
+
+<!-- W17 BREEDER PORTAL -->
+<section class="shot"><div class="cap"><div><div class="n">W17</div><h3>Breeder &amp; rescue portal</h3><p>Breeders set up a Life File for each puppy (parents, vaccinations, contract), then hand it over on collection day. The new owner accepts it (mobile screen 40) and the breeder's access ends.</p></div><div class="row"><div class="tags"><b>Breeders · rescues</b></div><button class="replay" data-t="w17">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w17"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>partners.dogument.co.uk/litters</div></div>
+<div class="vp"><div class="app" style="grid-template-columns:220px 1fr">
+  <div class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Partners</div>
+    <div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="avatar" style="background:#2b4237">HD</div><div><b style="font-size:13.5px">Hollybank</b><div class="sub" style="font-size:11.5px">Dachshund breeder</div></div></div>
+    <div class="nav on"><svg class="i"><use href="#i-paw"/></svg>Litters</div><div class="nav"><svg class="i"><use href="#i-link"/></svg>Handovers<span class="count">2</span></div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Templates</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Settings</div></div>
+  <div class="main">
+    <div class="topbar"><div><div class="sub rise">Born 12 Oct 2026 · ready from 7 Dec</div><div class="lt rise" style="--i:1">Litter of five</div></div><button class="btn primary rise" style="--i:1"><svg class="i"><use href="#i-plus"/></svg>Add puppy</button></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">
+      <div class="card pop pup" style="--i:1"><div class="pet" style="height:90px"><svg viewBox="0 0 230 130" style="width:90px"><use href="#dog"/></svg></div><b>Freddie</b><div class="sub">Red · female</div><div class="bar anim" style="margin-top:8px"><i style="--p:1"></i></div><span class="chip ok" style="margin-top:8px">Handed over</span></div>
+      <div class="card pop pup" style="--i:2"><div class="pet" style="height:90px;filter:saturate(.5) brightness(.9)"><svg viewBox="0 0 230 130" style="width:90px"><use href="#dog"/></svg></div><b>Pepper</b><div class="sub">Black &amp; tan · female</div><div class="bar anim" style="margin-top:8px"><i style="--p:.9"></i></div><span class="chip gold" style="margin-top:8px">Ready to send</span></div>
+      <div class="card pop pup" style="--i:3"><div class="pet" style="height:90px"><svg viewBox="0 0 230 130" style="width:90px;transform:scaleX(-1)"><use href="#dog"/></svg></div><b>Otto</b><div class="sub">Red · male</div><div class="bar anim" style="margin-top:8px"><i style="--p:.75"></i></div><span class="chip" style="margin-top:8px">Vaccines due</span></div>
+      <div class="card pop pup" style="--i:4"><div class="pet" style="height:90px;filter:hue-rotate(-10deg) brightness(1.1)"><svg viewBox="0 0 230 130" style="width:90px"><use href="#dog"/></svg></div><b>Bramble</b><div class="sub">Cream · female</div><div class="bar anim" style="margin-top:8px"><i style="--p:.6"></i></div><span class="chip" style="margin-top:8px">Owner pending</span></div>
+      <div class="card pop pup" style="--i:5"><div class="pet" style="height:90px;filter:saturate(.4) brightness(.8)"><svg viewBox="0 0 230 130" style="width:90px;transform:scaleX(-1)"><use href="#dog"/></svg></div><b>Monty</b><div class="sub">Dapple · male</div><div class="bar anim" style="margin-top:8px"><i style="--p:.6"></i></div><span class="chip" style="margin-top:8px">Owner pending</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px">
+      <div class="card rise" style="--i:6;padding:18px"><div class="h4">Pepper · handover pack</div>
+        <div class="ck"><span class="cb on"></span>Parents &amp; pedigree</div><div class="ck"><span class="cb on"></span>First vaccination &amp; worming (vet-issued)</div><div class="ck"><span class="cb on"></span>Microchip transferred to new owner</div><div class="ck"><span class="cb on"></span>Puppy contract signed</div><div class="ck"><span class="cb"></span>Feeding plan for the first 2 weeks</div>
+        <div class="row" style="margin-top:14px"><div class="field" style="flex:1"><div class="in">new.owner@example.com</div></div><button class="btn gold">Send handover</button></div></div>
+      <div class="card rise" style="--i:7;padding:18px"><div class="h4">Why breeders use it</div><div class="sub" style="line-height:1.9">A professional, branded handover pack<br>Less "what do I feed her?" texting<br>Records labelled as breeder-issued<br>Free for breeders · new owners join Dogument</div></div>
+    </div>
+  </div>
+</div></div></div></div></section>
+
+<!-- W18 DOGUMENT FOR BUSINESS -->
+<section class="shot"><div class="cap"><div><div class="n">W18</div><h3>Dogument for Business</h3><p>A possible later tier for professional sitters, walkers and kennels: every dog they care for in one schedule, plus team access. Each owner still controls what's shared and for how long.</p></div><div class="row"><div class="tags"><b>Professional carers</b></div><button class="replay" data-t="w18">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w18"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>business.dogument.co.uk/today</div></div>
+<div class="vp"><div class="app" style="grid-template-columns:220px 1fr">
+  <div class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Business</div>
+    <div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="avatar" style="background:#A16207">JR</div><div><b style="font-size:13.5px">Jordan's Walks</b><div class="sub" style="font-size:11.5px">3 team members</div></div></div>
+    <div class="nav on"><svg class="i"><use href="#i-cal"/></svg>Today</div><div class="nav"><svg class="i"><use href="#i-paw"/></svg>Dogs<span class="count">14</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Team</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Care logs</div></div>
+  <div class="main">
+    <div class="topbar"><div><div class="sub rise">Tuesday 2 December</div><div class="lt rise" style="--i:1">Today · 9 dogs</div></div><div class="row rise" style="--i:1"><span class="chip red"><svg class="i" style="width:12px;height:12px"><use href="#i-alert"/></svg>3 allergies today</span><span class="chip">2 access ending this week</span></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <div class="card rise" style="--i:2;padding:16px"><div class="h4">08:00 · Group walk</div>
+        <div class="row" style="padding:6px 0"><div class="pet" style="width:36px;height:36px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:30px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub">No chicken treats</div></div><span class="chip red">Allergy</span></div>
+        <div class="row" style="padding:6px 0;border-top:1px solid var(--muted)"><div class="pet" style="width:36px;height:36px;border-radius:10px;filter:hue-rotate(-15deg) saturate(.6) brightness(1.2)"><svg viewBox="0 0 230 130" style="width:30px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Bramble</b><div class="sub">Pulls on lead</div></div></div>
+        <div class="row" style="padding:6px 0;border-top:1px solid var(--muted)"><div class="pet" style="width:36px;height:36px;border-radius:10px;filter:saturate(.4) brightness(.8)"><svg viewBox="0 0 230 130" style="width:30px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Monty</b><div class="sub">Reactive to big dogs</div></div><span class="chip gold">Solo</span></div></div>
+      <div class="card rise" style="--i:3;padding:16px"><div class="h4">12:00 · Drop-ins</div>
+        <div class="row" style="padding:6px 0"><div class="avatar" style="width:32px;height:32px;background:#57534E">PA</div><div style="flex:1"><b style="font-size:14px">Pepper</b><div class="sub">Lunch + 20 min garden</div></div><span class="chip ok">Done</span></div>
+        <div class="row" style="padding:6px 0;border-top:1px solid var(--muted)"><div class="avatar" style="width:32px;height:32px;background:#78716C">OT</div><div style="flex:1"><b style="font-size:14px">Otto</b><div class="sub">Insulin at 12:30</div></div><span class="chip red">Meds</span></div></div>
+      <div class="card rise" style="--i:4;padding:16px"><div class="h4">Team</div>
+        <div class="row" style="padding:6px 0"><div class="avatar" style="width:32px;height:32px;background:#A16207">JR</div><div style="flex:1"><b style="font-size:14px">Jordan</b><div class="sub">Group walk · 4 dogs</div></div></div>
+        <div class="row" style="padding:6px 0;border-top:1px solid var(--muted)"><div class="avatar" style="width:32px;height:32px;background:#44403C">KB</div><div style="flex:1"><b style="font-size:14px">Kai</b><div class="sub">Drop-ins · 5 dogs</div></div></div>
+        <div class="sub" style="margin-top:8px">Team members see only dogs assigned to them.</div></div>
+    </div>
+    <div class="card rise" style="--i:5;padding:18px;margin-top:16px"><div class="row"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Owners stay in control</b><div class="sub">Each owner chose what to share and for how long. When an owner revokes access, the dog disappears from this schedule straight away.</div></div><span class="chip gold">Pricing idea: per-seat monthly</span></div></div>
+  </div>
+</div></div></div></div></section>
+
+<!-- W19 PARTNER INSIGHTS -->
+<section class="shot"><div class="cap"><div><div class="n">W19</div><h3>Partner insights (opt-in, aggregated)</h3><p>A careful, later option: anonymised trends shared with partners such as insurers or pet brands, only from owners who opt in, with small groups suppressed. Shown as a possibility, because selling data would undermine the privacy brand.</p></div><div class="row"><div class="tags"><b>Partners · later</b><b>Privacy-first</b></div><button class="replay" data-t="w19">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w19"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>partners.dogument.co.uk/insights</div></div>
+<div class="vp" style="padding:28px 36px">
+  <div class="topbar"><div><div class="sub rise">Aggregated · anonymised · consented</div><div class="lt rise" style="--i:1">Partner insights</div></div><div class="row rise" style="--i:1"><span class="chip ok"><svg class="i" style="width:12px;height:12px"><use href="#i-shield"/></svg>Only opted-in owners (41%)</span><span class="chip gold">Illustrative · exploratory</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div class="card rise" style="--i:2;padding:18px"><div class="h4">Most common allergies</div>
+      <div class="fun"><span>Chicken</span><div class="bar anim" style="--i:0"><i style="--p:.62"></i></div><b>31%</b></div>
+      <div class="fun"><span>Beef</span><div class="bar anim" style="--i:1"><i style="--p:.36"></i></div><b>18%</b></div>
+      <div class="fun"><span>Wheat</span><div class="bar anim" style="--i:2"><i style="--p:.28"></i></div><b>14%</b></div>
+      <div class="fun"><span>Dairy</span><div class="bar anim" style="--i:3"><i style="--p:.2"></i></div><b>10%</b></div></div>
+    <div class="card rise" style="--i:3;padding:18px"><div class="h4">Vaccinations up to date</div>
+      <div style="display:flex;align-items:center;gap:18px"><div class="score2"><svg width="120" height="120" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="50" fill="none" stroke="#EEEAE4" stroke-width="12"/><circle class="ring" cx="60" cy="60" r="50" fill="none" stroke="#15803D" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="69" style="--len:314"/></svg><b>78%</b></div><div class="sub" style="line-height:1.5">of opted-in dogs have a booster recorded in the last 12 months.</div></div></div>
+    <div class="card rise" style="--i:4;padding:18px"><div class="h4">Privacy safeguards</div>
+      <div class="ck"><span class="cb on"></span>Explicit opt-in per owner</div><div class="ck"><span class="cb on"></span>Groups under 50 dogs hidden</div><div class="ck"><span class="cb on"></span>No names, addresses or photos</div><div class="ck"><span class="cb on"></span>Owners can withdraw any time</div></div>
+  </div>
+  <div class="card rise" style="--i:5;padding:18px;margin-top:16px"><div class="h4">Breed mix of opted-in dogs</div>
+    <div class="breeds"><div style="--w:22%;background:#1C1917">Labrador</div><div style="--w:16%;background:#44403C">Cocker Spaniel</div><div style="--w:14%;background:#A16207">Dachshund</div><div style="--w:12%;background:#C9A25E">French Bulldog</div><div style="--w:10%;background:#78716C">Cockapoo</div><div style="--w:26%;background:#D6D3D1;color:#1C1917">Other (suppressed below 50)</div></div>
+  </div>
+  <div class="note-w rise" style="--i:6"><svg class="i"><use href="#i-alert"/></svg>Exploratory only. Any partner data product would need a DPIA, clear owner benefit, and founder and legal sign-off before it existed.</div>
+</div></div></div></section>
+
 </main>
 <footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Web layouts of the same responsive app. Placeholder people and data. Motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
 
@@ -491,6 +778,29 @@ function play(id){
   if (id === 'w8'){ const l=document.getElementById('w8lost'), b=document.getElementById('w8banner'); l.classList.remove('on'); b.style.transform='translateY(-100%)';
     later(id, () => { l.classList.add('on'); b.style.transform='none'; }, 2600); }
 }
+// W11 cohort heatmap (illustrative)
+(() => { const el = document.getElementById('coh'); if (!el) return;
+  let h = '<div class="h"></div>' + [0,1,2,3,4,5,6,7].map(w => `<div class="h">W${w}</div>`).join('');
+  const base = [100,84,78,74,72,71,70,69]; let d = 0;
+  for (let r = 0; r < 8; r++) { h += `<div class="h" style="justify-content:start">Wk ${r+1}</div>`;
+    for (let c = 0; c < 8; c++) { if (c >= 8 - r) { h += '<div></div>'; continue; }
+      const v = c === 0 ? 100 : Math.min(96, Math.max(40, Math.round(base[c] - (r % 3) * 3 + (r > 4 ? 3 : 0))));
+      const a = (v - 30) / 70; h += `<div class="c" style="--d:${d++};background:rgba(161,98,7,${(a*0.95).toFixed(2)});color:${a > .55 ? '#fff' : '#44403C'}">${v}</div>`; } }
+  el.innerHTML = h; })();
+// W14 unit economics model (illustrative assumptions)
+(() => { const $ = id => document.getElementById(id); if (!$('price')) return;
+  const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'m' : n >= 1e3 ? Math.round(n/1e3)+'k' : Math.round(n);
+  function calc(){ const p=+$('price').value, ch=+$('churn').value/100, at=+$('attach').value/100, mg=+$('margin').value, mem=+$('members').value;
+    const life = 1/ch, phys = at*mg, perYear = p + phys, ltv = perYear*life;
+    $('vPrice').textContent=p; $('vChurn').textContent=Math.round(ch*100); $('vAttach').textContent=Math.round(at*100); $('vMargin').textContent=mg; $('vMembers').textContent=mem.toLocaleString('en-GB');
+    $('oLife').textContent=life.toFixed(1); $('oLtv').textContent=Math.round(ltv).toLocaleString('en-GB'); $('oRev').textContent=fmt(mem*perYear); $('oCac').textContent=Math.round(ltv/3);
+    $('sM').textContent=p; $('sP').textContent=Math.round(phys); $('segM').style.flexGrow=p; $('segP').style.flexGrow=Math.max(phys,.0001);
+    const prices=[30,45,60,90,120], churns=[15,25,35,45]; let s='<div class="h">Churn \\ £</div>'+prices.map(x=>`<div class="h">£${x}</div>`).join('');
+    churns.forEach(c => { s += `<div class="h">${c}%</div>`; prices.forEach(x => { const v=(x+phys)/(c/100); const a=Math.min(1,v/700);
+      const cur = x===p && c===Math.round(ch*100); s += `<div style="background:rgba(161,98,7,${(.1+a*.85).toFixed(2)});color:${a>.5?'#fff':'#1C1917'};${cur?'outline:2px solid #1C1917':''}">£${Math.round(v)}</div>`; }); });
+    $('sens').innerHTML = s; }
+  ['price','churn','attach','margin','members'].forEach(id => $(id).addEventListener('input', calc)); calc(); })();
+
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.seen){ e.target.dataset.seen=1; play(e.target.id); } }), {threshold:.3});
 document.querySelectorAll('.browser').forEach(b => io.observe(b));
 document.querySelectorAll('.replay').forEach(b => b.addEventListener('click', () => play(b.dataset.t)));
