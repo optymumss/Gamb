@@ -87,6 +87,7 @@ h2[id]{scroll-margin-top:80px}
 .cmdh .sub{color:rgba(255,255,255,.6);font-size:12.5px;margin-right:auto}
 .cmdh button{font:600 13px var(--sans);padding:7px 14px;border-radius:99px;border:0;background:var(--gold);color:#1C1917;cursor:pointer;min-height:32px}
 .cmd pre{margin:0;padding:18px 20px;max-height:460px;overflow:auto;color:#e7e5e4;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
+/*jl*/.jlinks{margin:-4px 0 10px;font-size:12px;color:var(--muted-fg)}.jlinks a{color:var(--accent);font-weight:600;text-decoration:none;margin-right:8px}.flowc{scroll-margin-top:90px}/*/jl*/
 @media (prefers-reduced-motion:reduce){#wires path{animation:none}*{transition:none!important}}
 @media (max-width:900px){.c4,.c5,.c6{grid-template-columns:1fr 1fr}}
 </style>
@@ -163,96 +164,122 @@ h2[id]{scroll-margin-top:80px}
   <h2 id="flows">Key flows</h2>
   <p class="sec-lede">How the most important journeys move through the services. "Trace" highlights the path on the map above.</p>
   <div class="flows">
-    <div class="flowc"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 9 → 64 → 7 · web W5 → W48 → W1 → W57 → W6</div><ol>
+    <div class="flowc" id="flow-carer-opens-an-invite"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 9 → 64 → 7 · web W5 → W48 → W1 → W57 → W6</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-share-with-a-carer">Share with a carer</a></div><!--/jl--><ol>
       <li><span>Owner picks sections and an end date. The <em>app server</em> stores an invite with a random, single-use token in the <em>database</em>.</span></li>
       <li><span><em>Email</em> sends the link. The token expires and can be revoked.</span></li>
       <li><span>The carer signs in or creates an account through <em>authentication</em> and accepts the terms, which are saved in <em>consent records</em>. The <em>sharing</em> rules then grant read access to the chosen sections only, until the end date.</span></li>
       <li><span>Every page load re-checks access in the database. The <em>audit log</em> records views.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-auth,n-consent">Trace on map</button></div>
-    <div class="flowc"><h3>Owner revokes access</h3><div class="who">Care Circle · mobile 6 → 11 · web W5 → W49</div><ol>
+    <div class="flowc" id="flow-owner-revokes-access"><h3>Owner revokes access</h3><div class="who">Care Circle · mobile 6 → 11 · web W5 → W49</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-share-with-a-carer">Share with a carer</a><a href="workflows.html#j-when-something-goes-wrong">When something goes wrong</a></div><!--/jl--><ol>
       <li><span>Owner taps Revoke. The <em>app server</em> deletes the grant in the <em>database</em>.</span></li>
       <li><span>The <em>session revocation store</em> marks the carer's sessions as revoked, and <em>authentication</em> cancels their refresh tokens. Every request checks the store, so access ends within seconds, even for tokens that haven't expired yet.</span></li>
       <li><span>Database rules now refuse every request from that carer, even with an old link or cached page.</span></li>
       <li><span>The carer sees "Access ended". The audit log records who revoked and when.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-auth,n-revoke,n-audit">Trace on map</button></div>
-    <div class="flowc"><h3>Finder scans the tag</h3><div class="who">Lost dog · mobile 8 → 26 · web W55 → W45</div><ol>
+    <div class="flowc" id="flow-finder-scans-the-tag"><h3>Finder scans the tag</h3><div class="who">Lost dog · mobile 8 → 26 · web W55 → W45</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-lost-dog">Lost dog</a></div><!--/jl--><ol>
       <li><span>The QR opens a <em>public page</em>, rate-limited at the <em>edge</em>. Only owner-approved fields are returned.</span></li>
       <li><span>"Contact owner" starts a masked call or SMS through <em>Calls &amp; SMS</em>. Neither number is revealed.</span></li>
       <li><span>Optional "share where she is" uses the finder's <em>browser location</em>, with their permission.</span></li>
       <li><span>A <em>background job</em> sends the owner a <em>push</em> alert and logs the scan.</span></li></ol>
       <button data-trace="n-public,n-edge,n-api,n-db,n-sms,n-maps,n-jobs,n-push">Trace on map</button></div>
-    <div class="flowc"><h3>Carer asks the AI a question</h3><div class="who">Ask about Freddie · mobile 33 · web W30</div><ol>
+    <div class="flowc" id="flow-carer-asks-the-ai-a-question"><h3>Carer asks the AI a question</h3><div class="who">Ask about Freddie · mobile 33 · web W30</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-build-the-life-file">Build the Life File</a><a href="workflows.html#j-share-with-a-carer">Share with a carer</a></div><!--/jl--><ol>
       <li><span>The question goes to the <em>app server</em>, never straight to the model.</span></li>
       <li><span>The <em>AI gateway</em> loads only the Life File sections this carer is allowed to see. The file is small, so no vector database is needed.</span></li>
       <li><span>The <em>language model</em> answers with citations. Medical questions are refused and routed to the vet.</span></li>
       <li><span>The call is logged in the AI activity log (W36). Nothing is used to train models.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-ai,n-share,n-db,n-llm">Trace on map</button></div>
-    <div class="flowc"><h3>Smart document import</h3><div class="who">Owner gets started · mobile 31 · web W28</div><ol>
+    <div class="flowc" id="flow-smart-document-import"><h3>Smart document import</h3><div class="who">Owner gets started · mobile 31 · web W28</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-owner-gets-started">Owner gets started</a><a href="workflows.html#j-build-the-life-file">Build the Life File</a></div><!--/jl--><ol>
       <li><span>The photo uploads straight to private <em>file storage</em> using a short-lived signed link.</span></li>
       <li><span>The <em>AI gateway</em> sends it to the <em>language model</em> to extract fields with confidence scores.</span></li>
       <li><span>Nothing is saved until the owner confirms. Then the record and the original document are stored, labelled by source.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-files,n-ai,n-llm,n-db">Trace on map</button></div>
-    <div class="flowc"><h3>Nose-print verification</h3><div class="who">Breeder handover · mobile 42 · web W39</div><ol>
+    <div class="flowc" id="flow-nose-print-verification"><h3>Nose-print verification</h3><div class="who">Breeder handover · mobile 42 · web W39</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-breeder-handover">Breeder handover</a></div><!--/jl--><ol>
       <li><span>The iPhone camera captures in the browser. The image goes to the app server over HTTPS.</span></li>
       <li><span>The <em>nose-print service</em> extracts features and compares them with the stored <em>template</em>, which is decrypted only inside that service.</span></li>
       <li><span>Only "match / no match" and a score go back. Templates never leave the isolated store.</span></li></ol>
       <button data-trace="n-pwa,n-partner,n-edge,n-api,n-nose,n-tpl">Trace on map</button></div>
-    <div class="flowc"><h3>Membership payment</h3><div class="who">Membership · mobile 20 · web W9</div><ol>
+    <div class="flowc" id="flow-membership-payment"><h3>Membership payment</h3><div class="who">Membership · mobile 20 · web W9</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-account-and-trust">Account &amp; trust</a></div><!--/jl--><ol>
       <li><span>The owner is sent to <em>Stripe's</em> hosted checkout. Card details never touch Dogument.</span></li>
       <li><span>Stripe calls a signed webhook on the <em>app server</em>, which updates the membership in the <em>database</em>.</span></li>
       <li><span>Renewals, receipts and cancellation go through Stripe's billing portal.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-stripe,n-db,n-email">Trace on map</button></div>
-    <div class="flowc"><h3>Delete my account</h3><div class="who">Export &amp; delete · mobile 19 · web W9</div><ol>
+    <div class="flowc" id="flow-delete-my-account"><h3>Delete my account</h3><div class="who">Export &amp; delete · mobile 19 · web W9</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-account-and-trust">Account &amp; trust</a></div><!--/jl--><ol>
       <li><span>The owner confirms. A <em>background job</em> revokes every grant, deletes files from <em>storage</em>, removes database rows and any nose-print template. Records under a <em>legal hold</em> for an open concern case are kept until the case closes, as the privacy policy explains.</span></li>
       <li><span>Stripe keeps billing records, as the law requires.</span></li>
       <li><span>Backups expire within 35 days. The deletion is recorded without personal data.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe,n-cases">Trace on map</button></div>
-    <div class="flowc"><h3>Sign in with Face ID</h3><div class="who">Returning owner signs in · mobile 69 · web W62</div><ol>
+    <div class="flowc" id="flow-sign-in-with-face-id"><h3>Sign in with Face ID</h3><div class="who">Returning owner signs in · mobile 69 · web W62</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-returning-owner-signs-in">Returning owner signs in</a></div><!--/jl--><ol>
       <li><span>The app asks <em>authentication</em> for a one-time passkey challenge.</span></li>
       <li><span>The iPhone confirms with Face ID (or the Mac with Touch ID) and signs the challenge. The face or fingerprint never leaves the device.</span></li>
       <li><span><em>Authentication</em> checks the signature and starts a short session. The <em>revocation store</em> records the session version.</span></li>
       <li><span>The sign-in is written to the <em>immutable audit archive</em>.</span></li></ol>
       <button data-trace="n-pwa,n-native,n-edge,n-api,n-auth,n-revoke,n-db,n-audit">Trace on map</button></div>
-    <div class="flowc"><h3>Emergency kill switch</h3><div class="who">Containment · admin only</div><ol>
+    <div class="flowc" id="flow-emergency-kill-switch"><h3>Emergency kill switch</h3><div class="who">Containment · admin only</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-internal-admin">Internal admin</a></div><!--/jl--><ol>
       <li><span>An admin spots abuse or a suspected breach in <em>monitoring</em>.</span></li>
       <li><span>They turn off the affected feature with a <em>feature flag</em> (for example uploads), with no deploy needed.</span></li>
       <li><span>If needed, they bump the global session version in the <em>revocation store</em>: everyone is signed out within seconds.</span></li>
       <li><span>Secrets are rotated, and every action is recorded in the <em>audit archive</em>, which the app can't alter.</span></li></ol>
       <button data-trace="n-admin,n-edge,n-flags,n-api,n-revoke,n-secrets,n-audit,n-monitor">Trace on map</button></div>
-    <div class="flowc"><h3>Restore after an incident</h3><div class="who">Backup &amp; disaster recovery</div><ol>
+    <div class="flowc" id="flow-restore-after-an-incident"><h3>Restore after an incident</h3><div class="who">Backup &amp; disaster recovery</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-when-something-goes-wrong">When something goes wrong</a></div><!--/jl--><ol>
       <li><span>During an outage, the <em>edge</em> serves the cached found-dog pages so finders can still reach owners, and <em>monitoring</em> updates the status page.</span></li>
       <li><span>The <em>database</em> is restored to a point in time, or from the <em>off-site backup</em> in the separate account if the main one is compromised.</span></li>
       <li><span>Files come back from <em>file storage</em> versions or the off-site copy. Record counts are checked before switching back.</span></li></ol>
       <button data-trace="n-public,n-edge,n-api,n-db,n-files,n-backup,n-monitor">Trace on map</button></div>
-    <div class="flowc"><h3>Temporary care</h3><div class="who">Temporary care · mobile 47 → 48 → 49 → 10 → 50 · web W23 → W24 → W24 → W48 → W25</div><ol>
+    <div class="flowc" id="flow-temporary-care"><h3>Temporary care</h3><div class="who">Temporary care · mobile 47 → 48 → 49 → 10 → 50 · web W23 → W24 → W24 → W48 → W25</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-temporary-care">Temporary care</a></div><!--/jl--><ol>
       <li><span>The owner sets dates, supplies, spending and a vet limit. The <em>app server</em> saves the plan and creates a time-limited grant in <em>sharing &amp; access</em>, for any length of time.</span></li>
       <li><span>A <em>background job</em> generates the signed vet authorisation PDF in <em>file storage</em>; <em>email</em> sends it to the carer and the vet.</span></li>
       <li><span>The carer accepts the invite (signing in and accepting terms if new). Check-ins and supply reminders run as scheduled jobs with <em>push</em> alerts.</span></li>
       <li><span>On the end date, the grant expires automatically and the <em>revocation store</em> ends the carer's sessions. Ownership never changes.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-jobs,n-files,n-email,n-push,n-revoke">Trace on map</button></div>
-    <div class="flowc"><h3>Rehoming transfer</h3><div class="who">Rehoming · mobile 51 → 53 → 52 · web W26 → W27 → W26</div><ol>
+    <div class="flowc" id="flow-rehoming-transfer"><h3>Rehoming transfer</h3><div class="who">Rehoming · mobile 51 → 53 → 52 · web W26 → W27 → W26</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-rehoming">Rehoming</a></div><!--/jl--><ol>
       <li><span>The owner chooses the new owner (or a partner rescue). <em>Email</em> sends the invitation; the new owner accepts.</span></li>
       <li><span>The new owner's iPhone scan is checked by the <em>nose-print service</em> against the stored <em>template</em>.</span></li>
       <li><span>A <em>background job</em> holds a 24-hour cooling-off period, then moves ownership of the Life File, tag and letter in the <em>database</em> in one transaction, and reminds both people about the microchip keeper update.</span></li>
       <li><span>The previous owner's access ends (unless invited back), recorded in the <em>audit archive</em>.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-nose,n-tpl,n-jobs,n-audit,n-revoke">Trace on map</button></div>
-    <div class="flowc"><h3>Mobility &amp; recovery</h3><div class="who">Mobility &amp; recovery · mobile 70 → 71 → 72 · web W63 → W64 → W65</div><ol>
+    <div class="flowc" id="flow-mobility-and-recovery"><h3>Mobility &amp; recovery</h3><div class="who">Mobility &amp; recovery · mobile 70 → 71 → 72 · web W63 → W64 → W65</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-mobility-and-recovery">Mobility &amp; recovery</a></div><!--/jl--><ol>
       <li><span>The owner records the injury, device and rehab plan from the vet's and physio's instructions in the <em>database</em>, with documents in <em>file storage</em> labelled by source.</span></li>
       <li><span>The fitting video uploads to private <em>file storage</em>; carers stream it through short-lived signed links.</span></li>
       <li><span>Exercises marked "show to carers" appear in the carer's Today list through <em>sharing &amp; access</em>. <em>Background jobs</em> send appointment reminders by <em>push</em>.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-db,n-files,n-share,n-jobs,n-push">Trace on map</button></div>
-    <div class="flowc"><h3>Remembrance</h3><div class="who">Remembrance · mobile 21 → 73 → 74 · web W41 → W66 → W67</div><ol>
+    <div class="flowc" id="flow-remembrance"><h3>Remembrance</h3><div class="who">Remembrance · mobile 21 → 73 → 74 · web W41 → W66 → W67</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-remembrance">Remembrance</a></div><!--/jl--><ol>
       <li><span>The owner confirms each choice. Nothing happens before that.</span></li>
       <li><span>The <em>app server</em> switches the dog's file to memorial mode in the <em>database</em> and deactivates the tag, so public scans show a gentle message.</span></li>
       <li><span>A <em>background job</em> sends the Care Circle the owner's message by <em>email</em>, then ends carers' access. <em>Payments</em> pauses or ends the membership.</span></li>
       <li><span>A memorial Life Book can be ordered through <em>print &amp; fulfilment</em>.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-db,n-jobs,n-email,n-share,n-stripe,n-print,n-public">Trace on map</button></div>
-    <div class="flowc"><h3>Report a concern about a carer</h3><div class="who">Report a concern · mobile 22 → 75 → 76 · web W32 → W68 → W69</div><ol>
+    <div class="flowc" id="flow-report-a-concern-about-a-carer"><h3>Report a concern about a carer</h3><div class="who">Report a concern · mobile 22 → 75 → 76 · web W32 → W68 → W69</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-report-a-concern-about-a-carer">Report a concern about a carer</a></div><!--/jl--><ol>
       <li><span>The owner reports from the care log. If they choose, <em>sharing &amp; access</em> revokes the carer and the <em>revocation store</em> ends their sessions at once.</span></li>
       <li><span><em>Trust &amp; safety</em> opens a case, attaches the care log, access log and photos, and places a <em>legal hold</em> so the records survive account deletion while the case is open.</span></li>
       <li><span>A copy goes to the <em>audit archive</em>. Staff review it in the <em>admin</em> tools and can suspend the carer's account.</span></li>
       <li><span>A <em>background job</em> builds the evidence pack PDF for the police, RSPCA, an insurer or a solicitor.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-revoke,n-cases,n-db,n-files,n-audit,n-admin,n-jobs">Trace on map</button></div>
+    <div class="flowc" id="flow-owner-sign-up"><h3>Owner sign-up</h3><div class="who">Owner gets started · mobile 65 → 9 → 64 → 12 · web W58 → W1 → W57 → W50</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-owner-gets-started">Owner gets started</a></div><!--/jl--><ol>
+      <li><span>The cookie choice is stored in the browser and, after sign-up, in <em>consent records</em>. Analytics stays off unless accepted.</span></li>
+      <li><span>The owner signs up through <em>authentication</em> (Apple, Google, magic link or passkey). <em>Bot protection</em> checks the request.</span></li>
+      <li><span>Accepting the terms and the optional marketing choice are saved in <em>consent records</em> with the policy version.</span></li>
+      <li><span>Adding a dog creates the Life File in the <em>database</em> with row-level security, and the photo goes to private <em>file storage</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-captcha,n-api,n-auth,n-consent,n-db,n-files">Trace on map</button></div>
+    <div class="flowc" id="flow-first-24-and-emergency"><h3>First 24 &amp; emergency</h3><div class="who">Be ready for an emergency · mobile 16 → 15 → 36 · web W53 → W52 → W33</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-be-ready-for-an-emergency">Be ready for an emergency</a><a href="workflows.html#j-write-the-personal-letter">Write the personal letter</a></div><!--/jl--><ol>
+      <li><span>The owner orders emergency contacts and writes the First 24 plan; the <em>AI gateway</em> can draft it from the Life File for the owner to approve.</span></li>
+      <li><span>If a Care Circle member can't reach the owner, they tap "Start First 24". The <em>app server</em> records it and <em>sharing &amp; access</em> opens the plan (and the personal letter, if the owner chose that) to the right people.</span></li>
+      <li><span><em>Background jobs</em> alert the owner straight away by <em>push</em>, <em>email</em> and SMS, and every step is logged in the <em>audit archive</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-ai,n-llm,n-share,n-db,n-jobs,n-push,n-email,n-sms,n-audit">Trace on map</button></div>
+    <div class="flowc" id="flow-identity-record-and-verification"><h3>Identity record &amp; verification</h3><div class="who">Nose-print identity · mobile 41 → 43 → 63 · web W37 → W40 → W20</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-nose-print-identity">Nose-print identity</a></div><!--/jl--><ol>
+      <li><span>The owner creates an identity record: a <em>background job</em> builds the PDF (nose-print image only, never the template) in <em>file storage</em> with a signed verification code.</span></li>
+      <li><span>The share link expires and can be revoked; each view is logged.</span></li>
+      <li><span>The police or an insurer enters the code on the <em>public</em> verify page. The <em>app server</em> checks the signature in the <em>database</em> and shows only "genuine" plus basic details, never owner contact data.</span></li></ol>
+      <button data-trace="n-pwa,n-public,n-edge,n-api,n-jobs,n-files,n-db,n-nose,n-tpl">Trace on map</button></div>
+    <div class="flowc" id="flow-wallet-pass-and-printed-products"><h3>Wallet pass &amp; printed products</h3><div class="who">Everyday extras · mobile 25 → 24 · web W44 → W43</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-everyday-extras">Everyday extras</a></div><!--/jl--><ol>
+      <li><span>A <em>background job</em> signs an Apple or Google <em>Wallet pass</em> with the ID card details and the finder QR.</span></li>
+      <li><span>Life Book and tag orders are paid through <em>payments</em>, then a job sends the print-ready file and delivery address to the <em>print partner</em>.</span></li>
+      <li><span>Order status shows in the admin tools; the delivery address is deleted once the order is complete.</span></li></ol>
+      <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-wallet,n-stripe,n-print,n-db,n-admin">Trace on map</button></div>
+    <div class="flowc" id="flow-pilot-metrics-and-admin"><h3>Pilot metrics &amp; admin</h3><div class="who">Founders, investors &amp; partners · mobile 54 → 59 · web W11 → W16</div><!--jl--><div class="jlinks">Journeys: <a href="workflows.html#j-founders-investors-and-partners">Founders, investors &amp; partners</a><a href="workflows.html#j-internal-admin">Internal admin</a></div><!--/jl--><ol>
+      <li><span>The app sends pseudonymous usage events to <em>product analytics</em> only for users who allowed analytics.</span></li>
+      <li><span>Founders and investors see dashboards built from analytics; the admin tools read the database through a read-only role (later a <em>read replica</em>).</span></li>
+      <li><span>Staff sign in with 2FA; admin actions are recorded in the <em>audit archive</em>. Admins see metadata, not owners' private documents.</span></li></ol>
+      <button data-trace="n-admin,n-edge,n-api,n-analytics,n-replica,n-db,n-audit,n-auth">Trace on map</button></div>
   </div>
 
   <h2 id="services">Services and costs</h2>

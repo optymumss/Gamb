@@ -40,6 +40,69 @@ JOURNEYS = [
 
 e = H.escape
 
+# Which architecture flow(s) power each journey. Titles must match the <h3>
+# of a flow card on architecture.html. Every journey needs at least one flow,
+# and every flow must be used by at least one journey.
+FLOWS = {
+    "Owner gets started": ["Owner sign-up", "Smart document import"],
+    "Returning owner signs in": ["Sign in with Face ID"],
+    "Build the Life File": ["Smart document import", "Carer asks the AI a question"],
+    "Share with a carer": ["Carer opens an invite", "Carer asks the AI a question", "Owner revokes access"],
+    "Be ready for an emergency": ["First 24 & emergency"],
+    "Write the personal letter": ["First 24 & emergency"],
+    "Lost dog": ["Finder scans the tag"],
+    "Temporary care": ["Temporary care"],
+    "Rehoming": ["Rehoming transfer"],
+    "Breeder handover": ["Nose-print verification"],
+    "Nose-print identity": ["Identity record & verification"],
+    "Account & trust": ["Membership payment", "Delete my account"],
+    "Mobility & recovery": ["Mobility & recovery"],
+    "Remembrance": ["Remembrance"],
+    "Report a concern about a carer": ["Report a concern about a carer"],
+    "Everyday extras": ["Wallet pass & printed products"],
+    "Founders, investors & partners": ["Pilot metrics & admin"],
+    "When something goes wrong": ["Owner revokes access", "Restore after an incident"],
+    "Internal admin": ["Pilot metrics & admin", "Emergency kill switch"],
+}
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower().replace('&', 'and')).strip('-')
+
+def flow_titles(asrc):
+    return [H.unescape(x) for x in re.findall(r'<div class="flowc"[^>]*><h3>(.*?)</h3>', asrc)]
+
+def check_flow_links(asrc):
+    errs = []
+    titles = set(flow_titles(asrc))
+    jt = [j[0] for j in JOURNEYS]
+    used = set()
+    for j in jt:
+        fl = FLOWS.get(j, [])
+        if not fl: errs.append(f'journey "{j}" has no architecture flow')
+        for f in fl:
+            used.add(f)
+            if f not in titles: errs.append(f'journey "{j}" points at missing architecture flow "{f}"')
+    for f in sorted(titles - used): errs.append(f'architecture flow "{f}" is not linked to any journey')
+    for j in FLOWS:
+        if j not in jt: errs.append(f'FLOWS mentions unknown journey "{j}"')
+    return errs
+
+FLOWLINK_CSS_A = '/*jl*/.jlinks{margin:-4px 0 10px;font-size:12px;color:var(--muted-fg)}.jlinks a{color:var(--accent);font-weight:600;text-decoration:none;margin-right:8px}.flowc{scroll-margin-top:90px}/*/jl*/\n'
+FLOWLINK_CSS_W = '/*jl*/.howit{margin-top:12px;font-size:12.5px;color:var(--muted-fg);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.howit a{font-weight:600;color:#6b4307;background:var(--accent-soft);padding:4px 10px;border-radius:99px;text-decoration:none}.flow{scroll-margin-top:80px}/*/jl*/\n'
+
+def link_architecture(asrc):
+    asrc = re.sub(r'<!--jl-->.*?<!--/jl-->', '', asrc, flags=re.S)
+    asrc = re.sub(r'/\*jl\*/.*?/\*/jl\*/\n?', '', asrc, flags=re.S)
+    back = {}
+    for j, fl in FLOWS.items():
+        for f in fl: back.setdefault(f, []).append(j)
+    def fix(mm):
+        title = H.unescape(mm.group(2))
+        links = ''.join(f'<a href="workflows.html#j-{slug(j)}">{e(j)}</a>' for j in back.get(title, []))
+        return f'<div class="flowc" id="flow-{slug(title)}"><h3>{mm.group(2)}</h3>{mm.group(3)}<!--jl--><div class="jlinks">Journeys: {links}</div><!--/jl-->'
+    asrc = re.sub(r'<div class="flowc"( id="[^"]*")?><h3>(.*?)</h3>(<div class="who">.*?</div>)', fix, asrc)
+    return asrc.replace('@media (prefers-reduced-motion:reduce)', FLOWLINK_CSS_A + '@media (prefers-reduced-motion:reduce)', 1)
+
 def mobile_ids(src):
     out = {}
     for m in re.finditer(r'<div class="phone[^"]*" id="(s\d+)">', src):
@@ -139,7 +202,8 @@ def cards(mob):
             chips.append(f'<div class="step"><b>{e(label)}</b><div class="lks">{ml}{wl}</div></div>')
         sep = '<span class="arr">·</span>' if is_set else '<span class="arr">→</span>'
         who_l = who + (' · any order' if is_set else '')
-        out.append(f'<section class="flow" style="--i:{i}"><div class="fh"><span class="no">{i+1:02d}</span><div><h2>{e(title)}</h2><div class="who">{e(who_l)}</div></div></div><div class="steps">' + sep.join(chips) + '</div></section>')
+        how = ''.join(f'<a href="architecture.html#flow-{slug(f)}">{e(f)}</a>' for f in FLOWS.get(title, []))
+        out.append(f'<section class="flow" id="j-{slug(title)}" style="--i:{i}"><div class="fh"><span class="no">{i+1:02d}</span><div><h2>{e(title)}</h2><div class="who">{e(who_l)}</div></div></div><div class="steps">' + sep.join(chips) + f'</div><div class="howit">How it works:{how}</div></section>')
     return '\n'.join(out)
 
 # ---------------------------------------------------------------------------
@@ -257,9 +321,16 @@ def main():
     isrc = (ROOT / 'index.html').read_text(); asrc = (ROOT / 'architecture.html').read_text(); rsrc = (ROOT / 'README.md').read_text()
     cerrs = consistency(msrc2, wsrc2, fsrc2, isrc, asrc, rsrc, mob, web)
     cerrs += architecture_checks(asrc)
+    cerrs += check_flow_links(asrc)
+    if not cerrs:
+        (ROOT / 'architecture.html').write_text(link_architecture(asrc))
+        f3 = fpath.read_text()
+        f3 = re.sub(r'/\*jl\*/.*?/\*/jl\*/\n?', '', f3, flags=re.S)
+        f3 = f3.replace('@media (prefers-reduced-motion:reduce)', FLOWLINK_CSS_W + '@media (prefers-reduced-motion:reduce)', 1)
+        fpath.write_text(f3)
     if cerrs:
         print('Consistency problems:'); [print(' -', x) for x in cerrs]; sys.exit(2)
-    print(f'OK: {len(JOURNEYS)} journeys, {len(mob)} mobile screens, {len(web)} desktop screens, all references consistent')
+    print(f'OK: {len(JOURNEYS)} journeys, {len(mob)} mobile screens, {len(web)} desktop screens, all references consistent, every journey linked to its architecture flows')
 
 if __name__ == '__main__':
     main()
