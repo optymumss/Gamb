@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Mobile UI concept (43 screens)</title>
+<title>Dogument — Mobile UI concept (52 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -490,13 +490,41 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 .kv{display:flex;flex-direction:column;gap:6px;font-size:11px;flex:1}
 .kv b{display:block;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 
+/* ===== Letter, long stay & rehoming 44–52 ===== */
+.fact{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:6px 0;line-height:1.4}
+.fact svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--accent)}
+.radio{width:24px;height:24px;border-radius:50%;border:2px solid #D6D3D1;flex:none;position:relative;transition:border-color .3s}
+.radio.on{border-color:var(--accent)}
+.radio.on::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+.play .radio.on::after{animation:pop .5s var(--spring) both .8s}
+.span{position:relative;height:8px;border-radius:8px;background:var(--muted);margin:14px 0 8px}
+.span .fill{position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,#c9a25e,#a16207);transform-origin:left}
+.play .span .fill{animation:grow 1.4s var(--spring) both .6s}
+.span .mk{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.seg2{display:flex;background:rgba(118,118,128,.12);border-radius:12px;padding:3px;margin-top:16px}
+.seg2 span{flex:1;text-align:center;font-size:14px;font-weight:600;padding:9px 0;border-radius:9px;color:var(--secondary)}
+.seg2 span.on{background:#fff;color:var(--fg);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.route{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:#fff;border:1.5px solid var(--border);margin-bottom:10px}
+.route.on{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.1)}
+.route b{font-size:15px;display:block} .route small{font-size:12px;color:var(--muted-fg)}
+.gift2{border-radius:24px;padding:20px;color:#fff;text-align:center;background:linear-gradient(140deg,#3b2f22,#1C1917);position:relative;overflow:hidden}
+.gift2::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(201,162,94,.25),transparent 30%)}
+.play .gift2::after{animation:spin 6s linear infinite}
+.gift2 > *{position:relative;z-index:1}
+.sig{stroke-dasharray:260;stroke-dashoffset:0}
+.play .sig{animation:draw 1.6s ease both 1s;--len:260}
+
+.bottom-cta::before{content:"";position:absolute;left:-18px;right:-18px;top:-28px;bottom:-40px;background:linear-gradient(rgba(0,0,0,0),var(--cta-bg,var(--paper)) 38%);z-index:-1;pointer-events:none}
+.screen[style*="E7E3DC"] .bottom-cta{--cta-bg:#E7E3DC}
+#s25 .bottom-cta::before,#s30 .bottom-cta::before{display:none}
+#s21 .bottom-cta,#s14 .bottom-cta{--cta-bg:var(--bg)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 43 screens</a><a href="web.html">Web · 20 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 52 screens</a><a href="web.html">Web · 20 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -549,8 +577,8 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 
 <header class="page-head">
   <div class="eyebrow">Dogument · Product concept · Responsive web app (PWA)</div>
-  <h1>Forty-three screens, one Life File.</h1>
-  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 3 nose-print identity screens, 9 AI features and a breeder handover. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
+  <h1>Fifty-two screens, one Life File.</h1>
+  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, and 9 screens for the personal letter, long stays and rehoming. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
   <div class="legend"><span>Spring physics (SwiftUI-like)</span><span>Blur-on-enter stagger</span><span>Sheet + card-stack depth</span><span>Swipe-to-revoke</span><span>Respects reduced motion</span><span>44px touch targets</span></div>
 </header>
 
@@ -1402,6 +1430,184 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div></div>
 <div class="cap"><div class="n">43</div><h3>Identity evidence pack</h3><p>For theft disputes or insurer checks: a dated record combining the nose print, microchip and Life File history, with a verification code anyone can check. The wording stays careful ("not, on its own, legal proof of ownership"), matching Dogument's own position.</p><div class="tags"><b>Owner · evidence</b><b>Rise</b></div><button class="replay" data-t="s43">↻ Replay</button></div></section>
 
+
+<div class="group-h"><h2>Personal letter, long stays &amp; rehoming</h2><p>Screens 44–52. The letter is built from the Life File plus a few quick questions, with AI drafting and the owner approving. Long stays organise care with someone the owner trusts (Dogument doesn't supply sitters). Rehoming is a permanent transfer to someone the owner knows or a partner rescue, never a public listing. The owner decides whether an arrangement is temporary or permanent, rather than a fixed cut-off.</p></div>
+
+<!-- 44 LETTER QUESTIONS -->
+<section class="frame"><div class="phone" id="s44"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back">Close</span><b>Personal letter</b><span class="r" style="color:var(--muted-fg);font-weight:500;font-size:14px">3 of 5</span></div>
+  <div class="steps"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
+  <div class="rise"><span class="ai"><svg class="i"><use href="#i-spark"/></svg>About 2 minutes</span></div>
+  <div class="rise" style="--i:1;font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;margin:12px 0 6px">What calms Freddie when she's scared?</div>
+  <div class="sub rise" style="--i:2;font-size:13.5px">Tap any that apply, or say it in your own words.</div>
+  <div class="pills rise" style="--i:3;margin-top:16px"><span class="on">Sitting on the floor with her</span><span>Her blanket</span><span class="on">Radio on low</span><span>Being held</span><span>A chew</span><span class="on">Quiet room</span></div>
+  <div class="field rise" style="--i:4;margin-top:16px"><label>Anything else?</label><div class="in focus" style="min-height:76px;align-items:flex-start;padding-top:12px;font-size:14px">Thunder is the worst. She hides behind the sofa, so just let her be<span class="caret" style="margin-left:2px"></span></div></div>
+  <div class="row rise" style="--i:5;gap:10px;margin-top:4px"><div style="width:44px;height:44px;border-radius:50%;background:#FEE2E2;color:var(--danger);display:grid;place-items:center"><svg class="i"><use href="#i-mic"/></svg></div><span class="sub" style="font-size:13px">Or hold to answer by voice</span></div>
+  <div class="note rise" style="--i:6;margin-top:16px"><svg class="i"><use href="#i-book"/></svg><span>Facts like food, medicine and vet come from her Life File automatically. These questions are just about who she is.</span></div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:7">Skip</button><button class="btn primary rise" style="--i:8">Next</button></div>
+</div></div>
+<div class="cap"><div class="n">44</div><h3>Letter: quick questions</h3><p>Five short questions about personality only (comforts, fears, favourite things, habits, hopes), answered by tapping, typing or voice. The facts are pulled from the Life File, so the owner never types them twice.</p><div class="tags"><b>Owner</b><b>Chips · voice</b></div><button class="replay" data-t="s44">↻ Replay</button></div></section>
+
+<!-- 45 LETTER DRAFT -->
+<section class="frame"><div class="phone" id="s45"><div class="screen"><div class="body" style="padding-bottom:120px">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Your draft</b><span class="r">Edit</span></div>
+  <div class="rise"><span class="ai"><svg class="i"><use href="#i-spark"/></svg>Drafted from her Life File + your answers</span></div>
+  <div class="rise" style="--i:1;margin-top:12px;background:#fffdf8;border:1px solid #efe6d6;border-radius:18px;padding:16px;font-family:var(--serif);font-size:17px;line-height:1.45;color:#2a2420">
+    Dear friend,<br><br>Thank you for looking after Freddie. She's shy at first, so sit on the floor and let her come to you. A quiet room and the radio on low help her settle. When there's thunder she'll hide behind the sofa. Just let her be.
+  </div>
+  <div class="card rise" style="--i:2;margin-top:12px;padding:14px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:14px">Her essentials</b><span class="chip ok"><span class="dot-live" style="width:7px;height:7px;border-radius:50%;background:#16a34a"></span>Live from Life File</span></div>
+    <div class="fact"><svg class="i" style="color:var(--danger)"><use href="#i-alert"/></svg><span><b>Allergic to chicken.</b> No treats from strangers.</span></div>
+    <div class="fact"><svg class="i"><use href="#i-pill"/></svg><span>Apoquel 5.4mg, 1 tablet with dinner, in cheese</span></div>
+    <div class="fact"><svg class="i"><use href="#i-heart"/></svg><span>Vaccinations up to date · booster 1 Dec 2026</span></div>
+    <div class="fact"><svg class="i"><use href="#i-phone"/></svg><span>Riverside Vets · 020 7946 0000</span></div>
+    <div class="fact" style="background:#FFFBEB;border-radius:10px;padding:8px;margin-top:4px"><svg class="i" style="color:#b45309"><use href="#i-clock"/></svg><span style="color:#78350f">Weight last updated 14 months ago. <b>Update</b></span></div>
+  </div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3">Regenerate</button><button class="btn primary rise" style="--i:4"><svg class="i"><use href="#i-check"/></svg>Approve</button></div>
+</div></div>
+<div class="cap"><div class="n">45</div><h3>Letter: AI draft with live facts</h3><p>A warm letter in the owner's voice, plus an essentials block that stays linked to the Life File, so a changed dose or new vaccine updates itself. Medical details are copied exactly, and stale data is flagged. The owner edits, regenerates or approves.</p><div class="tags"><b>Owner · AI</b><b>Live data block</b></div><button class="replay" data-t="s45">↻ Replay</button></div></section>
+
+<!-- 46 LETTER RELEASE -->
+<section class="frame"><div class="phone" id="s46"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Letter</span><b>Who can read it</b><span class="r">Done</span></div>
+  <div class="sec-h rise" style="margin-top:6px">When it opens</div>
+  <div class="glist rise" style="--i:1">
+    <div class="li"><div class="radio"></div><div class="t">Always visible<small>To the people chosen below</small></div></div>
+    <div class="li"><div class="radio on"></div><div class="t">When First 24 is started<small>If someone can't reach you</small></div></div>
+    <div class="li"><div class="radio"></div><div class="t">Only if I can no longer care for her<small>After a nominated person confirms it</small></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:2">Readers</div>
+  <div class="glist rise" style="--i:3">
+    <div class="li"><div class="avatar" style="width:36px;height:36px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Sister · First 24 contact</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="avatar" style="width:36px;height:36px;background:#57534E">C</div><div class="t">Chris Carter<small>Co-owner</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="avatar" style="width:36px;height:36px;background:#A16207">JR</div><div class="t">Jordan Reed<small>Dog sitter</small></div><div class="sw"></div></div>
+  </div>
+  <div class="sec-h rise" style="--i:4">Also include in</div>
+  <div class="glist rise" style="--i:5">
+    <div class="li"><div class="t">Life Book</div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="t">Rehoming handover</div><div class="sw" data-on="1"></div></div>
+  </div>
+  <div class="note rise" style="--i:6;margin-top:12px"><svg class="i"><use href="#i-clock"/></svg><span>Version 3 · approved 2 Dec 2026. Earlier versions are kept and can be restored.</span></div>
+</div></div></div>
+<div class="cap"><div class="n">46</div><h3>Letter: release settings</h3><p>The owner chooses when the letter opens (always, when First 24 starts, or only after a nominated person confirms the owner can't care for the dog) and who can read it. Private from short-term sitters by default, with version history.</p><div class="tags"><b>Owner</b><b>Radios · toggles</b></div><button class="replay" data-t="s46">↻ Replay</button></div></section>
+
+<!-- 47 LONG STAY PLAN -->
+<section class="frame"><div class="phone" id="s47"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back">Cancel</span><b>Long stay</b><span class="r">Next</span></div>
+  <div class="lt sm rise">Plan Freddie's stay</div>
+  <div class="glist rise" style="--i:1;margin-top:14px"><div class="li"><div class="avatar" style="width:40px;height:40px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Sister · in your Care Circle</small></div><span class="v" style="color:var(--accent);font-weight:600">Change</span></div></div>
+  <div class="card rise" style="--i:2;margin-top:12px;padding:14px">
+    <div class="row" style="justify-content:space-between"><div><div class="sub" style="font-size:11.5px">From</div><b style="font-size:15px">Sat 3 Jan 2027</b></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg><div style="text-align:right"><div class="sub" style="font-size:11.5px">To</div><b style="font-size:15px">Sun 28 Mar 2027</b></div></div>
+    <div class="span"><i class="fill"></i><span class="mk" style="left:100%"></span></div>
+    <div class="row" style="justify-content:space-between;font-size:11.5px;color:var(--muted-fg)"><span>12 weeks</span><span>Temporary · you remain her owner</span></div>
+  </div>
+  <div class="sec-h rise" style="--i:3">The plan</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-sun"/></svg></div><div class="t">Food &amp; medicine supply<small>Reorder reminders to Morgan</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-file"/></svg></div><div class="t">Spending money<small>£60 a month for food and extras</small></div><span class="v">Set</span></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div class="t">Vet authorisation<small>Up to £750 without asking you</small></div><span class="chip gold">Next step</span></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-cal"/></svg></div><div class="t">Weekly check-in<small>Photo + quick update every Sunday</small></div><div class="sw" data-on="1"></div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Check my insurance covers this</div><svg class="i chev"><use href="#i-chev"/></svg></div>
+  </div>
+</div></div></div>
+<div class="cap"><div class="n">47</div><h3>Long stay: plan</h3><p>For trips of weeks or months: choose a trusted carer, set the dates, and agree supplies, money, check-ins and vet permissions up front. It stays clearly temporary, and the owner remains the owner. Access expires automatically at the end.</p><div class="tags"><b>Owner</b><b>Date span · toggles</b></div><button class="replay" data-t="s47">↻ Replay</button></div></section>
+
+<!-- 48 VET AUTHORISATION -->
+<section class="frame"><div class="phone" id="s48"><div class="screen" style="background:#E7E3DC"><div class="body" style="padding-bottom:120px">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Long stay</span><b>Vet authorisation</b><span class="r"></span></div>
+  <div class="cert rise" style="--i:1;font-size:11.5px;line-height:1.5;color:#292524">
+    <div style="font-size:9px;letter-spacing:.14em;color:var(--accent);font-weight:700">AUTHORITY TO CONSENT TO TREATMENT</div>
+    <h4 style="font-size:22px">Freddie · DG 0001</h4>
+    <p style="margin-top:8px">I, <b>Sam Carter</b>, authorise <b>Morgan Kaye</b> to consent to veterinary examination and treatment for Freddie from <b>3 Jan</b> to <b>28 Mar 2027</b>.</p>
+    <div class="kv" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><b>Spending limit</b>£750 without contacting me</div><div><b>Above the limit</b>Call me; if unreachable, Morgan decides</div>
+      <div><b>Usual vet</b>Riverside Vets</div><div><b>Insurance</b>Policy ··· 882</div>
+    </div>
+    <p style="margin-top:10px;color:#78716C">Medical history, allergies and current medication are attached from the Life File.</p>
+    <div class="row" style="justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed #e2d9c9"><div><svg viewBox="0 0 160 40" style="width:120px;height:30px"><path class="sig" d="M4 28 C20 6 30 34 44 18 S66 10 72 26 S96 6 104 22 S130 30 156 12" fill="none" stroke="#1C1917" stroke-width="2" stroke-linecap="round"/></svg><div style="font-size:9.5px;color:#78716C">Signed by Sam Carter · 2 Dec 2026</div></div><span class="chip ok">Signed</span></div>
+  </div>
+  <div class="glist rise" style="--i:2;margin-top:12px"><div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Sent to Riverside Vets<small>They'll keep it on Freddie's record</small></div></div></div>
+</div>
+<div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3"><svg class="i"><use href="#i-file"/></svg>PDF</button><button class="btn primary rise" style="--i:4"><svg class="i"><use href="#i-link"/></svg>Share with Morgan</button></div>
+</div></div>
+<div class="cap"><div class="n">48</div><h3>Long stay: vet authorisation</h3><p>A signed letter letting the carer approve treatment up to a set amount, with the medical history attached. It removes the "the owner's abroad and unreachable" problem for vets. The signature draws itself in.</p><div class="tags"><b>Owner · vet</b><b>Signature draw</b></div><button class="replay" data-t="s48">↻ Replay</button></div></section>
+
+<!-- 49 LONG STAY CHECK-INS -->
+<section class="frame"><div class="phone" id="s49"><div class="screen"><div class="body">
+  <div class="sub rise">Freddie is with Morgan</div><div class="lt rise" style="--i:1">Long stay</div>
+  <div class="card rise" style="--i:2;margin-top:14px;padding:16px;display:flex;gap:16px;align-items:center">
+    <div class="score" style="width:96px;height:96px"><svg width="96" height="96"><circle cx="48" cy="48" r="40" stroke="var(--muted)"/><circle class="val" cx="48" cy="48" r="40" stroke="url(#goldGrad)" stroke-dasharray="251" stroke-dashoffset="146" style="--len:251"/></svg><b style="font-size:20px;line-height:1;text-align:center">5<span style="font-size:12px;display:block;font-family:var(--sans);color:var(--muted-fg)">of 12 wks</span></b></div>
+    <div style="flex:1"><b style="font-size:15px">Back on 28 Mar</b><div class="sub" style="font-size:12.5px;margin-top:2px">Next check-in Sunday</div><div class="row" style="gap:6px;margin-top:8px"><span class="chip ok">5/5 check-ins</span></div></div></div>
+  <div class="card rise" style="--i:3;margin-top:12px;padding:14px;background:linear-gradient(180deg,#fff,#fbf6ee);border:1px solid #efe1c6">
+    <span class="ai"><svg class="i"><use href="#i-spark"/></svg>Week 5 summary</span>
+    <div style="font-family:var(--serif);font-size:19px;line-height:1.35;margin-top:10px">A good week. Freddie's settled into Morgan's routine and has started sleeping on the landing.</div>
+    <div class="row" style="gap:8px;margin-top:10px"><div style="width:64px;height:52px;border-radius:10px;background:linear-gradient(160deg,#cfe0c3,#9fb88f);display:flex;align-items:flex-end;justify-content:center"><svg viewBox="0 0 230 130" style="width:56px"><use href="#dog"/></svg></div><span class="sub" style="font-size:12px">Photo from Sunday</span></div>
+  </div>
+  <div class="sec-h rise" style="--i:4">Supplies</div>
+  <div class="glist rise" style="--i:5">
+    <div class="li"><div class="icb" style="background:#FEF3C7;color:#b45309"><svg class="i"><use href="#i-sun"/></svg></div><div class="t">Food runs out in 6 days<small>Reminder sent to Morgan</small></div><span class="chip gold">Reorder</span></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-pill"/></svg></div><div class="t">Apoquel · 18 days left</div></div>
+  </div>
+  <div class="row rise" style="--i:6;gap:10px;margin-top:14px"><button class="btn light">End early</button><button class="btn primary">Extend stay</button></div>
+</div></div></div>
+<div class="cap"><div class="n">49</div><h3>Long stay: check-ins</h3><p>Progress through the stay, an AI weekly summary from the carer's updates, and supply warnings before anything runs out. One tap to extend or end early. If an extension makes it permanent, that leads to rehoming.</p><div class="tags"><b>Owner</b><b>Progress ring · summary</b></div><button class="replay" data-t="s49">↻ Replay</button></div></section>
+
+<!-- 50 REHOMING ROUTE -->
+<section class="frame"><div class="phone" id="s50"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back">Cancel</span><b>Rehoming</b><span class="r"></span></div>
+  <div class="lt sm rise">Finding Freddie a new home</div>
+  <div class="sub rise" style="--i:1;font-size:13.5px;margin-top:6px;line-height:1.45">This is a permanent change of owner. If you'll be back for her, a long stay is the better choice.</div>
+  <div class="seg2 rise" style="--i:2"><span>Long stay</span><span class="on">Permanent</span></div>
+  <div class="sec-h rise" style="--i:3">Who will she go to?</div>
+  <div class="route rise on" style="--i:4"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><div style="flex:1"><b>Someone I know</b><small>Choose from your Care Circle or invite someone</small></div><div class="radio on"></div></div>
+  <div class="route rise" style="--i:5"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b>A partner rescue</b><small>They'll find and vet an adopter, with her Life File</small></div><div class="radio"></div></div>
+  <div class="glist rise" style="--i:6;margin-top:12px"><div class="li"><div class="avatar" style="width:38px;height:38px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Has cared for her for 12 weeks</small></div><span class="chip ok">Suggested</span></div></div>
+  <div class="note rise" style="--i:7;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Dogument doesn't list dogs publicly. This keeps out scams and resellers and protects her welfare.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:8">Continue with Morgan</button></div>
+</div></div>
+<div class="cap"><div class="n">50</div><h3>Rehoming: choose a route</h3><p>The owner confirms this is permanent, then picks someone they know or a partner rescue. No public listings, which avoids scams, reselling and welfare risks. The long-stay carer is suggested, since they already know the dog.</p><div class="tags"><b>Owner</b><b>Segmented · radios</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
+
+<!-- 51 REHOMING CHECKLIST -->
+<section class="frame"><div class="phone" id="s51"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Back</span><b>Transfer to Morgan</b><span class="r"></span></div>
+  <div class="glist rise" style="--i:1;margin-top:4px">
+    <div class="task" data-done="1"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Nose print verified</b><small>Morgan scanned Freddie · strong match</small></div></div>
+    <div class="task" data-done="1"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Life File &amp; letter included</b><small>History, documents, personal letter</small></div></div>
+    <div class="task" data-done="1"><div class="cb"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t"><b>Morgan accepted</b><small>2 Dec, 7:40pm</small></div></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Update microchip keeper</b><small>Required by law when the keeper changes</small></div><span class="chip gold">To do</span></div>
+    <div class="task"><div class="cb"></div><div class="t"><b>Insurance</b><small>Cancel yours; Morgan arranges her own</small></div><span class="chip">Reminder</span></div>
+  </div>
+  <div class="card rise" style="--i:3;margin-top:14px;padding:16px;display:flex;gap:14px;align-items:center">
+    <div class="score" style="width:76px;height:76px"><svg width="76" height="76"><circle cx="38" cy="38" r="31" stroke="var(--muted)" style="stroke-width:7"/><circle class="val" cx="38" cy="38" r="31" stroke="url(#goldGrad)" stroke-dasharray="195" stroke-dashoffset="65" style="--len:195;stroke-width:7"/></svg><b style="font-size:20px">16h</b></div>
+    <div style="flex:1"><b style="font-size:15px">Time to be sure</b><div class="sub" style="font-size:12.5px;margin-top:2px;line-height:1.4">The transfer completes in 16 hours. You can cancel until then.</div></div></div>
+  <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-heart"/></svg><span>Morgan can choose to send you updates after the transfer. That's up to her.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn danger rise" style="--i:5">Cancel transfer</button></div>
+</div></div>
+<div class="cap"><div class="n">51</div><h3>Rehoming: transfer checklist</h3><p>Identity confirmed by nose print, the file and letter included, the legal microchip keeper update tracked, insurance reminded, and a 24-hour cooling-off period before anything becomes permanent, because rehoming is emotional and final.</p><div class="tags"><b>Owner</b><b>Checks · countdown</b></div><button class="replay" data-t="s51">↻ Replay</button></div></section>
+
+<!-- 52 NEW OWNER ACCEPTS -->
+<section class="frame"><div class="phone" id="s52"><div class="screen"><div class="body">
+  <div class="gift2 pop">
+    <div class="medal-s" style="width:84px;height:84px"><svg viewBox="0 0 230 130" style="width:68px"><use href="#dog"/></svg></div>
+    <div style="font-size:12px;opacity:.75;margin-top:14px;letter-spacing:.08em">FROM SAM CARTER</div>
+    <div style="font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.05;margin-top:4px">Will you give Freddie<br>her forever home?</div>
+  </div>
+  <div class="rise" style="--i:2;margin-top:14px;background:#fffdf8;border:1px solid #efe6d6;border-radius:16px;padding:14px;font-family:var(--serif);font-size:16px;line-height:1.45;color:#2a2420">"Morgan, there's no one I'd trust more. She already loves your landing…"<div style="font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:600;margin-top:6px">Read Sam's full letter</div></div>
+  <div class="sec-h rise" style="--i:3">You'll receive</div>
+  <div class="glist rise" style="--i:4">
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Her complete Life File<small>7 years of dated history</small></div></div>
+    <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Tag DG 0001, moved to you</div></div>
+    <div class="li"><div class="icb"><svg class="i"><use href="#i-alert"/></svg></div><div class="t">You'll update the microchip keeper<small>We'll guide you through it</small></div></div>
+  </div>
+</div>
+<div class="bottom-cta"><button class="btn gold rise" style="--i:5">Yes, I'll be her owner</button><button class="btn rise" style="--i:6;background:transparent;color:var(--muted-fg);min-height:44px;margin-top:4px">Not right now</button></div>
+</div></div>
+<div class="cap"><div class="n">52</div><h3>Rehoming: new owner accepts</h3><p>The receiving side: a heartfelt invitation, an excerpt from the letter, and exactly what transfers (Life File, tag) and what they need to do (microchip). After acceptance, the original owner's access ends unless the new owner invites them back.</p><div class="tags"><b>New owner</b><b>Conic glow · pop</b></div><button class="replay" data-t="s52">↻ Replay</button></div></section>
+
 </main>
 
 <footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Concept by the prospective technical co-founder. Placeholder people and data. Motion uses CSS spring curves that map to SwiftUI <code>.spring()</code> or Framer Motion in production. All motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
@@ -1469,6 +1675,8 @@ function generic(id){
   const sws = [...ph.querySelectorAll('.sw[data-on]')];
   sws.forEach(s => s.classList.remove('on'));
   sws.forEach((s,i) => later(id, () => s.classList.add('on'), 900 + i*260));
+  const tks = [...ph.querySelectorAll('.task[data-done]')]; tks.forEach(t => t.classList.remove('done'));
+  tks.forEach((t,i) => later(id, () => t.classList.add('done'), 900 + i*450));
   ph.querySelectorAll('[data-count]').forEach(el => { const n = +el.dataset.count; el.textContent = 0;
     for (let k=1;k<=20;k++) later(id, () => el.textContent = Math.round(n*k/20), 600 + k*140); });
   const arc = ph.querySelector('#noseArc');
