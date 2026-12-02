@@ -6,7 +6,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 |---|---|
 | `index.html` | Overview page with links to both versions |
 | `mobile.html` | 52 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 9 letter / long stay / rehoming) |
-| `web.html` | 20 desktop screens: core product, admin, investor, partner and verification views |
+| `web.html` | 27 desktop screens: core product, admin, investor, partner, verification, letter, temporary care and rehoming |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -34,7 +34,7 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, nose-print identity:** Nose print profile · Handover verification · Identity evidence pack
 
-**Mobile, letter, long stays & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Long-stay plan · Vet authorisation letter · Long-stay check-ins · Rehoming route · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
+**Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
 
 **Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 
@@ -44,6 +44,8 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Web, nose-print identity:** Verify an identity record
 
+**Web, letter, temporary care & rehoming:** Personal letter builder · Letter release & version history · Temporary or permanent? (decision) · Temporary care plan with live vet authorisation · Temporary care dashboard · Rehoming transfer · New owner accepts
+
 ## Nose-print principles
 
 - Dogument owns and holds the nose-print templates. There is no third-party database.
@@ -52,10 +54,10 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 - Not yet trialled, so match figures in the mock-ups are illustrative.
 - Never a replacement for a microchip, and not, on its own, legal proof of ownership.
 
-## Long stays and rehoming
+## Temporary care and rehoming
 
-- Long stays organise care with someone the owner already trusts. Dogument does not supply or vet sitters (commercial boarding generally needs a council licence).
-- The owner decides whether an arrangement is temporary or permanent. There is no fixed cut-off.
+- Temporary care (any length of time) is organised with someone the owner already trusts. Dogument does not supply or vet sitters (commercial boarding generally needs a council licence).
+- There is no time limit. What matters is whether the arrangement is temporary (ownership stays) or permanent (ownership transfers).
 - Rehoming goes to someone the owner knows or a partner rescue. There are no public listings.
 - A 24-hour cooling-off period applies, and the microchip keeper update (a legal requirement) is tracked.
 
