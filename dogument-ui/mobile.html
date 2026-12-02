@@ -45,7 +45,7 @@ body{font-family:var(--sans);background:
 .replay:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
 /* ===== iPhone frame ===== */
-.phone{width:360px;height:760px;border-radius:56px;background:#0b0b0b;padding:11px;position:relative;
+.phone{scroll-margin-top:90px;width:360px;height:760px;border-radius:56px;background:#0b0b0b;padding:11px;position:relative;
   box-shadow:0 0 0 2px #2a2a2a inset,0 0 0 1px #000,0 40px 80px -30px rgba(28,25,23,.45),0 18px 36px -18px rgba(28,25,23,.35)}
 .screen{position:absolute;inset:11px;border-radius:45px;overflow:hidden;background:var(--paper);isolation:isolate}
 .island{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:112px;height:33px;background:#000;border-radius:20px;z-index:80}
@@ -77,7 +77,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .sec-h{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-fg);font-weight:700;margin:22px 4px 10px}
 .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
 .tabbar{position:absolute;left:14px;right:14px;bottom:30px;height:64px;border-radius:32px;display:flex;justify-content:space-around;align-items:center;z-index:60}
-.tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#78716C;min-width:56px}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:#78716C;min-width:52px}
 .tabbar div.on{color:var(--primary)}
 .tabbar div.on svg{stroke:var(--accent)}
 
@@ -538,7 +538,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 53 screens</a><a href="web.html">Web · 53 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a class="on" href="mobile.html">Mobile · 53 screens</a><a href="web.html">Web · 55 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -653,7 +653,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
         <div class="row"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" style="width:16px"><use href="#i-file"/></svg></div><div style="flex:1"><b style="font-size:14px">Booster record added</b><div class="sub" style="font-size:12px">Vet-issued · Yesterday</div></div></div>
       </div></div>
     </div>
-    <nav class="tabbar glass"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+    <nav class="tabbar glass"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
   <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><button class="replay" data-t="s2">↻ Replay</button></div>
 </section>
@@ -679,7 +679,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
         <div class="review card rise" style="--i:9"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center"><svg class="i"><use href="#i-cal"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Annual review</b><div class="sub" style="font-size:12px">Confirm weight, meds and contacts</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
         <div class="review card rise" style="--i:10"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--paper);color:var(--secondary);display:grid;place-items:center"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b style="font-size:14.5px">Personal letter</b><div class="sub" style="font-size:12px">A note for whoever cares for her</div></div><svg class="i" style="color:#a8a29e"><use href="#i-chev"/></svg></div>
       </div>
-      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div class="on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
   <div class="cap"><div class="n">03</div><h3>The Life File</h3><p>Dogument's six-part structure as a bento grid. Progress bars fill one after another, and the iOS large title shrinks into a frosted glass nav bar as you scroll (the demo auto-scrolls).</p><div class="tags"><b>Owner</b><b>Large-title collapse</b></div><button class="replay" data-t="s3">↻ Replay</button></div>
 </section>
@@ -749,6 +749,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
         <div class="person rise" style="--i:3"><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#A16207">JR</div><div class="t"><b>Jordan Reed</b><small>Dog sitter</small><div class="perm"><i>Everyday</i><i>Meds</i><i>Vet</i></div></div><div class="expiry">Ends<b>Sun 8pm</b><div class="meter"><i style="--w:70%"></i></div></div></div></div>
         <div class="person rise" style="--i:4"><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#44403C">MK</div><div class="t"><b>Morgan Kaye</b><small>Sister · First 24 contact</small><div class="perm"><i>Everything</i><i>First 24</i></div></div><div class="expiry">Ongoing<b style="color:var(--ok)">Trusted</b></div></div></div>
         <div class="person rise" style="--i:5" id="s6row"><div class="act"><div><svg class="i"><use href="#i-trash"/></svg>Revoke</div></div><div class="front card" style="border-radius:20px"><div class="avatar" style="background:#78716C">AT</div><div class="t"><b>Alex Turner</b><small>Dog walker</small><div class="perm"><i>Everyday</i><i>Walks</i></div></div><div class="expiry">Ends<b>31 Dec</b><div class="meter"><i style="--w:20%"></i></div></div></div></div>
+        <a class="altlink rise" style="--i:6;margin-top:4px" href="#s53"><svg class="i"><use href="#i-cal"/></svg><span><b>Going away or rehoming?</b> Arrange care for any length of time.</span><svg class="i chev"><use href="#i-chev"/></svg></a>
         <div class="sec-h rise" style="--i:6">Expired</div>
         <div class="card rise" style="--i:7;padding:12px 14px;opacity:.7"><div class="row"><div class="avatar" style="background:#D6D3D1;color:#57534E">PL</div><div style="flex:1"><b style="font-size:15px">Priya Lal</b><div class="sub" style="font-size:12px">Weekend stay · ended 23 Nov</div></div><span class="chip">Expired</span></div></div>
         <div class="sec-h rise" style="--i:8">Audit log</div>
@@ -757,7 +758,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
           <div class="row"><svg class="i" style="width:15px"><use href="#i-file"/></svg><span style="flex:1">Morgan viewed First 24</span><span>3d</span></div>
         </div>
       </div>
-      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+      <nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
   <div class="cap"><div class="n">06</div><h3>Care Circle &amp; access</h3><p>Who can see what, and for how long, with an expiry meter on each person. Swipe left to revoke: the row springs open, collapses, and a glass toast drops in confirming the server ended every session. An audit log sits underneath.</p><div class="tags"><b>Owner</b><b>Swipe · collapse · toast</b></div><button class="replay" data-t="s6">↻ Replay</button></div>
 </section>
@@ -1127,7 +1128,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb grey"><svg class="i"><use href="#i-users"/></svg></div><div class="t">Morgan viewed First 24<small>28 Nov</small></div></div>
   </div>
 </div>
-<nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="on"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
+<nav class="tabbar glass"><div><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div class="on"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
 </div></div>
 <div class="cap"><div class="n">26</div><h3>Notifications</h3><p>One feed for everything: tag scans (highlighted), invites, expiring access with a one-tap extend, and reminders. It works as in-app activity on day one, with push notifications later.</p><div class="tags"><b>Owner</b><b>Stagger</b></div><button class="replay" data-t="s26">↻ Replay</button></div></section>
 

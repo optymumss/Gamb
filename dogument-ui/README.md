@@ -5,8 +5,9 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
+| `workflows.html` | 12 user journeys, step by step, linking each mobile screen to its desktop version |
 | `mobile.html` | 53 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 10 letter / temporary care / rehoming) |
-| `web.html` | 53 desktop screens: core product, admin, MVP-required, investor, partner, nose-print identity, letter, temporary care, rehoming, AI and good-to-have |
+| `web.html` | 55 desktop screens: core product, admin, MVP-required, investor, partner, nose-print identity, letter, temporary care, rehoming, AI and good-to-have |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -36,7 +37,7 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Arrange care start (temporary or permanent?) · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route (links to temporary care) · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
 
-**Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
+**Web, core:** Welcome · Found-dog page · Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 
 **Web, investor & VC:** Pilot metrics (funnel, cohorts) · Growth loop · Research insights · Unit economics model (interactive sliders) · Trust centre · Data room index
 
