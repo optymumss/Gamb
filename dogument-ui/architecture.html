@@ -107,22 +107,23 @@ h2[id]{scroll-margin-top:80px}
   <div class="diagram" id="diagram">
     <svg id="wires" aria-hidden="true"></svg>
     <div class="lh">Clients</div>
-    <div class="layer c4">
+    <div class="layer c5">
       <button class="node client" id="n-pwa"><b>Owner &amp; carer app</b><small>Responsive web app / PWA · every mobile and desktop screen</small><span class="tag">Next.js · React</span></button>
       <button class="node client" id="n-public"><b>Public pages</b><small>Found-dog page, verify a record, trust centre</small><span class="tag">No login</span></button>
       <button class="node client" id="n-partner"><b>Partner portal</b><small>Breeders, rescues, professional carers</small><span class="tag">Same app · partner role</span></button>
       <button class="node client" id="n-admin"><b>Admin &amp; insights</b><small>Internal team, founders, investors</small><span class="tag">Desktop · staff only</span></button>
+      <button class="node client later" id="n-native"><b>iPhone &amp; Android apps</b><small>The same app in a native shell for the App Store and Google Play, when wanted</small><span class="tag">Capacitor · built on the Mac</span></button>
     </div>
     <div class="lh">Edge</div>
     <div class="layer" style="grid-template-columns:2fr 1fr 1fr">
-      <button class="node edge" id="n-edge"><b>Hosting, CDN &amp; firewall</b><small>HTTPS only (HSTS), content security policy, static assets and self-hosted fonts cached at the edge, rate limits on sign-in and public pages. Public and app pages marked "noindex". London region.</small><span class="tag">e.g. Vercel (London) + WAF</span></button>
+      <button class="node edge" id="n-edge"><b>Hosting, CDN &amp; firewall</b><small>HTTPS only (HSTS), content security policy, static assets and self-hosted fonts cached at the edge, rate limits on sign-in and public pages, and a cached fallback of found-dog pages during outages. Public and app pages marked "noindex". London region.</small><span class="tag">e.g. Vercel (London) + WAF</span></button>
       <button class="node edge" id="n-captcha"><b>Bot protection</b><small>Invisible challenge on sign-up, invites and the finder message form</small><span class="tag">e.g. Cloudflare Turnstile</span></button>
       <button class="node edge" id="n-flags"><b>Feature flags &amp; kill switches</b><small>Turn off payments, uploads, invites or any integration in seconds, without a deploy</small><span class="tag">e.g. Vercel Edge Config</span></button>
     </div>
     <div class="lh">Dogument services</div>
     <div class="layer c5">
       <button class="node core" id="n-api"><b>App server &amp; API</b><small>Pages, server actions and API routes. Every request runs as the signed-in user.</small><span class="tag">Next.js server · TypeScript</span></button>
-      <button class="node core" id="n-auth"><b>Authentication</b><small>Passkeys, email magic links, Apple and Google sign-in, optional 2FA, short-lived sessions</small><span class="tag">e.g. Supabase Auth</span></button>
+      <button class="node core" id="n-auth"><b>Authentication</b><small>Passkeys with Face ID or Touch ID (biometrics never leave the device), magic links, Apple and Google sign-in, short-lived sessions</small><span class="tag">e.g. Supabase Auth</span></button>
       <button class="node core" id="n-share"><b>Sharing &amp; access</b><small>Invites, roles, expiry, revocation, audit log. Enforced by database rules, not just the UI</small><span class="tag">Postgres row-level security</span></button>
       <button class="node core" id="n-ai"><b>AI gateway</b><small>Builds prompts only from sections the user may see, adds sources, blocks medical advice, logs every call</small><span class="tag">Server-side only</span></button>
       <button class="node core later" id="n-nose"><b>Nose-print matching</b><small>Feature extraction and matching. Owned by Dogument. Planned, not yet trialled</small><span class="tag">Separate service · Python</span></button>
@@ -152,8 +153,8 @@ h2[id]{scroll-margin-top:80px}
       <button class="node ext later" id="n-print"><b>Print &amp; fulfilment</b><small>Tags, ID cards, Life Books</small><span class="tag">Print partner API</span></button>
       <button class="node ext" id="n-maps"><b>Location</b><small>"Share where she is" pin</small><span class="tag">Browser geolocation</span></button>
       <button class="node ext" id="n-analytics"><b>Product analytics</b><small>Pilot metrics, funnels, cohorts</small><span class="tag">e.g. PostHog (EU)</span></button>
-      <button class="node ext" id="n-monitor"><b>Monitoring</b><small>Errors, uptime, alerts</small><span class="tag">e.g. Sentry</span></button>
-      <button class="node ext" id="n-ci"><b>Code &amp; deploys</b><small>Repos, reviews, CI, preview builds</small><span class="tag">GitHub + Actions</span></button>
+      <button class="node ext" id="n-monitor"><b>Monitoring</b><small>Errors, uptime, alerts, public status page</small><span class="tag">e.g. Sentry</span></button>
+      <button class="node ext" id="n-ci"><b>Code &amp; deploys</b><small>Reviews, preview builds, migrations, access-rule tests, secret and licence scans</small><span class="tag">GitHub + Actions</span></button>
     </div>
     <div class="info" id="info"><span style="font-size:20px">ⓘ</span><span id="infotext">Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.</span></div>
   </div>
@@ -205,6 +206,23 @@ h2[id]{scroll-margin-top:80px}
       <li><span>Stripe keeps billing records, as the law requires.</span></li>
       <li><span>Backups expire within 35 days. The deletion is recorded without personal data.</span></li></ol>
       <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe">Trace on map</button></div>
+    <div class="flowc"><h3>Sign in with Face ID</h3><div class="who">Returning owner signs in · mobile 69 · web W62</div><ol>
+      <li><span>The app asks <em>authentication</em> for a one-time passkey challenge.</span></li>
+      <li><span>The iPhone confirms with Face ID (or the Mac with Touch ID) and signs the challenge. The face or fingerprint never leaves the device.</span></li>
+      <li><span><em>Authentication</em> checks the signature and starts a short session. The <em>revocation store</em> records the session version.</span></li>
+      <li><span>The sign-in is written to the <em>immutable audit archive</em>.</span></li></ol>
+      <button data-trace="n-pwa,n-native,n-edge,n-api,n-auth,n-revoke,n-db,n-audit">Trace on map</button></div>
+    <div class="flowc"><h3>Emergency kill switch</h3><div class="who">Containment · admin only</div><ol>
+      <li><span>An admin spots abuse or a suspected breach in <em>monitoring</em>.</span></li>
+      <li><span>They turn off the affected feature with a <em>feature flag</em> (for example uploads), with no deploy needed.</span></li>
+      <li><span>If needed, they bump the global session version in the <em>revocation store</em>: everyone is signed out within seconds.</span></li>
+      <li><span>Secrets are rotated, and every action is recorded in the <em>audit archive</em>, which the app can't alter.</span></li></ol>
+      <button data-trace="n-admin,n-edge,n-flags,n-api,n-revoke,n-secrets,n-audit,n-monitor">Trace on map</button></div>
+    <div class="flowc"><h3>Restore after an incident</h3><div class="who">Backup &amp; disaster recovery</div><ol>
+      <li><span>During an outage, the <em>edge</em> serves the cached found-dog pages so finders can still reach owners, and <em>monitoring</em> updates the status page.</span></li>
+      <li><span>The <em>database</em> is restored to a point in time, or from the <em>off-site backup</em> in the separate account if the main one is compromised.</span></li>
+      <li><span>Files come back from <em>file storage</em> versions or the off-site copy. Record counts are checked before switching back.</span></li></ol>
+      <button data-trace="n-public,n-edge,n-api,n-db,n-files,n-backup,n-monitor">Trace on map</button></div>
   </div>
 
   <h2 id="services">Services and costs</h2>
@@ -398,7 +416,7 @@ Act as a security reviewer first. List the top three ways a malicious user could
 <script>
 // Connections between services: [from, to]
 const LINKS = [
-  ['n-pwa','n-edge'],['n-public','n-edge'],['n-partner','n-edge'],['n-admin','n-edge'],
+  ['n-pwa','n-edge'],['n-native','n-edge'],['n-public','n-edge'],['n-partner','n-edge'],['n-admin','n-edge'],
   ['n-edge','n-api'],
   ['n-api','n-auth'],['n-api','n-share'],['n-api','n-ai'],['n-api','n-nose'],
   ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-captcha'],['n-edge','n-flags'],['n-api','n-revoke'],['n-auth','n-revoke'],['n-api','n-audit'],['n-jobs','n-backup'],['n-api','n-replica'],
@@ -406,13 +424,14 @@ const LINKS = [
   ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai']
 ];
 const INFO = {
+  'n-native':'Later: the same web app wrapped with Capacitor for the App Store and Google Play, built locally on the Mac with Xcode and Android Studio. Adds native camera, push and Face ID prompts; talks to the same app server.',
   'n-pwa':'The owner and carer app: one responsive codebase that serves every mobile and desktop screen. It talks only to the app server.',
   'n-public':'Public pages need no login. They read only owner-approved fields, and are rate-limited at the edge.',
   'n-partner':'Breeders and professional carers use the same app with a partner role. Owners still control what partners can see.',
   'n-admin':'The internal admin and investor dashboards. Staff accounts only, with 2FA required. Admins see metadata, not owners\' private documents.',
-  'n-edge':'Hosting, CDN and firewall. Terminates HTTPS, caches static files, rate-limits sign-in and public pages.',
+  'n-edge':'Hosting, CDN and firewall. Enforces HTTPS and security headers, caches static files and a fallback copy of found-dog pages for outages, and rate-limits sign-in and public pages.',
   'n-api':'The app server checks who the user is and what they may do on every request, then calls the database and other services.',
-  'n-auth':'Passwordless sign-in: passkeys, magic links, Apple and Google, with optional 2FA. Revocation ends sessions everywhere.',
+  'n-auth':'Passwordless sign-in: passkeys confirmed with Face ID or Touch ID on the device (Dogument receives only a signature, never biometric data), magic links, Apple and Google. Short-lived sessions; revocation ends them everywhere.',
   'n-share':'Invites, roles, expiry and revocation, enforced by database row-level security, so even a bug in the UI can\'t leak data.',
   'n-ai':'The AI gateway builds prompts from permitted sections only, adds citations, blocks medical advice and logs every call.',
   'n-nose':'Dogument-owned matching service, isolated from the main app. Planned; accuracy trial needed first.',
@@ -438,8 +457,8 @@ const INFO = {
   'n-print':'Print partner for tags, ID cards and Life Books. After the pilot.',
   'n-maps':'The finder\'s browser shares a location pin, only with their permission.',
   'n-analytics':'Pseudonymous product analytics that power the pilot metrics (mobile 54, W11).',
-  'n-monitor':'Error tracking and uptime alerts, with personal data scrubbed.',
-  'n-ci':'GitHub holds the code. Actions runs tests and deploys after review.'
+  'n-monitor':'Error tracking, uptime alerts and a public status page used during incidents, with personal data scrubbed.',
+  'n-ci':'GitHub holds the code. Actions runs type checks, tests, access-rule tests, secret and licence scans, and database migrations, then deploys after review.'
 };
 const svg = document.getElementById('wires'), diagram = document.getElementById('diagram');
 function center(el, side){ const d = diagram.getBoundingClientRect(), r = el.getBoundingClientRect();
