@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Web UI concept (19 screens)</title>
+<title>Dogument — Web UI concept (20 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +157,36 @@ tr:last-child td{border-bottom:0}
 .node{transform-box:fill-box;transform-origin:center}
 .play .node{animation:pop .8s var(--spring) both;animation-delay:calc(var(--i)*120ms + 200ms)}
 
+
+/* ===== Nose-print screens 41–43 ===== */
+.np svg{display:block;width:100%;height:auto}
+.np .cell{fill:#3d2c23;stroke:#140d0a;stroke-width:1.4}
+.np .fp{fill:var(--gold);stroke:#fff;stroke-width:1;transform-box:fill-box;transform-origin:center}
+.play .np .fp{animation:pop .5s var(--spring) both;animation-delay:calc(var(--d)*70ms + 800ms)}
+.npcard{border-radius:26px;padding:18px;margin-top:14px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#3b2a1c,#14100d)}
+.npcard .np{width:230px;margin:6px auto 0;position:relative;z-index:1;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}
+.npcard .scanbar{position:absolute;left:0;right:0;height:3px;top:20%;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px var(--gold);z-index:2;opacity:0}
+.play .npcard .scanbar{animation:npscan 2.2s ease-in-out both .4s}
+@keyframes npscan{0%{top:12%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:82%;opacity:0}}
+.cmp{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;margin-top:18px}
+.cmp .np{background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:20px;padding:10px}
+.cmp .lbl{text-align:center;font-size:11.5px;color:var(--muted-fg);margin-top:6px;line-height:1.35}
+.cmp .lbl b{color:var(--fg)}
+.cmp .links{width:50px;height:100px;margin-top:-30px}
+.cmp .links path{stroke:var(--gold);stroke-width:2;fill:none;stroke-dasharray:70;stroke-dashoffset:70}
+.play .cmp .links path{animation:draw .5s ease both;--len:70}
+.play .cmp .links path:nth-child(1){animation-delay:1.3s}.play .cmp .links path:nth-child(2){animation-delay:1.45s}
+.play .cmp .links path:nth-child(3){animation-delay:1.6s}.play .cmp .links path:nth-child(4){animation-delay:1.75s}
+.match{margin-top:16px;border-radius:20px;padding:14px;background:linear-gradient(135deg,#166534,#15803d);color:#fff;box-shadow:0 16px 30px -14px rgba(21,128,61,.7)}
+.cert{background:#fff;border-radius:8px;padding:16px;box-shadow:0 20px 40px -18px rgba(28,25,23,.45);border-top:6px solid var(--gold)}
+.cert h4{font-family:var(--serif);font-size:24px;line-height:1;margin-top:4px}
+.cert .np{background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:10px;padding:6px}
+.kv{display:flex;flex-direction:column;gap:6px;font-size:11px;flex:1}
+.kv b{display:block;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+.vrow{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--muted)}
+.vrow span{color:var(--muted-fg)}
+.vrow:last-child{border-bottom:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -208,7 +238,7 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
 </svg>
 
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 40 screens</a><a class="on" href="web.html">Web · 19 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 43 screens</a><a class="on" href="web.html">Web · 20 screens</a></div></nav>
 <header class="page-head">
   <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
   <h1>The Life File, on a bigger screen.</h1>
@@ -656,6 +686,7 @@ tr:last-child td{border-bottom:0}
       <div class="ck"><span class="cb on"></span>Registered with the ICO (data protection fee paid)</div>
       <div class="ck"><span class="cb on"></span>Data hosted in the UK/EU</div>
       <div class="ck"><span class="cb on"></span>AI providers contractually barred from training on your data</div>
+      <div class="ck"><span class="cb on"></span>Nose-print templates owned and held by Dogument, encrypted, used only for verification</div>
       <div class="ck"><span class="cb"></span>Independent penetration test <span class="chip gold" style="margin-left:6px">Scheduled before public launch</span></div>
     </div>
     <div class="card rise" style="--i:7;padding:18px"><div class="h4">Your rights</div><div class="sub" style="line-height:2">Export all your data in one click<br>Delete your account and files<br>See who accessed your dog's file<br>Report a concern: <b style="color:var(--fg)">privacy@dogument.co.uk</b></div></div>
@@ -753,6 +784,46 @@ tr:last-child td{border-bottom:0}
   <div class="note-w rise" style="--i:6"><svg class="i"><use href="#i-alert"/></svg>Exploratory only. Any partner data product would need a DPIA, clear owner benefit, and founder and legal sign-off before it existed.</div>
 </div></div></div></section>
 
+
+<div class="grp"><h2>Nose-print identity</h2><p>W20 is the public side of the identity evidence pack (mobile screen 43). Police, insurers or vets enter a code to confirm a record is genuine, without seeing anything else in the Life File.</p></div>
+
+<!-- W20 VERIFY RECORD -->
+<section class="shot"><div class="cap"><div><div class="n">W20</div><h3>Verify an identity record</h3><p>Enter the code from a Dogument identity record to confirm it's genuine and unaltered. The nose-print data policy sits alongside: owned and held by Dogument, used only for verification, captured on iPhone, deletable on request.</p></div><div class="row"><div class="tags"><b>Police · insurers · vets</b><b>Verify · checks</b></div><button class="replay" data-t="w20">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w20"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/verify</div></div>
+<div class="vp" style="background:var(--bg);padding:36px 56px">
+  <div class="row rise" style="justify-content:space-between"><div class="logo" style="padding:0"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument Verify</div><span class="sub">For police, insurers, vets and solicitors</span></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:26px">
+    <div>
+      <div class="rise" style="--i:1;font-family:var(--serif);font-size:44px;font-weight:600;line-height:1">Check an identity record</div>
+      <div class="row rise" style="--i:2;margin-top:18px;gap:10px"><div class="field" style="flex:1"><div class="in" style="height:52px;font-size:18px;letter-spacing:.12em;font-weight:600;border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.14)">DGV-7Q4K-22M9</div></div><button class="btn primary" style="height:52px">Verify</button></div>
+      <div class="card pop" style="--i:6;margin-top:18px;padding:20px;border:1px solid #bbf7d0">
+        <div class="row"><div style="width:46px;height:46px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center"><svg class="i" style="width:24px;height:24px;stroke-width:2.6"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:18px">Genuine record</b><div class="sub">Issued by Dogument · not altered since 2 Dec 2026</div></div><span class="chip ok">Valid until 1 Jan 2027</span></div>
+        <div style="display:grid;grid-template-columns:150px 1fr;gap:18px;margin-top:18px;align-items:center">
+          <div class="np" data-seed="11" style="background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:14px;padding:8px"></div>
+          <div>
+            <div class="vrow"><span>Dog</span><b>Freddie · Miniature Dachshund · DG 0001</b></div>
+            <div class="vrow"><span>Microchip</span><b>··· 4471 (matches record)</b></div>
+            <div class="vrow"><span>Nose print enrolled</span><b>2 Dec 2026 · re-verified 3 times</b></div>
+            <div class="vrow"><span>Record holder since</span><b>14 Mar 2020</b></div>
+          </div>
+        </div>
+        <div class="note-w" style="background:#F6F2EC;border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-alert"/></svg>This confirms the record is genuine. It is not, on its own, legal proof of ownership. Owner contact details are not shown.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card rise" style="--i:3;padding:20px"><div class="h4">How nose-print data is handled</div>
+        <div class="ck"><span class="cb on"></span>Owned and held by Dogument, with no third-party database</div>
+        <div class="ck"><span class="cb on"></span>Stored as encrypted templates, never shown publicly</div>
+        <div class="ck"><span class="cb on"></span>Used only for ID verification, not tracking or lost-dog search</div>
+        <div class="ck"><span class="cb on"></span>Captured with the iPhone camera, with no extra hardware</div>
+        <div class="ck"><span class="cb on"></span>Deleted when the owner deletes the dog's file</div>
+        <div class="ck"><span class="cb"></span>Accuracy testing <span class="chip gold" style="margin-left:6px">Trial not yet started</span></div>
+      </div>
+      <div class="card rise" style="--i:4;padding:20px;margin-top:16px"><div class="h4">Check the dog in front of you</div><div class="sub" style="line-height:1.55">With the owner's consent, scan the dog's nose with an iPhone and compare it with this record. Android support is being assessed.</div><button class="btn light" style="margin-top:12px"><svg class="i"><use href="#i-search"/></svg>Compare with iPhone</button></div>
+    </div>
+  </div>
+</div></div></div></section>
+
 </main>
 <footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Web layouts of the same responsive app. Placeholder people and data. Motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
 
@@ -800,6 +871,26 @@ function play(id){
       const cur = x===p && c===Math.round(ch*100); s += `<div style="background:rgba(161,98,7,${(.1+a*.85).toFixed(2)});color:${a>.5?'#fff':'#1C1917'};${cur?'outline:2px solid #1C1917':''}">£${Math.round(v)}</div>`; }); });
     $('sens').innerHTML = s; }
   ['price','churn','attach','margin','members'].forEach(id => $(id).addEventListener('input', calc)); calc(); })();
+
+// Procedural nose-print graphic (decorative): textured "cobblestone" cells inside a nose shape
+document.querySelectorAll('.np').forEach((el, n) => {
+  let s = +el.dataset.seed || 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const id = 'npc' + n, nose = 'M100 8 C152 8 192 32 192 76 C192 118 156 142 100 142 C44 142 8 118 8 76 C8 32 48 8 100 8Z';
+  let cells = '', fps = '', pts = [];
+  for (let y = 10; y < 146; y += 8.2) for (let x = 6 + ((y / 8.2) % 2) * 4.5; x < 196; x += 9) {
+    const cx = x + (rnd() - .5) * 3.2, cy = y + (rnd() - .5) * 3.2, r = 3.4 + rnd() * 1.6;
+    cells += `<ellipse class="cell" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * (.8 + rnd() * .3)).toFixed(1)}"/>`;
+    pts.push([cx, cy]); }
+  if (el.dataset.fp) { let k = 0; const inside = ([x, y]) => ((x - 100) / 80) ** 2 + ((y - 70) / 52) ** 2 < 1 && !(((x - 62) / 30) ** 2 + ((y - 96) / 20) ** 2 < 1) && !(((x - 138) / 30) ** 2 + ((y - 96) / 20) ** 2 < 1);
+    pts.filter(inside).forEach((p, i) => { if (i % 9 === 4 && k < 16) fps += `<circle class="fp" style="--d:${k++}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4"/>`; }); }
+  el.innerHTML = `<svg viewBox="0 0 200 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="${nose}"/></clipPath>
+    <radialGradient id="${id}g" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#5a4235"/><stop offset="1" stop-color="#1c1410"/></radialGradient></defs>
+    <path d="${nose}" fill="url(#${id}g)"/><g clip-path="url(#${id})">${cells}
+    <path d="M38 96 C40 78 70 74 86 88 C92 96 84 112 66 112 C52 112 40 106 38 96Z" fill="#060403"/>
+    <path d="M162 96 C160 78 130 74 114 88 C108 96 116 112 134 112 C148 112 160 106 162 96Z" fill="#060403"/>
+    <path d="M100 112 L100 142" stroke="#0d0907" stroke-width="3"/></g>
+    <path d="${nose}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>${fps}</svg>`;
+});
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.seen){ e.target.dataset.seen=1; play(e.target.id); } }), {threshold:.3});
 document.querySelectorAll('.browser').forEach(b => io.observe(b));

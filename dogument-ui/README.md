@@ -5,8 +5,8 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `mobile.html` | 40 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner) |
-| `web.html` | 19 desktop screens: core product, admin, investor and partner views |
+| `mobile.html` | 43 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print) |
+| `web.html` | 20 desktop screens: core product, admin, investor, partner and verification views |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -32,11 +32,23 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, partners:** Breeder handover (new owner accepts)
 
+**Mobile, nose-print identity:** Nose print profile · Handover verification · Identity evidence pack
+
 **Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 
 **Web, investor & VC:** Pilot metrics (funnel, cohorts) · Growth loop · Research insights · Unit economics model (interactive sliders) · Trust centre · Data room index
 
 **Web, partners & B2B:** Breeder & rescue portal · Dogument for Business · Partner insights (opt-in, aggregated)
+
+**Web, nose-print identity:** Verify an identity record
+
+## Nose-print principles
+
+- Dogument owns and holds the nose-print templates. There is no third-party database.
+- Used for ID verification only (breeder handover, disputes, insurer checks), not lost-dog search.
+- Captured with the iPhone camera. Android support is to be assessed.
+- Not yet trialled, so match figures in the mock-ups are illustrative.
+- Never a replacement for a microchip, and not, on its own, legal proof of ownership.
 
 ## AI principles
 
