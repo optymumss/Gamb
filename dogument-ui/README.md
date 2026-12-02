@@ -8,6 +8,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, containment and hardening, backup and disaster recovery, launch compliance, hosting phases and app stores, building with Claude Code |
 | `workflows.html` | 19 user journeys, step by step, linking each mobile screen to its desktop version |
 | `docs/CLAUDE.starter.md` | Starter instructions for Claude Code on the real app repo: stack, commands, security rules, AI guardrails, threat-model-first workflow |
+| `tools/walk_journeys.js` | Browser test (Playwright): follows the "next" links for every journey on both mobile and desktop and checks the route matches the Workflows page |
 | `tools/build.py` | Single source of truth for the journeys: regenerates workflows.html and the previous/next links under every screen, and fails if any screen is missing |
 | `mobile.html` | 76 mobile screens: every desktop screen has a mobile version except the admin dashboard |
 | `web.html` | 69 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
