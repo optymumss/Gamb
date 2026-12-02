@@ -34,7 +34,7 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, nose-print identity:** Nose print profile · Handover verification · Identity evidence pack
 
-**Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
+**Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Temporary or permanent (working tabs) · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
 
 **Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 

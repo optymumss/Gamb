@@ -518,6 +518,10 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 .screen[style*="E7E3DC"] .bottom-cta{--cta-bg:#E7E3DC}
 #s25 .bottom-cta::before,#s30 .bottom-cta::before{display:none}
 #s21 .bottom-cta,#s14 .bottom-cta{--cta-bg:var(--bg)}
+.pane[hidden]{display:none}
+.pane.in{animation:rise .55s var(--spring) both}
+.seg2 span{cursor:pointer;transition:background .35s var(--spring),color .3s,box-shadow .3s}
+.seg2 span:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1556,19 +1560,32 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 
 <!-- 50 REHOMING ROUTE -->
 <section class="frame"><div class="phone" id="s50"><div class="screen"><div class="body">
-  <div class="navbar"><span class="back">Cancel</span><b>Rehoming</b><span class="r"></span></div>
-  <div class="lt sm rise">Finding Freddie a new home</div>
-  <div class="sub rise" style="--i:1;font-size:13.5px;margin-top:6px;line-height:1.45">This is a permanent change of owner. If you'll be back for her, however long you're away, temporary care is the better choice.</div>
-  <div class="seg2 rise" style="--i:2"><span>Temporary</span><span class="on">Permanent</span></div>
-  <div class="sec-h rise" style="--i:3">Who will she go to?</div>
-  <div class="route rise on" style="--i:4"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><div style="flex:1"><b>Someone I know</b><small>Choose from your Care Circle or invite someone</small></div><div class="radio on"></div></div>
-  <div class="route rise" style="--i:5"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b>A partner rescue</b><small>They'll find and vet an adopter, with her Life File</small></div><div class="radio"></div></div>
-  <div class="glist rise" style="--i:6;margin-top:12px"><div class="li"><div class="avatar" style="width:38px;height:38px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Has cared for her for 12 weeks</small></div><span class="chip ok">Suggested</span></div></div>
-  <div class="note rise" style="--i:7;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Dogument doesn't list dogs publicly. This keeps out scams and resellers and protects her welfare.</span></div>
+  <div class="navbar"><span class="back">Cancel</span><b>Care arrangement</b><span class="r"></span></div>
+  <div class="lt sm rise" id="s50title">Finding Freddie a new home</div>
+  <div class="sub rise" id="s50lede" style="--i:1;font-size:13.5px;margin-top:6px;line-height:1.45">This is a permanent change of owner. If you'll be back for her, however long you're away, choose Temporary.</div>
+  <div class="seg2 rise" style="--i:2" role="tablist" aria-label="Type of arrangement"><span role="tab" tabindex="0" data-pane="temp" aria-selected="false">Temporary</span><span role="tab" tabindex="0" data-pane="perm" class="on" aria-selected="true">Permanent</span></div>
+  <div class="pane" data-pane="perm">
+    <div class="sec-h rise" style="--i:3">Who will she go to?</div>
+    <div class="route rise on" style="--i:4"><div class="icb"><svg class="i"><use href="#i-users"/></svg></div><div style="flex:1"><b>Someone I know</b><small>Choose from your Care Circle or invite someone</small></div><div class="radio on"></div></div>
+    <div class="route rise" style="--i:5"><div class="icb"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b>A partner rescue</b><small>They'll find and vet an adopter, with her Life File</small></div><div class="radio"></div></div>
+    <div class="glist rise" style="--i:6;margin-top:12px"><div class="li"><div class="avatar" style="width:38px;height:38px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>Has cared for her for 12 weeks</small></div><span class="chip ok">Suggested</span></div></div>
+    <div class="note rise" style="--i:7;margin-top:12px"><svg class="i"><use href="#i-shield"/></svg><span>Dogument doesn't list dogs publicly. This keeps out scams and resellers and protects her welfare.</span></div>
+  </div>
+  <div class="pane" data-pane="temp" hidden>
+    <div class="sec-h">Temporary care · any length</div>
+    <div class="glist">
+      <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">You stay her owner</div></div>
+      <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Carer's access ends on the date you set<small>Extend or end early any time</small></div></div>
+      <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Vet authorisation, supplies, check-ins</div></div>
+      <div class="li"><div class="icb green"><svg class="i"><use href="#i-check"/></svg></div><div class="t">Tag and microchip stay in your name</div></div>
+    </div>
+    <div class="glist" style="margin-top:12px"><div class="li"><div class="avatar" style="width:38px;height:38px;background:#44403C">MK</div><div class="t">Morgan Kaye<small>In your Care Circle</small></div><span class="chip ok">Suggested</span></div></div>
+    <div class="note" style="margin-top:12px"><svg class="i"><use href="#i-clock"/></svg><span>Not sure? Start with temporary care. You can make it permanent later.</span></div>
+  </div>
 </div>
-<div class="bottom-cta"><button class="btn primary rise" style="--i:8">Continue with Morgan</button></div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:8" id="s50cta">Continue with Morgan</button></div>
 </div></div>
-<div class="cap"><div class="n">50</div><h3>Rehoming: choose a route</h3><p>The owner confirms this is permanent, then picks someone they know or a partner rescue. No public listings, which avoids scams, reselling and welfare risks. The long-stay carer is suggested, since they already know the dog.</p><div class="tags"><b>Owner</b><b>Segmented · radios</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
+<div class="cap"><div class="n">50</div><h3>Choose: temporary or permanent</h3><p>One screen, two working tabs. <b>Permanent</b> shows the rehoming routes (someone the owner knows or a partner rescue, never a public listing). <b>Temporary</b> summarises temporary care for any length of time and leads to the plan (screen 47). Tap the tabs to switch; the demo flips between them.</p><div class="tags"><b>Owner</b><b>Working tabs</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
 
 <!-- 51 REHOMING CHECKLIST -->
 <section class="frame"><div class="phone" id="s51"><div class="screen"><div class="body">
@@ -1644,6 +1661,7 @@ const seq = {
           en.classList.toggle('on', lang==='en'); pl.classList.toggle('on', lang==='pl'); };
         en.classList.remove('on'); pl.classList.add('on'); items.forEach(t => t.textContent = t.dataset.pl);
         later('s37', () => set('en'), 2200); later('s37', () => set('pl'), 4200); },
+  s50(){ s50show('perm'); later('s50', () => s50show('temp'), 2600); later('s50', () => s50show('perm'), 5200); },
   s7(){ const tasks = [...document.querySelectorAll('#s7 .task')], p = document.getElementById('s7pill'), tabs=[...document.querySelectorAll('#s7 .seg div')];
         tasks.forEach(t => t.classList.remove('done')); p.style.transform='translateX(0)'; tabs.forEach((t,i)=>t.classList.toggle('on',i===0));
         later('s7', () => tasks[0].classList.add('done'), 1300);
@@ -1704,6 +1722,16 @@ document.querySelectorAll('.np').forEach((el, n) => {
     <path d="${nose}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>${fps}</svg>`;
 });
 
+// Screen 50: working Temporary / Permanent tabs
+const s50 = { title:{perm:'Finding Freddie a new home', temp:'Arranging temporary care'},
+  lede:{perm:"This is a permanent change of owner. If you'll be back for her, however long you're away, choose Temporary.", temp:"You'll be back for her, so you stay her owner. There's no time limit."},
+  cta:{perm:'Continue with Morgan', temp:'Plan temporary care'} };
+function s50show(k){ const ph=document.getElementById('s50');
+  ph.querySelectorAll('.seg2 span').forEach(t => { const on=t.dataset.pane===k; t.classList.toggle('on',on); t.setAttribute('aria-selected',on); });
+  ph.querySelectorAll('.pane').forEach(p => { const on=p.dataset.pane===k; p.hidden=!on; p.classList.remove('in'); if(on){ void p.offsetWidth; p.classList.add('in'); } });
+  document.getElementById('s50title').textContent=s50.title[k]; document.getElementById('s50lede').textContent=s50.lede[k]; document.getElementById('s50cta').textContent=s50.cta[k]; }
+document.querySelectorAll('#s50 .seg2 span').forEach(t => { t.addEventListener('click', () => { clear('s50'); s50show(t.dataset.pane); });
+  t.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); clear('s50'); s50show(t.dataset.pane); } }); });
 function play(id){
   const ph = document.getElementById(id); clear(id);
   ph.classList.remove('play'); void ph.offsetWidth; ph.classList.add('play');
