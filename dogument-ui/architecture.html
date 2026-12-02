@@ -162,12 +162,12 @@ h2[id]{scroll-margin-top:80px}
   <h2 id="flows">Key flows</h2>
   <p class="sec-lede">How the most important journeys move through the services. "Trace" highlights the path on the map above.</p>
   <div class="flows">
-    <div class="flowc"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 7 · web W5 → W48 → W6</div><ol>
+    <div class="flowc"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 9 → 64 → 7 · web W5 → W48 → W1 → W57 → W6</div><ol>
       <li><span>Owner picks sections and an end date. The <em>app server</em> stores an invite with a random, single-use token in the <em>database</em>.</span></li>
       <li><span><em>Email</em> sends the link. The token expires and can be revoked.</span></li>
-      <li><span>Carer signs in through <em>authentication</em>. The <em>sharing</em> rules grant read access to the chosen sections only, until the end date.</span></li>
+      <li><span>The carer signs in or creates an account through <em>authentication</em> and accepts the terms, which are saved in <em>consent records</em>. The <em>sharing</em> rules then grant read access to the chosen sections only, until the end date.</span></li>
       <li><span>Every page load re-checks access in the database. The <em>audit log</em> records views.</span></li></ol>
-      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-auth">Trace on map</button></div>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-auth,n-consent">Trace on map</button></div>
     <div class="flowc"><h3>Owner revokes access</h3><div class="who">Care Circle · mobile 6 → 11 · web W5 → W49</div><ol>
       <li><span>Owner taps Revoke. The <em>app server</em> deletes the grant in the <em>database</em>.</span></li>
       <li><span>The <em>session revocation store</em> marks the carer's sessions as revoked, and <em>authentication</em> cancels their refresh tokens. Every request checks the store, so access ends within seconds, even for tokens that haven't expired yet.</span></li>
