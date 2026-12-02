@@ -139,6 +139,72 @@ def cards(mob):
         out.append(f'<section class="flow" style="--i:{i}"><div class="fh"><span class="no">{i+1:02d}</span><div><h2>{e(title)}</h2><div class="who">{e(who_l)}</div></div></div><div class="steps">' + sep.join(chips) + '</div></section>')
     return '\n'.join(out)
 
+# ---------------------------------------------------------------------------
+# Consistency checks: hand-written references must agree with JOURNEYS
+# ---------------------------------------------------------------------------
+def pairs():
+    """All (mobile, desktop) pairings that appear in any journey step."""
+    out = set()
+    for _, _, steps, *_k in JOURNEYS:
+        for _, mn, wn in steps:
+            if mn and wn: out.add((mn, wn))
+    return out
+
+def _nums(text):
+    return [int(x) for x in re.findall(r'\d+', text)]
+
+def consistency(msrc, wsrc, fsrc, isrc, asrc, rsrc, mob, web):
+    errs = []
+    P = pairs()
+    m_of_w, w_of_m = {}, {}
+    for a, b in P:
+        w_of_m.setdefault(a, set()).add(b); m_of_w.setdefault(b, set()).add(a)
+    # 1. Desktop captions: "Desktop version of mobile screen(s) 12 and 13" / "Desktop counterpart of mobile screen 30"
+    for wn in sorted(web):
+        bpos = wsrc.index(f'class="browser" id="w{wn}"'); sec = wsrc.rfind('<section class="shot">', 0, bpos)
+        cap = re.sub(r'<!--jnav-->.*?<!--/jnav-->', '', wsrc[sec:bpos], flags=re.S)
+        for mm in re.finditer(r'(?:Desktop version|desktop version|Desktop counterpart) of mobile screens? ([\d,\sand–-]+)', cap):
+            for n in _nums(mm.group(1)):
+                if n not in m_of_w.get(wn, set()):
+                    errs.append(f'W{wn} caption says mobile {n}, but journeys pair W{wn} with {sorted(m_of_w.get(wn, []))}')
+    # 2. Mobile captions: "Mobile version of W11"
+    for mn, sid in mob.items():
+        s = msrc.index(f'id="{sid}"'); e = msrc.index('</section>', s)
+        cap = re.sub(r'<!--jnav-->.*?<!--/jnav-->', '', msrc[s:e], flags=re.S)
+        for mm in re.finditer(r'Mobile version of (W\d+(?:\s*(?:and|,)\s*W\d+)*)', cap):
+            for n in _nums(mm.group(1)):
+                if n not in w_of_m.get(mn, set()):
+                    errs.append(f'mobile {mn} caption says W{n}, but journeys pair it with {sorted(w_of_m.get(mn, []))}')
+    # 3. Architecture flows: "mobile 5 → 10 → 7 · web W5 → W48 → W6"
+    for mm in re.finditer(r'<div class="who">[^<]*?mobile ([\d →]+) · web ([W\d →]+)</div>', asrc):
+        ms, ws = _nums(mm.group(1)), _nums(mm.group(2))
+        if len(ms) != len(ws):
+            errs.append(f'architecture flow lists {len(ms)} mobile but {len(ws)} desktop steps: {mm.group(0)[18:90]}')
+            continue
+        for a, b in zip(ms, ws):
+            if (a, b) not in P: errs.append(f'architecture flow pairs mobile {a} with W{b}, which no journey does')
+    # 4. Counts shown to readers
+    nm, nw, nj = len(mob), len(web), len(JOURNEYS)
+    for name, src in [('mobile.html', msrc), ('web.html', wsrc), ('workflows.html', fsrc)]:
+        for x in re.findall(r'Mobile · (\d+) screens', src):
+            if int(x) != nm: errs.append(f'{name} nav says {x} mobile screens, actual {nm}')
+        for x in re.findall(r'Web · (\d+) screens', src):
+            if int(x) != nw: errs.append(f'{name} nav says {x} web screens, actual {nw}')
+    for label, actual in [('Mobile screens', nm), ('Web screens', nw), ('Workflows', nj)]:
+        mm = re.search(r'<div class="n">(\d+)</div><h2>' + label + '</h2>', isrc)
+        if mm and int(mm.group(1)) != actual: errs.append(f'index.html card says {mm.group(1)} {label}, actual {actual}')
+    for x in re.findall(r'\| `mobile.html` \| (\d+) mobile screens', rsrc):
+        if int(x) != nm: errs.append(f'README says {x} mobile screens, actual {nm}')
+    for x in re.findall(r'\| `web.html` \| (\d+) desktop screens', rsrc):
+        if int(x) != nw: errs.append(f'README says {x} desktop screens, actual {nw}')
+    for x in re.findall(r'\| `workflows.html` \| (\d+) user journeys', rsrc):
+        if int(x) != nj: errs.append(f'README says {x} journeys, actual {nj}')
+    words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty']
+    mm = re.search(r'<h1>(\w+) journeys, two layouts\.</h1>', fsrc)
+    if mm and nj < len(words) and mm.group(1) != words[nj]:
+        errs.append(f'workflows.html headline says "{mm.group(1)} journeys", actual {nj}')
+    return errs
+
 def main():
     mpath, wpath, fpath = ROOT / 'mobile.html', ROOT / 'web.html', ROOT / 'workflows.html'
     msrc, wsrc, fsrc = mpath.read_text(), wpath.read_text(), fpath.read_text()
@@ -154,7 +220,12 @@ def main():
     fsrc = re.sub(r'<!--cards-->.*?<!--/cards-->', '<!--cards-->\n' + cards(mob) + '\n<!--/cards-->', fsrc, flags=re.S)
     fsrc = re.sub(r'<div class="ok">.*?</div>', f'<div class="ok">✓ All {len(mob)} mobile and {len(web)} desktop screens appear in a journey · every step exists in both versions except the admin dashboard (desktop only) · every screen links to its previous and next step</div>', fsrc, count=1, flags=re.S)
     fpath.write_text(fsrc)
-    print(f'OK: {len(JOURNEYS)} journeys, {len(mob)} mobile screens, {len(web)} desktop screens')
+    msrc2, wsrc2, fsrc2 = mpath.read_text(), wpath.read_text(), fpath.read_text()
+    isrc = (ROOT / 'index.html').read_text(); asrc = (ROOT / 'architecture.html').read_text(); rsrc = (ROOT / 'README.md').read_text()
+    cerrs = consistency(msrc2, wsrc2, fsrc2, isrc, asrc, rsrc, mob, web)
+    if cerrs:
+        print('Consistency problems:'); [print(' -', x) for x in cerrs]; sys.exit(2)
+    print(f'OK: {len(JOURNEYS)} journeys, {len(mob)} mobile screens, {len(web)} desktop screens, all references consistent')
 
 if __name__ == '__main__':
     main()

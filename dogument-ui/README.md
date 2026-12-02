@@ -15,7 +15,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 
 ## Updating the journeys
 
-Edit the `JOURNEYS` list in `tools/build.py`, then run `python3 tools/build.py` from this folder. It checks that every screen exists in both versions (except the admin dashboard) and rewrites the navigation.
+Edit the `JOURNEYS` list in `tools/build.py`, then run `python3 tools/build.py` from this folder. It checks that every screen exists in both versions (except the admin dashboard), rewrites the navigation, and checks that captions, architecture flows and screen counts still match the journeys. It stops with a list of problems if anything disagrees.
 
 ## View it
 
