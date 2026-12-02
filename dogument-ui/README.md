@@ -5,7 +5,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `mobile.html` | 52 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 9 letter / long stay / rehoming) |
+| `mobile.html` | 53 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 10 letter / temporary care / rehoming) |
 | `web.html` | 36 desktop screens: core product, admin, investor, partner, verification, letter, temporary care, rehoming and AI |
 | `screenshots/` | Static PNG previews |
 
@@ -34,7 +34,7 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Mobile, nose-print identity:** Nose print profile · Handover verification · Identity evidence pack
 
-**Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route (links to temporary care) · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
+**Mobile, letter, temporary care & rehoming:** Letter quick questions · Letter AI draft with live facts · Letter release settings · Arrange care start (temporary or permanent?) · Temporary care plan · Vet authorisation letter · Temporary care check-ins · Rehoming route (links to temporary care) · Transfer checklist (nose print, microchip keeper, 24h cooling-off) · New owner accepts
 
 **Web, core:** Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 

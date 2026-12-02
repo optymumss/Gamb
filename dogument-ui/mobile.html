@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Mobile UI concept (52 screens)</title>
+<title>Dogument — Mobile UI concept (53 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -518,6 +518,12 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 .screen[style*="E7E3DC"] .bottom-cta{--cta-bg:#E7E3DC}
 #s25 .bottom-cta::before,#s30 .bottom-cta::before{display:none}
 #s21 .bottom-cta,#s14 .bottom-cta{--cta-bg:var(--bg)}
+.choice{margin-top:14px;padding:14px;border-radius:20px;background:#fff;border:1.5px solid var(--border);cursor:pointer;transition:border-color .3s,box-shadow .3s,transform .35s var(--spring)}
+.choice:active{transform:scale(.98)}
+.choice.on{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.1)}
+.choice b{font-size:15.5px;display:block} .choice small{font-size:12px;color:var(--muted-fg)}
+.choice .mini{font-size:12px;color:var(--secondary);margin-top:10px;padding-top:10px;border-top:1px solid var(--muted);line-height:1.4}
+.choice:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .altlink{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);border:1px solid #ecd9b2;color:#5c3d0c;font-size:13px;line-height:1.4;text-decoration:none;min-height:44px}
 .altlink svg{color:var(--accent);flex:none} .altlink .chev{width:16px;height:16px}
 .altlink:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -531,7 +537,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 52 screens</a><a href="web.html">Web · 36 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a class="on" href="mobile.html">Mobile · 53 screens</a><a href="web.html">Web · 36 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -584,8 +590,8 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 
 <header class="page-head">
   <div class="eyebrow">Dogument · Product concept · Responsive web app (PWA)</div>
-  <h1>Fifty-two screens, one Life File.</h1>
-  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, and 9 screens for the personal letter, long stays and rehoming. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
+  <h1>Fifty-three screens, one Life File.</h1>
+  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, and 10 screens for the personal letter, temporary care and rehoming. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
   <div class="legend"><span>Spring physics (SwiftUI-like)</span><span>Blur-on-enter stagger</span><span>Sheet + card-stack depth</span><span>Swipe-to-revoke</span><span>Respects reduced motion</span><span>44px touch targets</span></div>
 </header>
 
@@ -1438,7 +1444,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 <div class="cap"><div class="n">43</div><h3>Identity evidence pack</h3><p>For theft disputes or insurer checks: a dated record combining the nose print, microchip and Life File history, with a verification code anyone can check. The wording stays careful ("not, on its own, legal proof of ownership"), matching Dogument's own position.</p><div class="tags"><b>Owner · evidence</b><b>Rise</b></div><button class="replay" data-t="s43">↻ Replay</button></div></section>
 
 
-<div class="group-h"><h2>Personal letter, temporary care &amp; rehoming</h2><p>Screens 44–52. The letter is built from the Life File plus a few quick questions, with AI drafting and the owner approving. There is no time limit. What matters is whether the arrangement is <b>temporary</b> (ownership stays with the owner, for any length of time) or <b>permanent</b> (ownership transfers). Temporary care is organised with someone the owner trusts (Dogument doesn't supply sitters). Rehoming goes to someone the owner knows or a partner rescue, never a public listing.</p></div>
+<div class="group-h"><h2>Personal letter, temporary care &amp; rehoming</h2><p>Screens 44–53. The letter is built from the Life File plus a few quick questions, with AI drafting and the owner approving. There is no time limit. What matters is whether the arrangement is <b>temporary</b> (ownership stays with the owner, for any length of time) or <b>permanent</b> (ownership transfers). Temporary care is organised with someone the owner trusts (Dogument doesn't supply sitters). Rehoming goes to someone the owner knows or a partner rescue, never a public listing.</p></div>
 
 <!-- 44 LETTER QUESTIONS -->
 <section class="frame"><div class="phone" id="s44"><div class="screen"><div class="body">
@@ -1501,6 +1507,23 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 <div class="cap"><div class="n">46</div><h3>Letter: release settings</h3><p>The owner chooses when the letter opens (always, when First 24 starts, or only after a nominated person confirms the owner can't care for the dog) and who can read it. Private from short-term sitters by default, with version history.</p><div class="tags"><b>Owner</b><b>Radios · toggles</b></div><button class="replay" data-t="s46">↻ Replay</button></div></section>
 
 <!-- 47 LONG STAY PLAN -->
+<section class="frame"><div class="phone" id="s53"><div class="screen"><div class="body">
+  <div class="navbar"><span class="back"><svg class="i"><use href="#i-chev"/></svg>Care Circle</span><b>Arrange care</b><span class="r"></span></div>
+  <div class="center rise" style="--i:1;margin-top:10px"><div class="lt sm">Will you be coming back for her?</div><div class="sub" style="font-size:13.5px;margin-top:6px;line-height:1.45">There's no time limit. Two weeks or six months, it only matters whether you stay her owner.</div></div>
+  <div class="choice on rise" style="--i:2" data-k="temp" role="radio" aria-checked="true" tabindex="0">
+    <div class="row"><div class="icb" style="width:42px;height:42px;border-radius:12px"><svg class="i"><use href="#i-cal"/></svg></div><div style="flex:1"><b>Yes · temporary care</b><small>Any length of time · you stay her owner</small></div><div class="radio on"></div></div>
+    <div class="mini">Carer's access ends on your date · vet letter · check-ins</div>
+  </div>
+  <div class="choice rise" style="--i:3" data-k="perm" role="radio" aria-checked="false" tabindex="0">
+    <div class="row"><div class="icb" style="width:42px;height:42px;border-radius:12px;background:#FDF2F8;color:#9d174d"><svg class="i"><use href="#i-heart"/></svg></div><div style="flex:1"><b>No · find her a new home</b><small>Permanent · ownership transfers</small></div><div class="radio"></div></div>
+    <div class="mini">Life File and letter go with her · nose-print check · 24h to change your mind</div>
+  </div>
+  <div class="note rise" style="--i:4;margin-top:12px"><svg class="i"><use href="#i-clock"/></svg><span>Not sure? Choose temporary care. You can make it permanent later.</span></div>
+</div>
+<div class="bottom-cta"><button class="btn primary rise" style="--i:5" id="s53cta">Plan temporary care</button></div>
+</div></div>
+<div class="cap"><div class="n">47</div><h3>Arrange care: start</h3><p>The single starting question: "Will you be coming back for her?" Yes leads to temporary care (48–50) for any length of time; No leads to rehoming (51–53). No time limit, just whether ownership stays or transfers. Tap either card; the demo switches between them.</p><div class="tags"><b>Owner</b><b>Choice cards</b></div><button class="replay" data-t="s53">↻ Replay</button></div></section>
+
 <section class="frame"><div class="phone" id="s47"><div class="screen"><div class="body">
   <div class="navbar"><span class="back">Cancel</span><b>Temporary care</b><span class="r">Next</span></div>
   <div class="lt sm rise">Plan Freddie's stay</div>
@@ -1519,7 +1542,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     <div class="li"><div class="icb"><svg class="i"><use href="#i-shield"/></svg></div><div class="t">Check my insurance covers this</div><svg class="i chev"><use href="#i-chev"/></svg></div>
   </div>
 </div></div></div>
-<div class="cap"><div class="n">47</div><h3>Temporary care: plan</h3><p>For any length of time, whether a fortnight or six months: choose a trusted carer, set the dates, and agree supplies, money, check-ins and vet permissions up front. It stays clearly temporary, and the owner remains the owner. Access expires automatically at the end.</p><div class="tags"><b>Owner</b><b>Date span · toggles</b></div><button class="replay" data-t="s47">↻ Replay</button></div></section>
+<div class="cap"><div class="n">48</div><h3>Temporary care: plan</h3><p>For any length of time, whether a fortnight or six months: choose a trusted carer, set the dates, and agree supplies, money, check-ins and vet permissions up front. It stays clearly temporary, and the owner remains the owner. Access expires automatically at the end.</p><div class="tags"><b>Owner</b><b>Date span · toggles</b></div><button class="replay" data-t="s47">↻ Replay</button></div></section>
 
 <!-- 48 VET AUTHORISATION -->
 <section class="frame"><div class="phone" id="s48"><div class="screen" style="background:#E7E3DC"><div class="body" style="padding-bottom:120px">
@@ -1539,7 +1562,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta row" style="gap:10px"><button class="btn light rise" style="--i:3"><svg class="i"><use href="#i-file"/></svg>PDF</button><button class="btn primary rise" style="--i:4"><svg class="i"><use href="#i-link"/></svg>Share with Morgan</button></div>
 </div></div>
-<div class="cap"><div class="n">48</div><h3>Temporary care: vet authorisation</h3><p>A signed letter letting the carer approve treatment up to a set amount, with the medical history attached. It removes the "the owner's abroad and unreachable" problem for vets. The signature draws itself in.</p><div class="tags"><b>Owner · vet</b><b>Signature draw</b></div><button class="replay" data-t="s48">↻ Replay</button></div></section>
+<div class="cap"><div class="n">49</div><h3>Temporary care: vet authorisation</h3><p>A signed letter letting the carer approve treatment up to a set amount, with the medical history attached. It removes the "the owner's abroad and unreachable" problem for vets. The signature draws itself in.</p><div class="tags"><b>Owner · vet</b><b>Signature draw</b></div><button class="replay" data-t="s48">↻ Replay</button></div></section>
 
 <!-- 49 LONG STAY CHECK-INS -->
 <section class="frame"><div class="phone" id="s49"><div class="screen"><div class="body">
@@ -1559,7 +1582,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </div>
   <div class="row rise" style="--i:6;gap:10px;margin-top:14px"><button class="btn light">End early</button><button class="btn primary">Extend stay</button></div>
 </div></div></div>
-<div class="cap"><div class="n">49</div><h3>Temporary care: check-ins</h3><p>Progress through the stay, an AI weekly summary from the carer's updates, and supply warnings before anything runs out. One tap to extend or end early. Extending never changes ownership. If the owner decides it should become permanent, that leads to rehoming.</p><div class="tags"><b>Owner</b><b>Progress ring · summary</b></div><button class="replay" data-t="s49">↻ Replay</button></div></section>
+<div class="cap"><div class="n">50</div><h3>Temporary care: check-ins</h3><p>Progress through the stay, an AI weekly summary from the carer's updates, and supply warnings before anything runs out. One tap to extend or end early. Extending never changes ownership. If the owner decides it should become permanent, that leads to rehoming.</p><div class="tags"><b>Owner</b><b>Progress ring · summary</b></div><button class="replay" data-t="s49">↻ Replay</button></div></section>
 
 <!-- 50 REHOMING ROUTE -->
 <section class="frame"><div class="phone" id="s50"><div class="screen"><div class="body">
@@ -1575,7 +1598,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn primary rise" style="--i:8">Continue with Morgan</button></div>
 </div></div>
-<div class="cap"><div class="n">50</div><h3>Rehoming: choose a route</h3><p>Rehoming only: someone the owner knows or a partner rescue, never a public listing. Owners who will be coming back get a clear link to temporary care (screens 47–49) instead of a duplicate flow here. On this page the link jumps to screen 47.</p><div class="tags"><b>Owner</b><b>Radios · link out</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
+<div class="cap"><div class="n">51</div><h3>Rehoming: choose a route</h3><p>Rehoming only: someone the owner knows or a partner rescue, never a public listing. Owners who will be coming back get a clear link to temporary care (screens 48–50) instead of a duplicate flow here. On this page the link jumps to screen 48.</p><div class="tags"><b>Owner</b><b>Radios · link out</b></div><button class="replay" data-t="s50">↻ Replay</button></div></section>
 
 <!-- 51 REHOMING CHECKLIST -->
 <section class="frame"><div class="phone" id="s51"><div class="screen"><div class="body">
@@ -1594,7 +1617,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn danger rise" style="--i:5">Cancel transfer</button></div>
 </div></div>
-<div class="cap"><div class="n">51</div><h3>Rehoming: transfer checklist</h3><p>Identity confirmed by nose print, the file and letter included, the legal microchip keeper update tracked, insurance reminded, and a 24-hour cooling-off period before anything becomes permanent, because rehoming is emotional and final.</p><div class="tags"><b>Owner</b><b>Checks · countdown</b></div><button class="replay" data-t="s51">↻ Replay</button></div></section>
+<div class="cap"><div class="n">52</div><h3>Rehoming: transfer checklist</h3><p>Identity confirmed by nose print, the file and letter included, the legal microchip keeper update tracked, insurance reminded, and a 24-hour cooling-off period before anything becomes permanent, because rehoming is emotional and final.</p><div class="tags"><b>Owner</b><b>Checks · countdown</b></div><button class="replay" data-t="s51">↻ Replay</button></div></section>
 
 <!-- 52 NEW OWNER ACCEPTS -->
 <section class="frame"><div class="phone" id="s52"><div class="screen"><div class="body">
@@ -1613,7 +1636,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </div>
 <div class="bottom-cta"><button class="btn gold rise" style="--i:5">Yes, I'll be her owner</button><button class="btn rise" style="--i:6;background:transparent;color:var(--muted-fg);min-height:44px;margin-top:4px">Not right now</button></div>
 </div></div>
-<div class="cap"><div class="n">52</div><h3>Rehoming: new owner accepts</h3><p>The receiving side: a heartfelt invitation, an excerpt from the letter, and exactly what transfers (Life File, tag) and what they need to do (microchip). After acceptance, the original owner's access ends unless the new owner invites them back.</p><div class="tags"><b>New owner</b><b>Conic glow · pop</b></div><button class="replay" data-t="s52">↻ Replay</button></div></section>
+<div class="cap"><div class="n">53</div><h3>Rehoming: new owner accepts</h3><p>The receiving side: a heartfelt invitation, an excerpt from the letter, and exactly what transfers (Life File, tag) and what they need to do (microchip). After acceptance, the original owner's access ends unless the new owner invites them back.</p><div class="tags"><b>New owner</b><b>Conic glow · pop</b></div><button class="replay" data-t="s52">↻ Replay</button></div></section>
 
 </main>
 
@@ -1651,6 +1674,7 @@ const seq = {
           en.classList.toggle('on', lang==='en'); pl.classList.toggle('on', lang==='pl'); };
         en.classList.remove('on'); pl.classList.add('on'); items.forEach(t => t.textContent = t.dataset.pl);
         later('s37', () => set('en'), 2200); later('s37', () => set('pl'), 4200); },
+  s53(){ s53pick('temp'); later('s53', () => s53pick('perm'), 2600); later('s53', () => s53pick('temp'), 5000); },
   s7(){ const tasks = [...document.querySelectorAll('#s7 .task')], p = document.getElementById('s7pill'), tabs=[...document.querySelectorAll('#s7 .seg div')];
         tasks.forEach(t => t.classList.remove('done')); p.style.transform='translateX(0)'; tabs.forEach((t,i)=>t.classList.toggle('on',i===0));
         later('s7', () => tasks[0].classList.add('done'), 1300);
@@ -1711,6 +1735,11 @@ document.querySelectorAll('.np').forEach((el, n) => {
     <path d="${nose}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>${fps}</svg>`;
 });
 
+// Screen 47 (id s53): start choice
+function s53pick(k){ document.querySelectorAll('#s53 .choice').forEach(c => { const on=c.dataset.k===k; c.classList.toggle('on',on); c.setAttribute('aria-checked',on); c.querySelector('.radio').classList.toggle('on',on); });
+  document.getElementById('s53cta').textContent = k==='temp' ? 'Plan temporary care' : 'Start rehoming'; }
+document.querySelectorAll('#s53 .choice').forEach(c => { c.addEventListener('click', () => { clear('s53'); s53pick(c.dataset.k); });
+  c.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); clear('s53'); s53pick(c.dataset.k); } }); });
 function play(id){
   const ph = document.getElementById(id); clear(id);
   ph.classList.remove('play'); void ph.offsetWidth; ph.classList.add('play');
