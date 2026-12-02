@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Web UI concept (36 screens)</title>
+<title>Dogument — Web UI concept (40 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
@@ -267,6 +267,22 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 .trow b{color:var(--muted-fg);font-size:13px}
 .lock{background:var(--accent-soft);color:#6b4307;font-weight:600;padding:0 5px;border-radius:4px}
 
+.qrbig{width:200px;height:200px;margin:14px auto 0;background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px;display:grid;grid-template-columns:repeat(25,1fr)}
+.qrbig i{background:#111}
+.hs{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:14px}
+.hs+.hs{border-top:1px solid var(--muted)}
+.hs b{font-size:14.5px}
+.hs.done .cbw{background:var(--ok);border-color:var(--ok)}
+.hs.done .cbw::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.hs.now .cbw{border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.15)}
+.play .ncbar{animation:grow 3s var(--soft) both .6s}
+.ringspin{position:absolute;left:50%;top:44%;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:3px solid rgba(201,162,94,.25);border-top-color:var(--gold);border-right-color:var(--gold)}
+.play .ringspin{animation:spin 1.6s linear infinite}
+.links2{width:150px;height:240px}
+.links2 path{stroke:var(--gold);stroke-width:2.5;fill:none;stroke-dasharray:160;stroke-dashoffset:0}
+.play .links2 path{animation:draw .6s ease both;--len:160}
+.play .links2 path:nth-child(1){animation-delay:1.3s}.play .links2 path:nth-child(2){animation-delay:1.45s}.play .links2 path:nth-child(3){animation-delay:1.6s}.play .links2 path:nth-child(4){animation-delay:1.75s}.play .links2 path:nth-child(5){animation-delay:1.9s}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -319,7 +335,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
   <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
 </svg>
 
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 53 screens</a><a class="on" href="web.html">Web · 36 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="mobile.html">Mobile · 53 screens</a><a class="on" href="web.html">Web · 40 screens</a></div></nav>
 <header class="page-head">
   <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
   <h1>The Life File, on a bigger screen.</h1>
@@ -1349,6 +1365,128 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
   </tbody></table></div>
 </div></div></div></div></div></section>
 
+
+
+<div class="grp"><h2>Nose-print identity · desktop</h2><p>W37–W40 are desktop versions of mobile screens 30 and 41–43 (W20 is the public verify page). Capture always happens on an iPhone camera, so the desktop hands off to the phone. Dogument owns and holds the templates, they're used for ID verification only, and the feature hasn't been trialled yet, so match figures are illustrative.</p></div>
+
+<!-- W37 NOSE PRINT PROFILE -->
+<section class="shot"><div class="cap"><div><div class="n">W37</div><h3>Nose print profile</h3><p>The enrolled nose print at full size with its feature points, capture quality, scan history and what it's linked to, plus a clear statement of what it's used for. Desktop version of mobile screen 41.</p></div><div class="row"><div class="tags"><b>Owner · identity</b><b>Scan · feature points</b></div><button class="replay" data-t="w37">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w37"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/identity/nose-print</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Who she is · identity anchor</div><div class="lt rise" style="--i:1">Nose print</div></div><div class="row rise" style="--i:1"><span class="chip gold">Planned · not yet trialled</span><button class="btn primary"><svg class="i"><use href="#i-phone"/></svg>Re-scan with iPhone</button></div></div>
+  <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:20px">
+    <div class="npcard rise" style="--i:2;margin:0;padding:24px;border-radius:22px">
+      <div class="np" data-seed="11" data-fp="1" style="width:420px;margin:10px auto 0"></div>
+      <div class="scanbar"></div>
+      <div class="row" style="justify-content:space-between;margin-top:16px;position:relative;z-index:2"><span class="chip gold">DG 0001 · Freddie</span><span style="font-size:13px;opacity:.7">Enrolled 2 Dec 2026 · iPhone camera</span></div>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card pop" style="--i:3;padding:16px"><div class="sub">Capture quality</div><div class="big"><span data-count="96">0</span><span style="font-size:18px">/100</span></div><span class="chip ok">Excellent</span></div>
+        <div class="card pop" style="--i:4;padding:16px"><div class="sub">Feature points</div><div class="big"><span data-count="142">0</span></div><span class="chip">Matched on each check</span></div>
+      </div>
+      <div class="card rise" style="--i:5;padding:18px;margin-top:14px"><div class="h4">Linked to</div>
+        <div class="row" style="height:46px"><div class="icb"><svg class="i"><use href="#i-tag"/></svg></div><span style="flex:1;font-size:14px">Microchip ··· 4471</span><span class="chip ok">Linked</span></div>
+        <div class="row" style="height:46px;border-top:1px solid var(--muted)"><div class="icb"><svg class="i"><use href="#i-book"/></svg></div><span style="flex:1;font-size:14px">Life File &amp; 9 dated records</span><span class="chip ok">Linked</span></div>
+      </div>
+      <div class="card rise" style="--i:6;padding:18px;margin-top:14px"><div class="h4">Used for</div>
+        <div class="ck"><span class="cb on"></span>ID verification: handover, disputes, insurer checks</div>
+        <div class="ck" style="opacity:.6"><span class="cb"></span>Lost-dog searching (not used; tags and microchips do this)</div>
+      </div>
+      <div class="card rise" style="--i:7;padding:18px;margin-top:14px"><div class="h4">Scan history</div><div class="sub" style="line-height:1.9">2 Dec 2026 · enrolment · quality 96<br>Re-scan reminder set for Dec 2027</div></div>
+    </div>
+  </div>
+  <div class="note-w rise" style="--i:8;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-shield"/></svg>Held encrypted by Dogument, never sold or shared with third parties. Deleted when you delete Freddie's file.</div>
+</div></div></div></div></div></section>
+
+<!-- W38 CAPTURE HANDOFF -->
+<section class="shot"><div class="cap"><div><div class="n">W38</div><h3>Capture: continue on your iPhone</h3><p>Nose prints are captured with the iPhone camera only. The desktop shows a QR code to open capture on the phone, then follows progress live and shows the result. Android support is still being assessed. Desktop counterpart of mobile screen 30.</p></div><div class="row"><div class="tags"><b>Owner</b><b>Handoff · live status</b></div><button class="replay" data-t="w38">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w38"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/identity/capture</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav on"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
+  <div class="topbar"><div><div class="sub rise">Nose print</div><div class="lt rise" style="--i:1">Capture with your iPhone</div></div><span class="chip gold rise" style="--i:1">Planned · iPhone camera · not yet trialled</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 300px;gap:20px;align-items:start">
+    <div class="card rise" style="--i:2;padding:24px;text-align:center">
+      <div class="h4">1 · Scan this code</div>
+      <div class="qrbig" id="ncqr"></div>
+      <div class="sub" style="margin-top:12px;line-height:1.5">Open your iPhone camera and point it here. Capture opens in Safari. No app needed.</div>
+    </div>
+    <div class="card rise" style="--i:3;padding:24px">
+      <div class="h4">2 · Follow the steps on your phone</div>
+      <div class="hs done"><span class="cbw"></span><div><b>Phone connected</b><div class="sub">Sam's iPhone · Safari</div></div></div>
+      <div class="hs done"><span class="cbw"></span><div><b>Good light found</b><div class="sub">Near a window works best</div></div></div>
+      <div class="hs now"><span class="cbw"></span><div style="flex:1"><b>Capturing her nose…</b><div class="bar" style="margin-top:8px;height:8px"><i class="ncbar" style="--p:.72"></i></div><div class="sub" style="margin-top:4px"><span data-count="72">0</span>% captured · hold steady</div></div></div>
+      <div class="hs"><span class="cbw"></span><div><b>Check quality and save</b><div class="sub">You confirm before it's stored</div></div></div>
+    </div>
+    <div class="rise" style="--i:4">
+      <div style="width:220px;height:440px;margin:0 auto;border-radius:36px;background:#0b0b0b;padding:8px;box-shadow:0 30px 60px -24px rgba(28,25,23,.5)">
+        <div style="height:100%;border-radius:29px;overflow:hidden;background:radial-gradient(60% 40% at 50% 42%,#3b2a1c,#0c0a09 75%);position:relative">
+          <div class="np" data-seed="11" style="position:absolute;left:50%;top:44%;width:140px;transform:translate(-50%,-50%)"></div>
+          <div class="ringspin"></div>
+          <div style="position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-family:var(--serif);font-size:20px">Hold steady…</div>
+        </div></div>
+      <div class="sub" style="text-align:center;margin-top:10px">Live view from the phone</div>
+    </div>
+  </div>
+  <div class="note-w rise" style="--i:5;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-phone"/></svg>iPhone only for now. Android support is being assessed. A nose print is an extra identity layer, never a replacement for a microchip.</div>
+</div></div></div></div></div></section>
+
+<!-- W39 HANDOVER VERIFICATION -->
+<section class="shot"><div class="cap"><div><div class="n">W39</div><h3>Handover verification</h3><p>In the breeder portal, both nose prints side by side: the breeder's enrolment and the new owner's iPhone scan from collection day. Matching features link up, alongside the microchip and photo checks. Desktop version of mobile screen 42.</p></div><div class="row"><div class="tags"><b>Breeder · new owner</b><b>Feature linking</b></div><button class="replay" data-t="w39">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w39"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>partners.dogument.co.uk/handovers/pepper</div></div>
+<div class="vp" style="padding:28px 40px">
+  <div class="topbar"><div><div class="sub rise">Hollybank Dachshunds → new owner · collection day</div><div class="lt rise" style="--i:1">Is this Pepper?</div></div><span class="chip gold rise" style="--i:1">Illustrative · not yet trialled</span></div>
+  <div style="display:grid;grid-template-columns:1fr 150px 1fr 330px;gap:16px;align-items:center">
+    <div class="rise" style="--i:2;text-align:center"><div class="np" data-seed="23" data-fp="1" style="background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:22px;padding:18px"></div><div class="sub" style="margin-top:8px">Breeder enrolled · <b style="color:var(--fg)">30 Nov 2026</b></div></div>
+    <svg class="links2" viewBox="0 0 150 240"><path d="M0 60 L150 66"/><path d="M0 100 L150 96"/><path d="M0 140 L150 146"/><path d="M0 180 L150 174"/><path d="M0 80 L150 120"/></svg>
+    <div class="rise" style="--i:3;text-align:center"><div class="np" data-seed="23" data-fp="1" style="background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:22px;padding:18px"></div><div class="sub" style="margin-top:8px">Scanned now · <b style="color:var(--fg)">new owner's iPhone</b></div></div>
+    <div>
+      <div class="pop" style="--i:12;border-radius:20px;padding:18px;background:linear-gradient(135deg,#166534,#15803d);color:#fff;box-shadow:0 16px 30px -14px rgba(21,128,61,.7)"><div class="row"><div style="width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center"><svg class="i" style="width:24px;height:24px;stroke-width:2.6"><use href="#i-check"/></svg></div><div style="flex:1"><b style="font-size:17px">Match confirmed</b><div style="font-size:13px;opacity:.85">128 of 140 features</div></div><span style="font-family:var(--serif);font-size:30px;font-weight:600">99%</span></div></div>
+      <div class="card rise" style="--i:13;padding:16px;margin-top:12px">
+        <div class="ck"><span class="cb on"></span>Microchip ··· 9902 matches breeder record</div>
+        <div class="ck"><span class="cb on"></span>Photos and markings consistent</div>
+        <div class="ck"><span class="cb on"></span>Contract signed by both parties</div>
+      </div>
+      <button class="btn gold rise" style="--i:14;width:100%;height:48px;margin-top:12px">Complete handover</button>
+    </div>
+  </div>
+  <div class="note-w rise" style="--i:15"><svg class="i"><use href="#i-alert"/></svg>If the prints don't match, the handover can't be completed until the breeder and buyer have spoken. This protects buyers against puppy swaps and scams.</div>
+</div></div></div></section>
+
+<!-- W40 EVIDENCE PACK -->
+<section class="shot"><div class="cap"><div><div class="n">W40</div><h3>Identity evidence pack</h3><p>Build and share an identity record: choose what to include and who it's for on the left, with the certificate preview on the right. The share link expires and can be revoked, and recipients check it on the verify page (W20). Desktop version of mobile screen 43.</p></div><div class="row"><div class="tags"><b>Owner · evidence</b></div><button class="replay" data-t="w40">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w40"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/identity/record</div></div>
+<div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav on"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main" style="display:grid;grid-template-columns:1fr 520px;gap:24px">
+  <div>
+    <div class="sub rise">Theft disputes, insurers, vets</div><div class="lt rise" style="--i:1;margin-bottom:16px">Identity record</div>
+    <div class="card rise" style="--i:2;padding:4px 18px">
+      <div class="h4" style="margin-top:14px">Include</div>
+      <div class="row" style="height:50px"><span style="flex:1;font-size:14px">Nose print (image only, never the template)</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Microchip number (partly hidden)</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted)"><span style="flex:1;font-size:14px">Dated record summary</span><div class="sw" data-on="1"></div></div>
+      <div class="row" style="height:50px;border-top:1px solid var(--muted);margin-bottom:6px"><span style="flex:1;font-size:14px">Photos</span><div class="sw" data-on="1"></div></div>
+    </div>
+    <div class="card rise" style="--i:3;padding:18px;margin-top:14px"><div class="h4">Who it's for</div><div class="pills"><span class="on">Police</span><span>Insurer</span><span>Vet</span><span>Solicitor</span></div>
+      <div class="row" style="margin-top:14px;justify-content:space-between"><span class="sub">Link expires</span><div class="pills"><span>7 days</span><span class="on">30 days</span><span>90 days</span></div></div></div>
+    <div class="card rise" style="--i:4;padding:18px;margin-top:14px"><div class="h4">Shared links</div><div class="row" style="font-size:13.5px"><span style="flex:1">Metropolitan Police · ref 4471</span><span class="sub">Viewed 2h ago</span><button class="btn danger" style="height:32px;margin-left:10px">Revoke</button></div></div>
+  </div>
+  <div class="rise" style="--i:3">
+    <div style="background:#fff;border-radius:10px;padding:26px;box-shadow:0 24px 50px -24px rgba(28,25,23,.45);border-top:6px solid var(--gold)">
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div style="font-size:10px;letter-spacing:.14em;color:var(--accent);font-weight:700">DOGUMENT · IDENTITY RECORD</div><div style="font-family:var(--serif);font-size:34px;font-weight:600;line-height:1">Freddie</div><div class="sub">Miniature Dachshund · DG 0001</div></div><div class="pet" style="width:70px;height:70px;border-radius:16px"><svg viewBox="0 0 230 130" style="width:60px"><use href="#dog"/></svg></div></div>
+      <div style="display:grid;grid-template-columns:190px 1fr;gap:18px;margin-top:18px;align-items:center">
+        <div><div class="np" data-seed="11" style="background:radial-gradient(circle,#3b2a1c,#14100d 75%);border-radius:12px;padding:8px"></div><div class="sub" style="text-align:center;font-size:11px;margin-top:4px">Nose print · 2 Dec 2026</div></div>
+        <div>
+          <div class="vrow"><span>Microchip</span><b>··· 4471</b></div>
+          <div class="vrow"><span>Record holder since</span><b>14 Mar 2020</b></div>
+          <div class="vrow"><span>Dated records</span><b>9 · 4 vet-issued</b></div>
+          <div class="vrow"><span>Nose print checks</span><b>3 re-verified</b></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:18px;padding-top:14px;border-top:1px dashed #e2d9c9;gap:14px"><div style="width:64px;height:64px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:6px;flex:none"></div><div style="font-size:12.5px;line-height:1.5;color:#57534E"><b style="color:#1C1917;font-size:14px">Verify: DGV-7Q4K-22M9</b> at dogument.co.uk/verify<br>A dated record held by Dogument. It is not, on its own, legal proof of ownership.</div></div>
+    </div>
+    <div class="row" style="gap:10px;margin-top:14px;justify-content:center"><button class="btn light">Download PDF</button><button class="btn primary"><svg class="i"><use href="#i-link"/></svg>Create share link</button></div>
+  </div>
+</div></div></div></div></div></section>
+
 </main>
 <footer class="page-head" style="padding-bottom:60px"><p style="font-size:13px">Web layouts of the same responsive app. Placeholder people and data. Motion turns off under <code>prefers-reduced-motion</code>.</p></footer>
 
@@ -1417,6 +1555,15 @@ document.querySelectorAll('.np').forEach((el, n) => {
     <path d="M100 112 L100 142" stroke="#0d0907" stroke-width="3"/></g>
     <path d="${nose}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>${fps}</svg>`;
 });
+
+// W38 decorative QR for phone handoff
+(() => { const q = document.getElementById('ncqr'); if (!q) return; let s = 19, h = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const F = [[0,0],[0,18],[18,0]];
+  const fin = (r,c) => F.some(([a,b]) => { const y=r-a, x=c-b; if (y<0||x<0||y>6||x>6) return false; return y==0||y==6||x==0||x==6||(y>1&&y<5&&x>1&&x<5); });
+  const inF = (r,c) => F.some(([a,b]) => r>=a&&r<a+8&&c>=b&&c<b+8);
+  for (let r=0;r<25;r++) for (let c=0;c<25;c++) h += (inF(r,c) ? fin(r,c) : rnd() > .52) ? '<i></i>' : '<i style="background:none"></i>';
+  q.innerHTML = h; })();
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.seen){ e.target.dataset.seen=1; play(e.target.id); } }), {threshold:.3});
 document.querySelectorAll('.browser').forEach(b => io.observe(b));
