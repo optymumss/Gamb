@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Mobile UI concept (68 screens)</title>
+<title>Dogument — Mobile UI concept (69 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -573,6 +573,24 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 .play .lost404 svg{animation:sniff 2.4s ease-in-out infinite 1s}
 @keyframes sniff{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px) rotate(-2deg)}60%{transform:translateX(6px) rotate(1deg)}}
 
+/* ===== Face ID 69 ===== */
+.fid-scrim{position:absolute;inset:0;background:rgba(12,10,9,.25);opacity:0;z-index:40;pointer-events:none}
+.fid-sheet{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:30px;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:rgba(250,250,249,.82);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 24px 50px -16px rgba(0,0,0,.4);opacity:0;transform:scale(.7);pointer-events:none}
+.fid-glyph{position:relative;width:64px;height:64px;color:#1C1917}
+.fid-glyph svg{position:absolute;inset:0;width:64px;height:64px}
+.fid-ok{opacity:0;color:var(--ok)}
+.fid-label{font-weight:700;font-size:15px}
+.fid-sub{font-size:10.5px;color:var(--muted-fg);text-align:center;padding:0 10px}
+.play#s69 .fid-scrim{animation:fidScrim 3.4s ease both 1.2s}
+.play#s69 .fid-sheet{animation:fidSheet 3.4s var(--spring) both 1.2s}
+.play#s69 .fid-scan{animation:fidScan 1.6s ease-in-out both 1.5s}
+.play#s69 .fid-ok{animation:fidOk 1.2s var(--spring) both 2.9s}
+@keyframes fidScrim{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+@keyframes fidSheet{0%{opacity:0;transform:scale(.7)}12%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@keyframes fidScan{0%{opacity:1;transform:scale(1)}40%{transform:scale(.92)}70%{transform:scale(1.04)}90%{opacity:1}100%{opacity:0}}
+@keyframes fidOk{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
 /*jnav*/.jnav{margin-top:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.7);padding:6px 10px;font-size:12px}
 .jrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 0}
 .jrow+.jrow{border-top:1px solid var(--muted)}
@@ -587,7 +605,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 </style>
 </head>
 <body>
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a class="on" href="mobile.html">Mobile · 68 screens</a><a href="web.html">Web · 61 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a class="on" href="mobile.html">Mobile · 69 screens</a><a href="web.html">Web · 62 screens</a></div></nav>
 
 <!-- SVG sprite: Lucide-style stroke icons + illustrated dachshund (no emoji icons) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -610,6 +628,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   </symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></symbol>
+  <symbol id="i-faceid" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9v1.5M15 9v1.5M12 9.5v4h-1M9.5 16a3.5 3.5 0 0 0 5 0"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
@@ -640,8 +659,8 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 
 <header class="page-head">
   <div class="eyebrow">Dogument · Product concept · Responsive web app (PWA)</div>
-  <h1>Sixty-eight screens, one Life File.</h1>
-  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, 10 screens for the personal letter, temporary care and rehoming, 10 investor, partner and verification screens, and 5 legal, consent and error screens. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
+  <h1>Sixty-nine screens, one Life File.</h1>
+  <p>Mobile-first concept UI: 8 core journeys, 12 more screens required for the MVP, 10 good-to-have screens, 9 AI features, a breeder handover, 3 nose-print identity screens, 10 screens for the personal letter, temporary care and rehoming, 10 investor, partner and verification screens, 5 legal, consent and error screens, and Face ID sign-in. Owners use an installable web app; carers open a secure link; people who find a lost dog scan the tag and see a web page, with no download needed. Design direction generated with the UI/UX Pro Max skill: <b>Liquid Glass</b> materials, stone and gold palette, Cormorant display type over the system font, and Apple-style spring motion. All names and details are placeholders.</p>
   <div class="legend"><span>Spring physics (SwiftUI-like)</span><span>Blur-on-enter stagger</span><span>Sheet + card-stack depth</span><span>Swipe-to-revoke</span><span>Respects reduced motion</span><span>44px touch targets</span></div>
 </header>
 
@@ -704,7 +723,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
     </div>
     <nav class="tabbar glass"><div class="on"><svg class="i"><use href="#i-home"/></svg>Home</div><div><svg class="i"><use href="#i-book"/></svg>Life File</div><div><svg class="i"><use href="#i-users"/></svg>Circle</div><div><svg class="i"><use href="#i-bell"/></svg>Activity</div><div><svg class="i"><use href="#i-tag"/></svg>Tag</div></nav>
     </div><div class="homebar"></div></div>
-  <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s31">← Smart import</a><span class="end">End</span></div><div class="jrow"><b>When something goes wrong · any order</b><a href="mobile.html#s11">← Access ended</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w2">Desktop W2</a></div></div><!--/jnav--><button class="replay" data-t="s2">↻ Replay</button></div>
+  <div class="cap"><div class="n">02</div><h3>Owner home</h3><p>One glance: how complete the Life File is, when it's due for review (part of the membership), and who has access. The gold completeness ring fills with a spring while the number counts up. Quick actions pop in on a grid stagger.</p><div class="tags"><b>Owner</b><b>Ring fill · count-up</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s31">← Smart import</a><span class="end">End</span></div><div class="jrow"><b>Returning owner signs in</b><a href="mobile.html#s69">← Sign in with Face ID</a><span class="end">End</span></div><div class="jrow"><b>When something goes wrong · any order</b><a href="mobile.html#s11">← Access ended</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w2">Desktop W2</a></div></div><!--/jnav--><button class="replay" data-t="s2">↻ Replay</button></div>
 </section>
 
 <!-- ============ 3. LIFE FILE ============ -->
@@ -876,7 +895,7 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
   <div class="or rise" style="--i:4">or</div>
   <div class="field rise" style="--i:5"><label>Email</label><div class="in focus">sam@example.com<span class="caret"></span></div></div>
   <button class="btn primary rise" style="--i:6">Email me a sign-in link</button>
-  <div class="center rise" style="--i:7;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)">Use a passkey instead</div>
+  <a class="center rise" href="#s69" style="--i:7;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent);display:block;text-decoration:none">Use Face ID or a passkey</a>
   <div class="note rise" style="--i:8;margin-top:22px"><svg class="i"><use href="#i-shield"/></svg><span>No passwords to remember. Two-step verification is optional in Settings.</span></div>
 </div></div></div>
 <div class="cap"><div class="n">09</div><h3>Sign in or create account</h3><p>One screen for new and returning users. Passwordless by default: Apple, Google, an email magic link or a passkey. Fewer passwords means fewer account takeovers and fewer support tickets.</p><div class="tags"><b>Owner + carer</b><b>Focus ring · stagger</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="mobile.html#s65">← Cookie choices</a><a href="mobile.html#s64">Create account →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w1">Desktop W1</a></div></div><!--/jnav--><button class="replay" data-t="s9">↻ Replay</button></div></section>
@@ -1949,6 +1968,26 @@ ins{background:#ecfccb;text-decoration:none;border-radius:4px;padding:0 3px}
 <div class="bottom-cta"><button class="btn primary rise" style="--i:3">Go to Home</button><button class="btn light rise" style="--i:4;margin-top:10px">Report a broken link</button></div>
 </div></div>
 <div class="cap"><div class="n">68</div><h3>Page not found</h3><p>A friendly 404 in the brand's voice, with a way home and a way to report the problem. Expired care links go to "Access ended" (screen 11) instead, so carers get the right explanation.</p><div class="tags"><b>Everyone</b><b>Pop</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>When something goes wrong · any order</b><span class="end">Start</span><a href="mobile.html#s11">Access ended →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w61">Desktop W61</a></div></div><!--/jnav--><button class="replay" data-t="s68">↻ Replay</button></div></section>
+
+<div class="group-h"><h2>Face ID sign-in</h2><p>Screen 69. Face ID works through <b>passkeys</b>, the web standard (WebAuthn) that Safari supports, so it needs no native app. The face scan happens entirely on the iPhone: Dogument only receives a cryptographic signature and never sees face data. Desktop version: W62.</p></div>
+
+<!-- 69 FACE ID -->
+<section class="frame"><div class="phone" id="s69"><div class="screen"><div class="body" style="padding-top:96px">
+  <div class="medal-s pop"><svg viewBox="0 0 230 130"><use href="#dog"/></svg></div>
+  <div class="center rise" style="--i:1;margin-top:18px"><div class="lt sm">Welcome back, Sam</div><div class="sub" style="margin-top:6px">Sign in to Freddie's Life File</div></div>
+  <button class="btn black rise" style="--i:2;margin-top:28px;height:56px"><svg class="i" style="width:22px;height:22px"><use href="#i-faceid"/></svg>Sign in with Face ID</button>
+  <div class="center rise" style="--i:3;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent)">Email me a sign-in link instead</div>
+  <div class="note rise" style="--i:4;margin-top:22px"><svg class="i"><use href="#i-shield"/></svg><span>Your face never leaves your iPhone. Dogument receives a secure signature, not your face data. Turn Face ID off any time in Settings.</span></div>
+</div>
+<div class="fid-scrim"></div>
+<div class="fid-sheet">
+  <div class="fid-glyph"><svg viewBox="0 0 64 64" class="fid-scan"><path d="M8 20V12a4 4 0 0 1 4-4h8M44 8h8a4 4 0 0 1 4 4v8M56 44v8a4 4 0 0 1-4 4h-8M20 56h-8a4 4 0 0 1-4-4v-8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M24 24v4M40 24v4M32 26v10h-3M25 43c4 4 10 4 14 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 64 64" class="fid-ok"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="fid-label">Face ID</div>
+  <div class="fid-sub">Sign in to app.dogument.co.uk</div>
+</div>
+</div></div>
+<div class="cap"><div class="n">69</div><h3>Sign in with Face ID</h3><p>For returning owners on iPhone: one tap, Face ID confirms, and they're in. Built on passkeys, so it works in Safari and the home-screen app today, and carries over unchanged if the app is later wrapped for the App Store. Email link as a fallback.</p><div class="tags"><b>Owner + carer</b><b>Face ID sheet · check</b></div><!--jnav--><div class="jnav"><div class="jrow"><b>Returning owner signs in</b><span class="end">Start</span><a href="mobile.html#s2">Home →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="web.html#w62">Desktop W62</a></div></div><!--/jnav--><button class="replay" data-t="s69">↻ Replay</button></div></section>
 
 </main>
 

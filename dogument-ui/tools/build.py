@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # None means the step only exists in one version (only the admin dashboard).
 JOURNEYS = [
     ("Owner gets started", "Owner", [("Welcome", 1, 54), ("Cookie choices", 65, 58), ("Sign in", 9, 1), ("Create account", 64, 57), ("Add a dog", 12, 50), ("Smart import", 31, 28), ("Home", 2, 2)]),
+    ("Returning owner signs in", "Owner", [("Sign in with Face ID", 69, 62), ("Home", 2, 2)]),
     ("Build the Life File", "Owner", [("Life File", 3, 3), ("Fill in by voice", 32, 29), ("Edit a section", 13, 51), ("Story & evidence", 4, 4), ("Upload a document", 14, 4), ("Gap check", 34, 31), ("Annual review", 23, 42)]),
     ("Share with a carer", "Owner → carer → owner", [("Care Circle", 6, 5), ("Share care", 5, 5), ("Accept invite", 10, 48), ("Carer view", 7, 6), ("Choose language", 37, 34), ("Ask about Freddie", 33, 30), ("Post updates", 22, 32), ("Owner reads summary", 35, 32), ("Revoke", 6, 5), ("Access ended", 11, 49)]),
     ("Be ready for an emergency", "Owner", [("Her people", 16, 53), ("First 24", 15, 52), ("AI draft", 36, 33)]),

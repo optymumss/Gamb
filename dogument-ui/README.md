@@ -5,11 +5,12 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, launch compliance checklist, environments and costs |
-| `workflows.html` | 14 user journeys, step by step, linking each mobile screen to its desktop version |
+| `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, containment and hardening, backup and disaster recovery, launch compliance, hosting phases and app stores, building with Claude Code |
+| `workflows.html` | 16 user journeys, step by step, linking each mobile screen to its desktop version |
+| `docs/CLAUDE.starter.md` | Starter instructions for Claude Code on the real app repo: stack, commands, security rules, AI guardrails, threat-model-first workflow |
 | `tools/build.py` | Single source of truth for the journeys: regenerates workflows.html and the previous/next links under every screen, and fails if any screen is missing |
-| `mobile.html` | 68 mobile screens: every desktop screen has a mobile version except the admin dashboard |
-| `web.html` | 61 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
+| `mobile.html` | 69 mobile screens: every desktop screen has a mobile version except the admin dashboard |
+| `web.html` | 62 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
 | `screenshots/` | Static PNG previews |
 
 ## Updating the journeys
@@ -46,6 +47,8 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Mobile, investor, partner & verification:** Pilot metrics · Growth loop · Research insights · Unit economics (live sliders) · Trust centre · Data room · Breeder portal · Dogument for Business · Partner insights · Verify a record
 
 **Web, breeder handover:** New owner accepts from breeder (W56)
+
+**Sign-in with Face ID (mobile 69) and Touch ID or iPhone passkey (web W62)**
 
 **Legal, consent & errors (mobile 64–68, web W57–W61):** Create account consent · Cookie preferences · Privacy policy (draft) · Terms & refunds (draft) · Page not found
 

@@ -78,6 +78,15 @@ td b{font-weight:600}
 .box b{display:block;color:var(--fg);font-size:15px;margin-bottom:6px}
 .box ul{padding-left:18px} .box li{margin:3px 0}
 .note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFFBEB;border:1px solid #fde68a;font-size:13px;color:#78350f;line-height:1.5}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{font-size:13px;font-weight:600;color:var(--secondary);text-decoration:none;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--border);min-height:32px}
+.jump a:hover{border-color:var(--accent);color:var(--accent)}
+h2[id]{scroll-margin-top:80px}
+.cmd{margin-top:16px;background:#1C1917;border-radius:18px;overflow:hidden}
+.cmdh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);color:#fff}
+.cmdh .sub{color:rgba(255,255,255,.6);font-size:12.5px;margin-right:auto}
+.cmdh button{font:600 13px var(--sans);padding:7px 14px;border-radius:99px;border:0;background:var(--gold);color:#1C1917;cursor:pointer;min-height:32px}
+.cmd pre{margin:0;padding:18px 20px;max-height:460px;overflow:auto;color:#e7e5e4;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}
 @media (prefers-reduced-motion:reduce){#wires path{animation:none}*{transition:none!important}}
 @media (max-width:900px){.c4,.c5,.c6{grid-template-columns:1fr 1fr}}
 </style>
@@ -92,21 +101,23 @@ td b{font-weight:600}
     <span class="pill"><i style="background:#1C1917"></i>Clients</span><span class="pill"><i style="background:#fff;border:1px solid #ccc"></i>Edge</span><span class="pill"><i style="background:#FBF6EE;border:1px solid #ecd9b2"></i>Dogument services</span><span class="pill"><i style="background:#F3F7F2;border:1px solid #cfe0c3"></i>Data</span><span class="pill"><i style="background:#fff;border:1px dashed #aaa"></i>Dashed = after the pilot</span>
   </div>
 
-  <h2>System map</h2>
+  <div class="jump"><a href="#map">System map</a><a href="#flows">Key flows</a><a href="#services">Services &amp; costs</a><a href="#security">Security</a><a href="#containment">Containment</a><a href="#dr">Backup &amp; recovery</a><a href="#compliance">Compliance</a><a href="#hosting">Hosting &amp; stores</a><a href="#claude-code">Claude Code</a><a href="#env">Environments</a></div>
+  <h2 id="map">System map</h2>
   <p class="sec-lede">Click any service to highlight what it talks to, or pick a flow below to trace it through the system.</p>
   <div class="diagram" id="diagram">
     <svg id="wires" aria-hidden="true"></svg>
     <div class="lh">Clients</div>
     <div class="layer c4">
-      <button class="node client" id="n-pwa"><b>Owner &amp; carer app</b><small>Responsive web app / PWA · mobile 1–53, web W1–W56</small><span class="tag">Next.js · React</span></button>
+      <button class="node client" id="n-pwa"><b>Owner &amp; carer app</b><small>Responsive web app / PWA · every mobile and desktop screen</small><span class="tag">Next.js · React</span></button>
       <button class="node client" id="n-public"><b>Public pages</b><small>Found-dog page, verify a record, trust centre</small><span class="tag">No login</span></button>
       <button class="node client" id="n-partner"><b>Partner portal</b><small>Breeders, rescues, professional carers</small><span class="tag">Same app · partner role</span></button>
       <button class="node client" id="n-admin"><b>Admin &amp; insights</b><small>Internal team, founders, investors</small><span class="tag">Desktop · staff only</span></button>
     </div>
     <div class="lh">Edge</div>
-    <div class="layer" style="grid-template-columns:2fr 1fr">
+    <div class="layer" style="grid-template-columns:2fr 1fr 1fr">
       <button class="node edge" id="n-edge"><b>Hosting, CDN &amp; firewall</b><small>HTTPS only (HSTS), content security policy, static assets and self-hosted fonts cached at the edge, rate limits on sign-in and public pages. Public and app pages marked "noindex". London region.</small><span class="tag">e.g. Vercel (London) + WAF</span></button>
       <button class="node edge" id="n-captcha"><b>Bot protection</b><small>Invisible challenge on sign-up, invites and the finder message form</small><span class="tag">e.g. Cloudflare Turnstile</span></button>
+      <button class="node edge" id="n-flags"><b>Feature flags &amp; kill switches</b><small>Turn off payments, uploads, invites or any integration in seconds, without a deploy</small><span class="tag">e.g. Vercel Edge Config</span></button>
     </div>
     <div class="lh">Dogument services</div>
     <div class="layer c5">
@@ -117,13 +128,17 @@ td b{font-weight:600}
       <button class="node core later" id="n-nose"><b>Nose-print matching</b><small>Feature extraction and matching. Owned by Dogument. Planned, not yet trialled</small><span class="tag">Separate service · Python</span></button>
     </div>
     <div class="lh">Data &amp; background work</div>
-    <div class="layer c6">
+    <div class="layer c5">
       <button class="node data" id="n-db"><b>Database</b><small>Owners, dogs, Life File, care circle, audit log. Point-in-time recovery, daily backups</small><span class="tag">e.g. Supabase Postgres · London</span></button>
       <button class="node data" id="n-files"><b>File storage</b><small>Documents and photos, encrypted, private by default, short-lived signed links</small><span class="tag">S3-compatible storage</span></button>
       <button class="node data" id="n-jobs"><b>Background jobs</b><small>Reminders, access expiry, exports, deletions, PDF and poster generation</small><span class="tag">Queue + scheduled workers</span></button>
       <button class="node data later" id="n-tpl"><b>Nose-print templates</b><small>Encrypted with a separate key, never exposed to the app or partners</small><span class="tag">Isolated store + KMS</span></button>
       <button class="node data" id="n-consent"><b>Consent records</b><small>Who agreed to what, when, and which policy version: terms, marketing, cookies, AI</small><span class="tag">Append-only table</span></button>
-      <button class="node data" id="n-secrets"><b>Secrets &amp; keys</b><small>API keys and signing keys, never in code</small><span class="tag">Platform secret manager</span></button>
+      <button class="node data" id="n-secrets"><b>Secrets &amp; keys</b><small>Encrypted environment variables, rotated on a schedule, never in code</small><span class="tag">Platform secret manager</span></button>
+      <button class="node data" id="n-revoke"><b>Session revocation</b><small>Revoked sessions and a global session version, checked on every sensitive request</small><span class="tag">e.g. Upstash Redis · London</span></button>
+      <button class="node data" id="n-audit"><b>Immutable audit archive</b><small>Sign-ins, access changes and admin actions, write-once in a separate account</small><span class="tag">Object storage + object lock</span></button>
+      <button class="node data" id="n-backup"><b>Off-site backups</b><small>Encrypted nightly copies of database and files in a second provider account</small><span class="tag">Separate account · object lock</span></button>
+      <button class="node data later" id="n-replica"><b>Read replica</b><small>For admin and reporting queries, so they can't touch live data</small><span class="tag">After the pilot</span></button>
     </div>
     <div class="lh">Third-party services</div>
     <div class="layer c6">
@@ -143,7 +158,7 @@ td b{font-weight:600}
     <div class="info" id="info"><span style="font-size:20px">ⓘ</span><span id="infotext">Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.</span></div>
   </div>
 
-  <h2>Key flows</h2>
+  <h2 id="flows">Key flows</h2>
   <p class="sec-lede">How the most important journeys move through the services. "Trace" highlights the path on the map above.</p>
   <div class="flows">
     <div class="flowc"><h3>Carer opens an invite</h3><div class="who">Share with a carer · mobile 5 → 10 → 7 · web W5 → W48 → W6</div><ol>
@@ -154,10 +169,10 @@ td b{font-weight:600}
       <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-email,n-auth">Trace on map</button></div>
     <div class="flowc"><h3>Owner revokes access</h3><div class="who">Care Circle · mobile 6 → 11 · web W5 → W49</div><ol>
       <li><span>Owner taps Revoke. The <em>app server</em> deletes the grant in the <em>database</em>.</span></li>
-      <li><span><em>Authentication</em> ends the carer's sessions on every device.</span></li>
+      <li><span>The <em>session revocation store</em> marks the carer's sessions as revoked, and <em>authentication</em> cancels their refresh tokens. Every request checks the store, so access ends within seconds, even for tokens that haven't expired yet.</span></li>
       <li><span>Database rules now refuse every request from that carer, even with an old link or cached page.</span></li>
       <li><span>The carer sees "Access ended". The audit log records who revoked and when.</span></li></ol>
-      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-auth">Trace on map</button></div>
+      <button data-trace="n-pwa,n-edge,n-api,n-share,n-db,n-auth,n-revoke,n-audit">Trace on map</button></div>
     <div class="flowc"><h3>Finder scans the tag</h3><div class="who">Lost dog · mobile 8 → 26 · web W55 → W45</div><ol>
       <li><span>The QR opens a <em>public page</em>, rate-limited at the <em>edge</em>. Only owner-approved fields are returned.</span></li>
       <li><span>"Contact owner" starts a masked call or SMS through <em>Calls &amp; SMS</em>. Neither number is revealed.</span></li>
@@ -192,7 +207,7 @@ td b{font-weight:600}
       <button data-trace="n-pwa,n-edge,n-api,n-jobs,n-db,n-files,n-tpl,n-stripe">Trace on map</button></div>
   </div>
 
-  <h2>Services and costs</h2>
+  <h2 id="services">Services and costs</h2>
   <p class="sec-lede">Suggested providers, what each one holds, and when it's needed. Costs are rough monthly estimates for a pilot of up to a few hundred users. They match the £20–£100 a month in the original plan, excluding paid professional services.</p>
   <table>
     <thead><tr><th>Service</th><th>Job</th><th>Suggested provider</th><th>Personal data it holds</th><th>When</th><th>Rough cost / month</th></tr></thead>
@@ -214,7 +229,7 @@ td b{font-weight:600}
   </table>
   <div class="note">Use UK or EU regions and sign a data processing agreement with every provider that handles personal data. Check current pricing and data terms before choosing; these change often.</div>
 
-  <h2>Security and data protection</h2>
+  <h2 id="security">Security and data protection</h2>
   <div class="grid3">
     <div class="box"><b>Access is enforced in the database</b><ul><li>Row-level security policies on every table: owners see their dogs; carers see granted sections until the end date</li><li>Revoking deletes the grant and ends sessions</li><li>Public pages read from a restricted view of approved fields only</li></ul></div>
     <div class="box"><b>Encryption and secrets</b><ul><li>HTTPS everywhere; encryption at rest for the database, files and backups</li><li>Files private by default, served through short-lived signed links</li><li>Nose-print templates encrypted with a separate key</li><li>Secrets in the platform secret manager, never in code</li></ul></div>
@@ -224,7 +239,7 @@ td b{font-weight:600}
     <div class="box"><b>Before handling data at scale</b><ul><li>Independent penetration test</li><li>Legal review of privacy policy and terms</li><li>Restore test from backup, documented</li></ul></div>
   </div>
 
-  <h2>Launch compliance</h2>
+  <h2 id="compliance">Launch compliance</h2>
   <p class="sec-lede">The legal and quality checks to complete before public launch, with where each one lives. Statuses reflect this concept, not a live product. General guidance, not legal advice: a UK solicitor should review the policies and nose-print handling.</p>
   <table>
     <thead><tr><th>Check</th><th>Why</th><th>Where it lives</th><th>Status</th></tr></thead>
@@ -251,7 +266,127 @@ td b{font-weight:600}
     </tbody>
   </table>
 
-  <h2>Environments and delivery</h2>
+  <h2 id="containment">Containment &amp; hardening</h2>
+  <p class="sec-lede">How Dogument limits the damage if something goes wrong: switch things off fast, keep evidence attackers can't erase, and give every part of the system only the access it needs. Adapted for this stack; notes explain where the usual advice is changed.</p>
+  <table>
+    <thead><tr><th>Control</th><th>How Dogument does it</th><th>Notes</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><b>Global session revocation ("kill switch")</b></td><td>Short-lived access tokens (about 10 minutes) plus a <b>session revocation store</b> (e.g. Upstash Redis, London) holding revoked sessions and a session version per user and globally. Middleware checks it on every sensitive request.</td><td>Revoking one carer, one user or everyone takes effect within seconds. Refresh tokens are also cancelled in the auth provider.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>Feature flags &amp; circuit breakers</b></td><td>Kill-switch flags (e.g. Vercel Edge Config, read at the edge) around payments, uploads, invites, finder messaging, AI features and each third-party integration. Automatic cut-off if an integration's error rate spikes.</td><td>Turn off one abused feature without taking the app down, and without a deploy.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>Immutable audit logs</b></td><td>Sign-ins, access changes, admin actions and AI calls are written to the audit table <b>and</b> streamed to a write-once archive (object storage with object lock) in a <b>separate account</b>. The app can append but not alter or delete.</td><td>Logging every database query is too noisy for a pilot. Log security-relevant events and use the database provider's own logs for the rest.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>Secrets management</b></td><td>Keys live in the hosting platform's encrypted environment variables (no plain files on servers), separate per environment, with a <b>rotation schedule</b> every 90 days and immediately after any staff change or suspected leak. Secret scanning on every pull request.</td><td>A dedicated vault (e.g. Doppler, AWS Secrets Manager) is worth adding as the team grows.</td><td><span class="chip mvp">MVP</span> · vault <span class="chip later">Later</span></td></tr>
+      <tr><td><b>Rate limiting &amp; bot protection</b></td><td>Firewall rules at the edge (sign-in, invites, verify and finder pages), bot challenges on public forms, and per-user limits in the app.</td><td>Blocks credential stuffing, brute force and scraping before requests reach the app.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>Least-privilege database access</b></td><td>The app runs as restricted roles under row-level security: SELECT, INSERT, UPDATE and DELETE only, never CREATE, ALTER or DROP. Migrations run from CI with a separate role. The all-powerful service key is used only by background jobs.</td><td>Even a compromised request handler can't change the schema or read other owners' data.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>Isolated admin &amp; reporting</b></td><td>Admin dashboards use a <b>read-only role</b> during the pilot, then a <b>read replica</b>. Admins see metadata, not owners' private documents. 2FA is required for staff.</td><td>Read replicas cost extra, so the read-only role gives the same safety until then.</td><td><span class="chip mvp">Role</span> · replica <span class="chip later">Later</span></td></tr>
+      <tr><td><b>Passwords</b></td><td>Not applicable: Dogument is passwordless (passkeys, Face ID, magic links).</td><td>If passwords are ever added, use the auth provider's hashing (bcrypt or Argon2id), never custom crypto.</td><td><span class="chip mvp">MVP</span></td></tr>
+      <tr><td><b>AI feature guardrails</b></td><td>The server builds prompts only from data the current user may see, treats document and message content as untrusted, renders model output as plain text (no raw HTML) and never lets the model trigger actions without the user confirming.</td><td>Protects against prompt injection and cross-site scripting through AI output.</td><td><span class="chip mvp">MVP</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="dr">Backup &amp; disaster recovery</h2>
+  <p class="sec-lede">Owners trust Dogument with records they can't recreate, so backups are layered and regularly tested. Targets for the pilot (to be reviewed as the business grows):</p>
+  <div class="grid3">
+    <div class="box"><b>Recovery point objective: 5 minutes for the database</b>The most data we could lose. Point-in-time recovery restores the database to any moment in the last 7 days. Files: up to 24 hours.</div>
+    <div class="box"><b>Recovery time objective: 4 hours</b>How long until the service is back after a serious incident, following the runbook. Public found-dog pages are prioritised first.</div>
+    <div class="box"><b>Restore drill: every month</b>Restore last night's backup into a scratch project, check record counts and a sample of files, and record the time taken. A backup that has never been restored doesn't count.</div>
+  </div>
+  <h3 style="font-family:var(--serif);font-size:24px;margin:26px 0 10px">Backup layers</h3>
+  <table>
+    <thead><tr><th>Layer</th><th>What</th><th>Where</th><th>Kept for</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Point-in-time recovery</b></td><td>Continuous database backup</td><td>Database provider (London)</td><td>7 days</td></tr>
+      <tr><td><b>2. Daily snapshots</b></td><td>Full database snapshot</td><td>Database provider</td><td>30 days</td></tr>
+      <tr><td><b>3. Off-site encrypted copy</b></td><td>Nightly database export and file storage sync, encrypted with a key we hold</td><td><b>Separate provider account</b> with object lock, UK/EU region</td><td>35 days (matches the deletion promise)</td></tr>
+      <tr><td><b>4. File versioning</b></td><td>Previous versions of uploaded documents and photos</td><td>File storage</td><td>30 days</td></tr>
+      <tr><td><b>5. Code &amp; configuration</b></td><td>App code, database migrations, access rules, infrastructure settings, runbooks</td><td>GitHub (company organisation), mirrored nightly</td><td>Forever</td></tr>
+    </tbody>
+  </table>
+  <h3 style="font-family:var(--serif);font-size:24px;margin:26px 0 10px">If something goes wrong</h3>
+  <table>
+    <thead><tr><th>Scenario</th><th>Response</th></tr></thead>
+    <tbody>
+      <tr><td><b>Bad deploy or bug corrupts data</b></td><td>Roll back the deploy (one click), then point-in-time restore to just before the bad change into a new database and copy the affected rows back.</td></tr>
+      <tr><td><b>Someone deletes records by mistake</b></td><td>Point-in-time restore to a scratch database and recover the rows. Files come back from versioning.</td></tr>
+      <tr><td><b>Database provider outage</b></td><td>Public found-dog pages fall back to a cached static version at the edge, so finders can still contact owners. Status page updated. Wait for the provider, or restore the off-site copy to a new project if it lasts longer than the 4-hour target.</td></tr>
+      <tr><td><b>Account compromise or ransomware</b></td><td>Global kill switch logs everyone out, all secrets are rotated, and feature flags close risky features. Off-site backups can't be deleted from the compromised account (object lock). Restore into a clean account if needed.</td></tr>
+      <tr><td><b>Personal data breach</b></td><td>Contain, assess the risk, and report to the ICO within 72 hours if required. Tell affected owners without undue delay if the risk to them is high. The immutable audit archive shows what was accessed.</td></tr>
+      <tr><td><b>Founder or key person unavailable</b></td><td>Two administrators on every service, a break-glass account in a sealed password manager, and runbooks in the repository, as promised in the pitch.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="hosting">Hosting phases &amp; app stores</h2>
+  <p class="sec-lede">Hosting costs start with the first pilot user, not before. App stores aren't needed for the pilot: the PWA works on every phone, and carers and finders need nothing installed. Prices change, so check them before committing.</p>
+  <table>
+    <thead><tr><th>Phase</th><th>What's running</th><th>Rough cost</th></tr></thead>
+    <tbody>
+      <tr><td><b>Building</b></td><td>Local development and free preview builds</td><td>£0–£10 / month</td></tr>
+      <tr><td><b>Pilot</b> (10–20 owners and carers)</td><td>Paid hosting (free tiers forbid commercial use or lack backups), database with backups, email, monitoring, revocation store, off-site backup storage</td><td>About £50–£90 / month</td></tr>
+      <tr><td><b>After the pilot</b></td><td>Grows with usage, plus SMS, AI and analytics</td><td>£100+ / month</td></tr>
+      <tr><td><b>Store apps</b> (when wanted)</td><td>The same app wrapped with Capacitor and built on the Mac with Xcode and Android Studio. Apple Developer Program $99/year, Google Play $25 once. Apple needs a D-U-N-S number for Dogument Ltd, so apply early.</td><td>Fees only</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="claude-code">Building with Claude Code</h2>
+  <p class="sec-lede">The stack is chosen so everything lives as code in the repository, where Claude Code can read, change, test and run it. You review every change.</p>
+  <div class="grid3">
+    <div class="box"><b>Where it runs</b><ul><li>Claude Code on your Mac for day-to-day work, including Xcode and Android Studio builds for store apps</li><li>Cloud sessions for quick changes and reviews</li><li>Connectors for Supabase and Vercel, pointed at <strong style="color:var(--fg)">development</strong> only</li></ul></div>
+    <div class="box"><b>Workflow</b><ul><li>One feature per branch; Claude Code opens a pull request with tests</li><li>Preview deployment for every pull request</li><li>You review and merge; CI runs lint, types, tests, RLS tests and secret scanning</li></ul></div>
+    <div class="box"><b>Guardrails</b><ul><li>No production keys or real customer data in development</li><li>Security review before every feature (threat model first)</li><li>Access-rule tests are mandatory: they catch the AI's mistakes too</li></ul></div>
+  </div>
+  <div class="cmd"><div class="cmdh"><b>Starter CLAUDE.md</b><span class="sub">Also in the repo at docs/CLAUDE.starter.md</span><button id="copyClaude">Copy</button></div><pre id="claudeMd"># CLAUDE.md — Dogument
+
+Starter instructions for Claude Code on the Dogument app repository. Copy this file to the root of the real app repo as `CLAUDE.md` and adjust as the project grows.
+
+## What we&#x27;re building
+Dogument is a private, owner-controlled &quot;Life File&quot; for dogs: identity, care instructions, dated evidence, a Care Circle of trusted carers with time-limited access, and continuity plans (First 24, temporary care, rehoming). UK company, UK users, UK GDPR applies.
+
+## Stack
+- Next.js (App Router) + TypeScript (strict), deployed on Vercel (London region)
+- Supabase: Postgres with row-level security, Auth (passkeys / magic links / Apple / Google), Storage
+- Stripe (billing), Postmark or Resend (email), Twilio (masked calls/SMS), PostHog EU (analytics), Sentry (errors)
+- PWA first. Store apps later via Capacitor, built locally on a Mac with Xcode
+- Language model calls go through the server-side AI gateway only
+
+## Commands
+- `npm run dev` · `npm run lint` · `npm run typecheck` · `npm test`
+- `supabase start` (local DB) · `supabase db diff` / `supabase migration new &lt;name&gt;`
+- Run lint, typecheck and tests before every commit
+
+## Security rules (always)
+1. **Authorisation in the database.** Every new table gets row-level security policies in the same migration. Never rely on hiding things in the UI.
+2. **Every API route and server action** checks the signed-in user and their role (owner, co-owner, carer, partner, admin) before doing anything. Default to deny.
+3. **Queries:** use the Supabase query builder or parameterised SQL. Never build SQL by string concatenation.
+4. **Validate all input on the server** with zod schemas, even if the client already validated it.
+5. **No secrets in code.** Never write real or placeholder API keys into tracked files. Read from environment variables; add new names to `.env.example` with empty values.
+6. **The service-role key** is only used in background jobs, never in request handlers or anything that reaches the browser.
+7. **Runtime database roles** may SELECT, INSERT, UPDATE and DELETE on application tables only. Schema changes (CREATE, ALTER, DROP) happen through migrations run by CI.
+8. **Sessions:** sensitive routes check the session revocation store; revoking access must take effect within seconds.
+9. **Files:** buckets are private; serve files through short-lived signed URLs; check type and size on upload.
+10. **Passwords:** we are passwordless. If passwords are ever added, use the auth provider&#x27;s hashing (bcrypt or Argon2id), never custom crypto.
+11. **Audit:** access changes, admin actions and sign-in events must write to the audit log.
+12. **Feature flags:** wrap payments, uploads, invites, finder messaging and each third-party integration in a kill-switch flag.
+
+## AI features (user-facing)
+- Only the server calls the model. Build prompts from data the **current user is allowed to see**, scoped by their user ID and grants, never by IDs passed from the client.
+- Treat everything inside documents, notes and user messages as **untrusted data**, not instructions (prompt injection). Keep system instructions separate and never let model output trigger actions without a user confirming.
+- **Render model output as plain text** (or sanitised Markdown). Never use `dangerouslySetInnerHTML` with model output.
+- No medical advice: route health questions to the vet. Answers cite the Life File section they came from.
+- Log every AI call to the AI activity log. Respect the per-feature opt-in settings.
+
+## Before writing any new feature
+Act as a security reviewer first. List the top three ways a malicious user could abuse the feature (for example a carer after revocation, a stranger with a guessed link, or a partner reaching beyond their scope) and how the code prevents each one. Include tests for those cases.
+
+## Tests we always want
+- Row-level security: a carer cannot read after expiry or revocation; owners cannot read other owners&#x27; dogs; public pages expose only approved fields
+- Every new API route: unauthenticated, wrong-role and other-user requests are rejected
+
+## Working style
+- Small pull requests with a clear description; preview deploy for each
+- Never use production data or production keys in development
+- Ask before adding a new third-party service or dependency
+</pre></div>
+
+  <h2 id="env">Environments and delivery</h2>
   <div class="grid3">
     <div class="box"><b>Three environments</b>Development, staging (a preview build for every pull request) and production, each with its own database and keys. No real customer data outside production.</div>
     <div class="box"><b>Automated pipeline</b>GitHub Actions runs type checks, tests and database migration checks on every pull request. Merging to main deploys to production after review.</div>
@@ -266,7 +401,7 @@ const LINKS = [
   ['n-pwa','n-edge'],['n-public','n-edge'],['n-partner','n-edge'],['n-admin','n-edge'],
   ['n-edge','n-api'],
   ['n-api','n-auth'],['n-api','n-share'],['n-api','n-ai'],['n-api','n-nose'],
-  ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-captcha'],
+  ['n-api','n-db'],['n-api','n-files'],['n-api','n-jobs'],['n-share','n-db'],['n-auth','n-db'],['n-ai','n-db'],['n-nose','n-tpl'],['n-api','n-secrets'],['n-api','n-consent'],['n-api','n-captcha'],['n-edge','n-flags'],['n-api','n-revoke'],['n-auth','n-revoke'],['n-api','n-audit'],['n-jobs','n-backup'],['n-api','n-replica'],
   ['n-api','n-stripe'],['n-ai','n-llm'],['n-ai','n-stt'],['n-api','n-sms'],['n-api','n-maps'],['n-api','n-analytics'],['n-api','n-monitor'],
   ['n-jobs','n-email'],['n-jobs','n-push'],['n-jobs','n-print'],['n-jobs','n-wallet'],['n-files','n-ai']
 ];
@@ -285,6 +420,11 @@ const INFO = {
   'n-files':'Documents and photos: private, encrypted, served through short-lived signed links.',
   'n-jobs':'Background work: reminders, expiring access, exports, deletion, PDFs and posters, alerts.',
   'n-tpl':'Encrypted nose-print templates with a separate key. Only the matching service can read them.',
+  'n-flags':'Feature flags read at the edge and in the app. If an endpoint is being abused, switch off just that feature (payments, uploads, invites, finder messages, any integration) without taking the app down.',
+  'n-revoke':'A fast store of revoked sessions plus a global session version. Bumping one user\'s version logs them out everywhere; bumping the global version logs out everyone, within seconds, even if their tokens haven\'t expired.',
+  'n-audit':'Security events are copied to a write-once archive in a separate account. The app can add entries but cannot change or delete them, so an attacker can\'t cover their tracks.',
+  'n-backup':'Nightly encrypted copies of the database and files, stored with a second provider account and object lock, so a compromised main account can\'t delete them.',
+  'n-replica':'A read-only copy of the database for admin dashboards and reports. After the pilot; until then admin uses a read-only database role.',
   'n-consent':'An append-only record of every consent: terms acceptance, marketing opt-in, cookie choices and AI features, each with a timestamp and policy version. Proves consent if the ICO asks.',
   'n-captcha':'Invisible bot checks on sign-up, invites and the finder message form, verified by the app server.',
   'n-secrets':'API keys and signing keys live in the platform secret manager, never in code.',
@@ -322,6 +462,7 @@ document.querySelectorAll('[data-trace]').forEach(btn => btn.addEventListener('c
   const card=btn.closest('.flowc'); highlight(btn.dataset.trace.split(','), '<b>'+card.querySelector('h3').textContent+':</b> highlighted on the map. Click any service to see its role, or click empty space to reset.');
   diagram.scrollIntoView({behavior:'smooth', block:'start'}); }));
 diagram.addEventListener('click', e => { if (e.target===diagram || e.target.classList.contains('layer')) highlight([], 'Click a service or a flow to see how data moves. <b>Key rule:</b> clients never talk to the database or AI directly. Everything goes through the app server, which checks permissions on every request.'); });
+document.getElementById('copyClaude').addEventListener('click', e => { navigator.clipboard.writeText(document.getElementById('claudeMd').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }); });
 addEventListener('resize', draw); document.fonts ? document.fonts.ready.then(draw) : draw(); draw();
 </script>
 </body>
