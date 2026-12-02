@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # (journey title, who, [(step label, mobile screen number, desktop W number)])
 # None means the step only exists in one version (only the admin dashboard).
 JOURNEYS = [
-    ("Owner gets started", "Owner", [("Welcome", 1, 54), ("Sign in", 9, 1), ("Add a dog", 12, 50), ("Smart import", 31, 28), ("Voice interview", 32, 29), ("Home", 2, 2)]),
+    ("Owner gets started", "Owner", [("Welcome", 1, 54), ("Cookie choices", 65, 58), ("Sign in", 9, 1), ("Create account", 64, 57), ("Add a dog", 12, 50), ("Smart import", 31, 28), ("Voice interview", 32, 29), ("Home", 2, 2)]),
     ("Build the Life File", "Owner", [("Life File", 3, 3), ("Edit a section", 13, 51), ("Story & evidence", 4, 4), ("Upload a document", 14, 4), ("Gap check", 34, 31), ("Annual review", 23, 42)]),
     ("Share with a carer", "Owner → carer", [("Care Circle", 6, 5), ("Share care", 5, 5), ("Accept invite", 10, 48), ("Carer view", 7, 6), ("Ask about Freddie", 33, 30), ("Translated view", 37, 34), ("Care log", 22, 32), ("Summary", 35, 32), ("Revoke", 6, 5), ("Access ended", 11, 49)]),
     ("Be ready for an emergency", "Owner", [("Her people", 16, 53), ("First 24", 15, 52), ("AI draft", 36, 33), ("Letter questions", 44, 21), ("Letter draft", 45, 21), ("Write by hand", 28, 7), ("Who can read it", 46, 22)]),
@@ -26,9 +26,10 @@ JOURNEYS = [
     ("Rehoming", "Owner → new owner", [("Care Circle", 6, 5), ("Arrange care", 47, 23), ("Choose route", 51, 26), ("Nose-print check", 42, 39), ("Transfer checklist", 52, 26), ("New owner accepts", 53, 27)]),
     ("Breeder handover", "Breeder → new owner", [("Breeder portal", 60, 17), ("Verify the puppy", 42, 39), ("New owner accepts", 40, 56)]),
     ("Nose-print identity", "Owner → police / insurer", [("Capture", 30, 38), ("Nose print profile", 41, 37), ("Evidence pack", 43, 40), ("Verify a record", 63, 20)]),
-    ("Account & trust", "Owner", [("Settings", 18, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Membership", 20, 9), ("Trust centre", 58, 15)]),
+    ("Account & trust", "Owner", [("Settings", 18, 9), ("AI & your data", 39, 36), ("Export & delete", 19, 9), ("Membership", 20, 9), ("Privacy policy", 66, 59), ("Terms & refunds", 67, 60), ("Trust centre", 58, 15)]),
     ("Everyday extras", "Owner", [("Dogs & household", 21, 41), ("Health & weight", 27, 46), ("ID card & Wallet", 25, 44), ("Handover sheet", 29, 47), ("Life Book", 24, 43)]),
     ("Founders, investors & partners", "Founders · investors · partners", [("Pilot metrics", 54, 11), ("Growth loop", 55, 12), ("Research", 56, 13), ("Unit economics", 57, 14), ("Data room", 59, 16), ("For Business", 61, 18), ("Partner insights", 62, 19)]),
+    ("When something goes wrong", "Everyone", [("Page not found", 68, 61), ("Access ended", 11, 49), ("Home", 2, 2)]),
     ("Internal admin", "Dogument team · desktop only", [("Admin dashboard", None, 10)]),
 ]
 

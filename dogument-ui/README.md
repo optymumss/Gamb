@@ -5,11 +5,11 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 | File | What it is |
 |---|---|
 | `index.html` | Overview page with links to both versions |
-| `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, environments and costs |
-| `workflows.html` | 13 user journeys, step by step, linking each mobile screen to its desktop version |
+| `architecture.html` | Interactive system map: every service, how they connect, key data flows, security, launch compliance checklist, environments and costs |
+| `workflows.html` | 14 user journeys, step by step, linking each mobile screen to its desktop version |
 | `tools/build.py` | Single source of truth for the journeys: regenerates workflows.html and the previous/next links under every screen, and fails if any screen is missing |
-| `mobile.html` | 63 mobile screens: every desktop screen has a mobile version except the admin dashboard |
-| `web.html` | 56 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
+| `mobile.html` | 68 mobile screens: every desktop screen has a mobile version except the admin dashboard |
+| `web.html` | 61 desktop screens: every mobile screen has a desktop version, plus the desktop-only admin dashboard |
 | `screenshots/` | Static PNG previews |
 
 ## Updating the journeys
@@ -47,6 +47,8 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 
 **Web, breeder handover:** New owner accepts from breeder (W56)
 
+**Legal, consent & errors (mobile 64–68, web W57–W61):** Create account consent · Cookie preferences · Privacy policy (draft) · Terms & refunds (draft) · Page not found
+
 **Web, core:** Welcome · Found-dog page · Sign in · Owner dashboard · Life File · Story & evidence with upload · Care Circle & share drawer · Carer view · Personal letter & future wishes · Tag & finder with live preview · Account (membership, security, data) · Admin dashboard
 
 **Web, investor & VC:** Pilot metrics (funnel, cohorts) · Growth loop · Research insights · Unit economics model (interactive sliders) · Trust centre · Data room index
@@ -62,6 +64,10 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Web, required for MVP:** Accept an invite · Access ended · Add a dog · Edit medication (side drawer) · First 24 timeline · Her people: contacts & vet (plus W1, W4, W8, W9)
 
 **Web, good to have:** Dogs & household · Annual review · Life Book preview & order · ID card & Wallet · Activity & notifications · Health & weight · Handover sheet
+
+## Legal drafts
+
+The privacy policy and terms are first drafts in plain English for a UK solicitor to review. They are not final legal wording. Company details come from Dogument's public website; contact addresses are placeholders.
 
 ## Typography
 

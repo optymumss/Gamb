@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dogument — Web UI concept (56 screens)</title>
+<title>Dogument — Web UI concept (61 screens)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -340,6 +340,24 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 .play .shinew::after{animation:shinew 2.8s ease-in-out infinite 1.2s}
 @keyframes shinew{to{left:120%}}
 
+.ckline{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--border);margin-top:10px;font-size:14px}
+.ckline.on{border-color:var(--primary)}
+.tickw{width:22px;height:22px;border-radius:6px;border:2px solid #D6D3D1;flex:none;position:relative;margin-top:1px}
+.tickw.on{background:var(--primary);border-color:var(--primary)}
+.tickw.on::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.toc{border-right:1px solid var(--border);padding-right:20px}
+.toc a{display:block;padding:9px 12px;border-radius:10px;font-size:14px;color:var(--muted-fg);font-weight:500}
+.toc a.on{background:var(--primary);color:#fff}
+.policy{overflow:hidden;max-width:760px}
+.policy h4{font-size:17px;margin:18px 0 6px}
+.policy p{font-size:14.5px;line-height:1.65;color:var(--secondary)}
+.policy table{margin-top:6px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.lost404{position:relative;width:200px;height:200px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7e6,#e9d7b5 60%,#c9a25e);box-shadow:0 20px 40px -16px rgba(28,25,23,.4)}
+.lost404.big{width:280px;height:280px}
+.lost404 span{position:absolute;top:18px;right:30px;width:54px;height:54px;border-radius:50%;background:var(--primary);color:var(--gold);display:grid;place-items:center;font:700 28px var(--serif)}
+.play .lost404 svg{animation:sniff 2.4s ease-in-out infinite 1s}
+@keyframes sniff{0%,100%{transform:translateX(0)}30%{transform:translateX(-10px) rotate(-2deg)}60%{transform:translateX(8px) rotate(1deg)}}
+
 /*jnav*/.jnav{margin-top:10px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.7);padding:6px 10px;font-size:12px}
 .jrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 0}
 .jrow+.jrow{border-top:1px solid var(--muted)}
@@ -400,7 +418,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
   <symbol id="i-bat" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" stroke-width="1.2"/><rect x="3" y="3" width="17" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="1.6"/></symbol>
 </svg>
 
-<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a href="mobile.html">Mobile · 63 screens</a><a class="on" href="web.html">Web · 56 screens</a></div></nav>
+<nav class="top-nav"><div><span class="brand">Dogument concept</span><a href="index.html">Overview</a><a href="workflows.html">Workflows</a><a href="architecture.html">Architecture</a><a href="mobile.html">Mobile · 68 screens</a><a class="on" href="web.html">Web · 61 screens</a></div></nav>
 <header class="page-head">
   <div class="eyebrow">Dogument · Web version · Same responsive app, wider layout</div>
   <h1>The Life File, on a bigger screen.</h1>
@@ -411,7 +429,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 <div class="grp" style="border-top:0;padding-top:0"><h2>Owners, carers &amp; admin</h2><p>W1–W10: the core product at desktop width.</p></div>
 
 <!-- W1 SIGN IN -->
-<section class="shot"><div class="cap"><div><div class="n">W1</div><h3>Sign in or create account</h3><p>One screen for new and returning users. Split layout: a brand panel on the left, a passwordless form on the right. The same options as mobile (Apple, Google, magic link, passkey).</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w54">← Welcome</a><a href="web.html#w50">Add a dog →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s9">Mobile 09</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner + carer</b></div><button class="replay" data-t="w1">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W1</div><h3>Sign in or create account</h3><p>One screen for new and returning users. Split layout: a brand panel on the left, a passwordless form on the right. The same options as mobile (Apple, Google, magic link, passkey).</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w58">← Cookie choices</a><a href="web.html#w57">Create account →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s9">Mobile 09</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner + carer</b></div><button class="replay" data-t="w1">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w1"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/sign-in</div></div>
 <div class="vp" style="display:grid;grid-template-columns:1fr 1fr">
   <div style="background:radial-gradient(120% 80% at 30% 20%,#3a2f22 0,#1C1917 60%,#0f0d0c);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
@@ -433,7 +451,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 </div></div></div></section>
 
 <!-- W2 DASHBOARD -->
-<section class="shot"><div class="cap"><div><div class="n">W2</div><h3>Owner dashboard</h3><p>The mobile home screen with more room: dog hero and completeness, what needs attention, Care Circle status and recent activity side by side.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w29">← Voice interview</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s2">Mobile 02</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w2">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W2</div><h3>Owner dashboard</h3><p>The mobile home screen with more room: dog hero and completeness, what needs attention, Care Circle status and recent activity side by side.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w29">← Voice interview</a><span class="end">End</span></div><div class="jrow"><b>When something goes wrong</b><a href="web.html#w49">← Access ended</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s2">Mobile 02</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w2">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w2"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/home</div></div>
 <div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav on"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
   <div class="topbar"><div><div class="sub rise">Tuesday 2 December</div><div class="lt rise" style="--i:1">Good morning, Sam</div></div><div class="row rise" style="--i:1"><div class="search"><svg class="i"><use href="#i-search"/></svg>Search Freddie's Life File</div><button class="btn gold"><svg class="i"><use href="#i-link"/></svg>Share care</button></div></div>
@@ -642,7 +660,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 </div></div></div></div></div></section>
 
 <!-- W9 ACCOUNT: BILLING, SECURITY, DATA -->
-<section class="shot"><div class="cap"><div><div class="n">W9</div><h3>Account: membership, security &amp; data</h3><p>Everything account-related on one page: the Dogument Live membership, Stripe-managed billing, signed-in devices, and the GDPR export and delete controls.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><span class="end">Start</span><a href="web.html#w36">AI &amp; your data →</a></div><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w36">← AI &amp; your data</a><a href="web.html#w15">Trust centre →</a></div><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w36">← AI &amp; your data</a><a href="web.html#w15">Trust centre →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s18">Mobile 18</a> <a class="ov" href="mobile.html#s19">Mobile 19</a> <a class="ov" href="mobile.html#s20">Mobile 20</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w9">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W9</div><h3>Account: membership, security &amp; data</h3><p>Everything account-related on one page: the Dogument Live membership, Stripe-managed billing, signed-in devices, and the GDPR export and delete controls.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><span class="end">Start</span><a href="web.html#w36">AI &amp; your data →</a></div><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w36">← AI &amp; your data</a><a href="web.html#w59">Privacy policy →</a></div><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w36">← AI &amp; your data</a><a href="web.html#w59">Privacy policy →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s18">Mobile 18</a> <a class="ov" href="mobile.html#s19">Mobile 19</a> <a class="ov" href="mobile.html#s20">Mobile 20</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b></div><button class="replay" data-t="w9">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w9"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/settings</div></div>
 <div class="vp"><div class="app"><aside class="side"><div class="logo"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div><div class="row" style="padding:10px;border-radius:12px;background:var(--paper);margin-bottom:12px"><div class="pet" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 230 130" style="width:28px"><use href="#dog"/></svg></div><div style="flex:1"><b style="font-size:14px">Freddie</b><div class="sub" style="font-size:11.5px">DG 0001</div></div><svg class="i" style="width:14px;color:#a8a29e;transform:rotate(90deg)"><use href="#i-chev"/></svg></div><div class="nav"><svg class="i"><use href="#i-home"/></svg>Home</div><div class="nav"><svg class="i"><use href="#i-book"/></svg>Life File</div><div class="nav"><svg class="i"><use href="#i-file"/></svg>Evidence<span class="count">9</span></div><div class="nav"><svg class="i"><use href="#i-users"/></svg>Care Circle<span class="count">3</span></div><div class="nav"><svg class="i"><use href="#i-bell"/></svg>Activity</div><div class="nav"><svg class="i"><use href="#i-qr"/></svg>Tag &amp; finder</div><div class="nav on"><svg class="i"><use href="#i-lock"/></svg>Account</div><div class="sep">Coming soon</div><div class="nav" style="color:#a8a29e"><svg class="i"><use href="#i-book"/></svg>Life Book</div><div class="me"><div class="avatar" style="background:#44403C">S</div><div style="flex:1"><b style="font-size:13.5px">Sam Carter</b><div class="sub" style="font-size:11.5px">Founding member</div></div></div></aside><div class="main">
   <div class="lt rise" style="margin-bottom:20px">Account</div>
@@ -829,7 +847,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 </div></div></div></section>
 
 <!-- W15 TRUST CENTRE -->
-<section class="shot"><div class="cap"><div><div class="n">W15</div><h3>Trust centre</h3><p>A public page that answers security and privacy questions before anyone asks. It reassures owners, partners such as breeders and insurers, and investors doing due diligence.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w9">← Membership</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s58">Mobile 58</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Public · investors</b><b>Status checks</b></div><button class="replay" data-t="w15">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W15</div><h3>Trust centre</h3><p>A public page that answers security and privacy questions before anyone asks. It reassures owners, partners such as breeders and insurers, and investors doing due diligence.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w60">← Terms &amp; refunds</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s58">Mobile 58</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Public · investors</b><b>Status checks</b></div><button class="replay" data-t="w15">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w15"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/trust</div></div>
 <div class="vp" style="background:var(--bg)">
   <div style="background:radial-gradient(120% 120% at 20% 0,#3a2f22,#1C1917 60%);color:#fff;padding:40px 56px 70px">
@@ -1749,7 +1767,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 </div></div></div></section>
 
 <!-- W49 ACCESS ENDED -->
-<section class="shot"><div class="cap"><div><div class="n">W49</div><h3>Access ended</h3><p>The calm dead end after access expires or is revoked. It proves the server enforces access and offers a polite way to ask again. Desktop version of mobile screen 11.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="web.html#w5">← Revoke</a><span class="end">End</span></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s11">Mobile 11</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Carer</b></div><button class="replay" data-t="w49">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W49</div><h3>Access ended</h3><p>The calm dead end after access expires or is revoked. It proves the server enforces access and offers a polite way to ask again. Desktop version of mobile screen 11.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Share with a carer</b><a href="web.html#w5">← Revoke</a><span class="end">End</span></div><div class="jrow"><b>When something goes wrong</b><a href="web.html#w61">← Page not found</a><a href="web.html#w2">Home →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s11">Mobile 11</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Carer</b></div><button class="replay" data-t="w49">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w49"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/care/freddie</div></div>
 <div class="vp" style="background:var(--bg);display:grid;place-items:center">
   <div style="width:520px;text-align:center">
@@ -1763,7 +1781,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 </div></div></div></section>
 
 <!-- W50 ADD A DOG -->
-<section class="shot"><div class="cap"><div><div class="n">W50</div><h3>Add a dog</h3><p>Onboarding with the five steps visible as a sidebar, the form in the middle and a live preview of the dog's card on the right. Progress is saved as you go. Desktop version of mobile screen 12.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w1">← Sign in</a><a href="web.html#w28">Smart import →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s12">Mobile 12</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b><b>Steps · live preview</b></div><button class="replay" data-t="w50">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W50</div><h3>Add a dog</h3><p>Onboarding with the five steps visible as a sidebar, the form in the middle and a live preview of the dog's card on the right. Progress is saved as you go. Desktop version of mobile screen 12.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w57">← Create account</a><a href="web.html#w28">Smart import →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s12">Mobile 12</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner</b><b>Steps · live preview</b></div><button class="replay" data-t="w50">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w50"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/dogs/new</div></div>
 <div class="vp" style="display:grid;grid-template-columns:260px 1fr 340px;background:var(--bg)">
   <div style="background:rgba(255,255,255,.7);border-right:1px solid var(--border);padding:28px 20px">
@@ -1871,7 +1889,7 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
 <div class="grp"><h2>Core · desktop additions</h2><p>W54 and W55 complete the desktop versions of the core screens. The rest already exist: Home (W2), Life File (W3), Story &amp; evidence (W4), Care Circle with the share drawer (W5) and the carer view (W6).</p></div>
 
 <!-- W54 WELCOME -->
-<section class="shot"><div class="cap"><div><div class="n">W54</div><h3>Welcome</h3><p>The first screen of the web app (not the marketing site): the brand moment, with separate entry points for owners, invited carers and returning members. Desktop version of mobile screen 1.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><span class="end">Start</span><a href="web.html#w1">Sign in →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s1">Mobile 01</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner + carer</b><b>Spring pop · ripple</b></div><button class="replay" data-t="w54">↻ Replay</button></div></div>
+<section class="shot"><div class="cap"><div><div class="n">W54</div><h3>Welcome</h3><p>The first screen of the web app (not the marketing site): the brand moment, with separate entry points for owners, invited carers and returning members. Desktop version of mobile screen 1.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><span class="end">Start</span><a href="web.html#w58">Cookie choices →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s1">Mobile 01</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner + carer</b><b>Spring pop · ripple</b></div><button class="replay" data-t="w54">↻ Replay</button></div></div>
 <div class="bw"><div class="browser" id="w54"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk</div></div>
 <div class="vp" style="background:radial-gradient(120% 80% at 30% 10%,#3a2f22 0,#1C1917 55%,#0f0d0c 100%);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:0 80px;overflow:hidden">
   <div class="aurw a1"></div><div class="aurw a2"></div>
@@ -1935,6 +1953,96 @@ mark{background:#fdf3dc;padding:0 2px;border-radius:3px}
     </div>
     <div class="note-w rise" style="--i:5;background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-lock"/></svg>Once you accept, the file is yours. Hollybank keeps no access unless you invite them.</div>
     <button class="btn gold rise" style="--i:6;width:100%;height:50px;margin-top:20px">Accept Freddie's Life File</button>
+  </div>
+</div></div></div></section>
+
+
+
+<div class="grp"><h2>Legal, consent &amp; errors</h2><p>W57–W61 are desktop versions of mobile screens 64–68. Policy text is a <b>draft for a UK solicitor to review</b>. Company details come from Dogument's public website; contact addresses are placeholders.</p></div>
+
+<!-- W57 CONSENT -->
+<section class="shot"><div class="cap"><div><div class="n">W57</div><h3>Create account: consent</h3><p>One required box (age and terms), one optional unticked marketing box, AI off by default. Each choice is stored with a timestamp and policy version. Desktop version of mobile screen 64.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w1">← Sign in</a><a href="web.html#w50">Add a dog →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s64">Mobile 64</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Owner + carer</b><b>Consent record</b></div><button class="replay" data-t="w57">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w57"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/welcome/account</div></div>
+<div class="vp" style="background:var(--bg);display:grid;place-items:center">
+  <div class="card pop" style="width:560px;padding:34px">
+    <div class="logo" style="padding:0 0 20px"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div>
+    <div class="lt">Nearly there</div><div class="sub" style="margin-top:6px;font-size:14px">sam@example.com · verified</div>
+    <div class="field" style="margin-top:20px"><label>Your name</label><div class="in">Sam Carter</div></div>
+    <div class="ckline on" style="margin-top:16px"><span class="tickw on"></span><div><b>I'm 18 or over and agree to the <u>Terms</u></b><div class="sub">Required to create an account</div></div></div>
+    <div class="ckline"><span class="tickw"></span><div><b>Send me tips and product news</b><div class="sub">Optional · unsubscribe any time</div></div></div>
+    <div class="note-w" style="background:var(--paper);border-color:var(--border);color:var(--muted-fg)"><svg class="i"><use href="#i-shield"/></svg><span>Read how we use your data in our <u>Privacy policy</u>. AI features are off until you turn them on in Settings.</span></div>
+    <button class="btn primary" style="width:100%;height:50px;margin-top:18px">Create my account</button>
+  </div>
+</div></div></div></section>
+
+<!-- W58 COOKIES -->
+<section class="shot"><div class="cap"><div><div class="n">W58</div><h3>Cookie preferences</h3><p>A bottom banner with equal-weight Reject all and Accept all, and a preferences dialog with analytics off by default. No advertising cookies. Desktop version of mobile screen 65.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Owner gets started</b><a href="web.html#w54">← Welcome</a><a href="web.html#w1">Sign in →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s65">Mobile 65</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Everyone</b><b>Banner · dialog</b></div><button class="replay" data-t="w58">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w58"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk</div></div>
+<div class="vp" style="background:radial-gradient(120% 80% at 30% 10%,#3a2f22 0,#1C1917 55%,#0f0d0c 100%)">
+  <div style="padding:70px 80px;color:#fff;opacity:.45"><div style="font-family:var(--serif);font-size:76px;font-weight:600;line-height:.95">Her whole life,<br><em style="color:var(--gold)">in one place.</em></div></div>
+  <div class="scrim"></div>
+  <div class="modal" style="width:600px;margin-left:-300px;margin-top:-260px">
+    <b style="font-size:20px">Cookie preferences</b>
+    <div class="sub" style="font-size:14px;margin-top:6px;line-height:1.5">We use essential cookies to keep you signed in and secure. With your permission, we'd also like to measure how the app is used. No advertising cookies, ever.</div>
+    <div class="card" style="padding:4px 18px;margin-top:16px">
+      <div class="row" style="height:64px"><div style="flex:1"><b style="font-size:14.5px">Essential</b><div class="sub">Sign-in, security, remembering your choices</div></div><span class="chip">Always on</span></div>
+      <div class="row" style="height:64px;border-top:1px solid var(--muted)"><div style="flex:1"><b style="font-size:14.5px">Analytics</b><div class="sub">Anonymous usage to improve the app (PostHog, EU)</div></div><div class="sw"></div></div>
+    </div>
+    <div class="row" style="gap:10px;margin-top:18px"><button class="btn light" style="flex:1">Reject all</button><button class="btn light" style="flex:1">Accept all</button><button class="btn primary" style="flex:1">Save my choices</button></div>
+    <div class="sub" style="text-align:center;margin-top:12px">Change any time in Account · <u>Cookie policy</u></div>
+  </div>
+</div></div></div></section>
+
+<!-- W59 PRIVACY POLICY -->
+<section class="shot"><div class="cap"><div><div class="n">W59</div><h3>Privacy policy</h3><p>The draft policy with a contents sidebar: controller, data collected, lawful bases, sharing and processors, international transfers, retention, rights and contact. Desktop version of mobile screen 66.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w9">← Membership</a><a href="web.html#w60">Terms &amp; refunds →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s66">Mobile 66</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Everyone</b><b>Draft</b></div><button class="replay" data-t="w59">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w59"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/privacy</div></div>
+<div class="vp" style="background:var(--bg);display:grid;grid-template-columns:260px 1fr;gap:40px;padding:36px 60px">
+  <div class="toc rise"><div class="logo" style="padding:0 0 24px"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div>
+    <a class="on">1. Who we are</a><a>2. What we collect</a><a>3. Why we use it</a><a>4. Who we share it with</a><a>5. Where it's stored</a><a>6. How long we keep it</a><a>7. Your rights</a><a>8. Contact &amp; complaints</a></div>
+  <div class="policy rise" style="--i:1">
+    <div class="row"><span class="chip gold">Draft for solicitor review</span><span class="sub">Version 0.1 · last updated 2 Dec 2026</span></div>
+    <h1 style="font-family:var(--serif);font-size:48px;font-weight:600;margin:12px 0 16px">Privacy policy</h1>
+    <h4>1. Who we are</h4><p>Dogument Ltd (company no. 17302753), registered in England, London, is the controller of the personal data described here. Contact: privacy@dogument.co.uk (placeholder).</p>
+    <h4>2. What we collect</h4><p>Account details (name, email, sign-in method); your dogs' Life File; documents and photos you upload; your Care Circle and sharing choices; membership and billing status (card details are held by our payment provider, not us); nose-print templates if you enrol; and usage data if you allow analytics.</p>
+    <h4>3. Why we use it</h4>
+    <table><thead><tr><th>Purpose</th><th>Lawful basis</th></tr></thead><tbody>
+      <tr><td>Running your account, Life File and sharing</td><td>Contract</td></tr>
+      <tr><td>Security, fraud and abuse prevention</td><td>Legitimate interests</td></tr>
+      <tr><td>Marketing emails, analytics cookies, optional AI features</td><td>Consent (withdraw any time)</td></tr>
+      <tr><td>Keeping billing records</td><td>Legal obligation</td></tr>
+    </tbody></table>
+    <h4>4. Who we share it with</h4><p>Only the people you choose. Service providers process data on our behalf under contract: hosting and database, email, payments, calls and SMS, analytics, error monitoring and AI. AI providers may not use your data to train their models.</p>
+  </div>
+</div></div></div></section>
+
+<!-- W60 TERMS -->
+<section class="shot"><div class="cap"><div><div class="n">W60</div><h3>Terms &amp; refunds</h3><p>Draft terms with a contents sidebar: what Dogument is and isn't, membership and auto-renewal, cancellation, the 14-day cooling-off right, returns, AI limits and liability. Desktop version of mobile screen 67.</p><!--jnav--><div class="jnav"><div class="jrow"><b>Account &amp; trust</b><a href="web.html#w59">← Privacy policy</a><a href="web.html#w15">Trust centre →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s67">Mobile 67</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Everyone</b><b>Draft</b></div><button class="replay" data-t="w60">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w60"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>dogument.co.uk/terms</div></div>
+<div class="vp" style="background:var(--bg);display:grid;grid-template-columns:260px 1fr;gap:40px;padding:36px 60px">
+  <div class="toc rise"><div class="logo" style="padding:0 0 24px"><i><svg viewBox="0 0 230 130"><use href="#dog"/></svg></i>Dogument</div>
+    <a class="on">1. What Dogument is</a><a>2. Your account</a><a>3. Membership &amp; renewal</a><a>4. Cancelling &amp; refunds</a><a>5. Physical products</a><a>6. Sharing &amp; carers</a><a>7. AI features</a><a>8. Liability</a><a>9. Law</a></div>
+  <div class="policy rise" style="--i:1">
+    <div class="row"><span class="chip gold">Draft for solicitor review</span><span class="sub">Version 0.1 · last updated 2 Dec 2026</span></div>
+    <h1 style="font-family:var(--serif);font-size:48px;font-weight:600;margin:12px 0 16px">Terms &amp; refunds</h1>
+    <h4>1. What Dogument is, and isn't</h4><p>Dogument is a private, owner-controlled record of your dog's life and care. It is not an official registry, proof of ownership, a replacement for a microchip, a veterinary or insurance service, a will, or an emergency-response service.</p>
+    <h4>3. Membership &amp; renewal</h4><p>Membership is yearly and renews automatically. We'll remind you before each renewal with the price. You can cancel at any time in two taps, and you keep access until the end of the year you've paid for.</p>
+    <h4>4. Cancelling &amp; refunds</h4><p>You can cancel within 14 days of buying for a refund. If you asked us to start straight away and have used the service, we may keep a fair amount for the time used.</p>
+    <h4>5. Physical products</h4><p>Unused standard items can be returned within 14 days of delivery. Personalised items, such as engraved tags and Life Books, can't be returned unless they're faulty. Faulty items are always repaired, replaced or refunded.</p>
+    <h4>7. AI features</h4><p>Optional, and off until you turn them on. AI can make mistakes: check what it produces and never rely on it for medical decisions.</p>
+    <h4>9. Law</h4><p>These terms are governed by the law of England and Wales. Nothing in them affects your statutory rights.</p>
+  </div>
+</div></div></div></section>
+
+<!-- W61 404 -->
+<section class="shot"><div class="cap"><div><div class="n">W61</div><h3>Page not found</h3><p>A friendly 404 with a way home and a way to report the problem. Expired care links go to "Access ended" (W49) instead. Desktop version of mobile screen 68.</p><!--jnav--><div class="jnav"><div class="jrow"><b>When something goes wrong</b><span class="end">Start</span><a href="web.html#w49">Access ended →</a></div><div class="jrow other"><b>Other version</b><a class="ov" href="mobile.html#s68">Mobile 68</a></div></div><!--/jnav--></div><div class="row"><div class="tags"><b>Everyone</b><b>Pop</b></div><button class="replay" data-t="w61">↻ Replay</button></div></div>
+<div class="bw"><div class="browser" id="w61"><div class="chrome"><div class="lights"><i></i><i></i><i></i></div><div class="url"><svg class="i"><use href="#i-lock"/></svg>app.dogument.co.uk/freddie/old-link</div></div>
+<div class="vp" style="background:var(--bg);display:grid;place-items:center">
+  <div style="text-align:center;width:560px">
+    <div class="pop" style="display:inline-block"><div class="lost404 big"><svg viewBox="0 0 230 130" style="width:220px"><use href="#dog"/></svg><span>?</span></div></div>
+    <div class="rise" style="--i:2;font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--accent);margin-top:22px">404</div>
+    <div class="lt rise" style="--i:3;font-size:52px;margin-top:6px">This page has wandered off</div>
+    <div class="sub rise" style="--i:4;font-size:16px;margin-top:10px;line-height:1.5">The link may be old or mistyped. If you were sent a care link, it may have expired.</div>
+    <div class="row rise" style="--i:5;gap:12px;justify-content:center;margin-top:24px"><button class="btn light" style="height:48px">Report a broken link</button><button class="btn primary" style="height:48px">Go to Home</button></div>
   </div>
 </div></div></div></section>
 
