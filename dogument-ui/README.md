@@ -6,7 +6,7 @@ Clickable, animated concept mock-ups for the Dogument pilot MVP. Dogument is a p
 |---|---|
 | `index.html` | Overview page with links to both versions |
 | `mobile.html` | 53 mobile screens (8 core, 12 required for MVP, 10 good to have, 9 AI, 1 partner, 3 nose-print, 10 letter / temporary care / rehoming) |
-| `web.html` | 40 desktop screens: core product, admin, investor, partner, nose-print identity, letter, temporary care, rehoming and AI |
+| `web.html` | 47 desktop screens: core product, admin, investor, partner, nose-print identity, letter, temporary care, rehoming, AI and good-to-have |
 | `screenshots/` | Static PNG previews |
 
 ## View it
@@ -47,6 +47,14 @@ Open `index.html` in a browser. Each screen animates when it scrolls into view a
 **Web, letter, temporary care & rehoming:** Personal letter builder · Letter release & version history · Temporary or permanent? (decision) · Temporary care plan with live vet authorisation · Temporary care dashboard · Rehoming transfer · New owner accepts
 
 **Web, AI features:** Smart document import · Voice interview · Ask about Freddie with sources · Gap check · Care log summary · Drafting help (side-by-side) · Translated carer view · Lost-mode poster · AI & your data (controls + activity log)
+
+**Web, good to have:** Dogs & household · Annual review · Life Book preview & order · ID card & Wallet · Activity & notifications · Health & weight · Handover sheet
+
+## Typography
+
+- **Cormorant** for titles, dog names, big numbers and the personal letter (a deliberate "letter" style).
+- **Inter** for all interface text, loaded from Google Fonts so it looks the same on every device.
+- No other typefaces.
 
 ## Nose-print principles
 
